@@ -6,8 +6,27 @@
 	objectVersion = 90;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4D87DFD230D7C094000ECE3F /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4D87DFCD30D7C094000ECE3F /* Info.plist */; };
+		4D87DFD330D7C094000ECE3F /* BicepCurlAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCA30D7C094000ECE3F /* BicepCurlAnalyzer.swift */; };
+		4D87DFD430D7C094000ECE3F /* MyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCE30D7C094000ECE3F /* MyApp.swift */; };
+		4D87DFD530D7C094000ECE3F /* SquatAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFD130D7C094000ECE3F /* SquatAnalyzer.swift */; };
+		4D87DFD630D7C094000ECE3F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCB30D7C094000ECE3F /* ContentView.swift */; };
+		4D87DFD730D7C094000ECE3F /* ExerciseEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCC30D7C094000ECE3F /* ExerciseEngine.swift */; };
+		4D87DFD830D7C094000ECE3F /* PoseCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCF30D7C094000ECE3F /* PoseCamera.swift */; };
+		4D87DFD930D7C094000ECE3F /* PoseOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFD030D7C094000ECE3F /* PoseOverlay.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* fit2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fit2.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D87DFCA30D7C094000ECE3F /* BicepCurlAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BicepCurlAnalyzer.swift; sourceTree = "<group>"; };
+		4D87DFCB30D7C094000ECE3F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4D87DFCC30D7C094000ECE3F /* ExerciseEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseEngine.swift; sourceTree = "<group>"; };
+		4D87DFCD30D7C094000ECE3F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4D87DFCE30D7C094000ECE3F /* MyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyApp.swift; sourceTree = "<group>"; };
+		4D87DFCF30D7C094000ECE3F /* PoseCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseCamera.swift; sourceTree = "<group>"; };
+		4D87DFD030D7C094000ECE3F /* PoseOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseOverlay.swift; sourceTree = "<group>"; };
+		4D87DFD130D7C094000ECE3F /* SquatAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquatAnalyzer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +51,14 @@
 			children = (
 				000000000000000000000010 /* fit2 */,
 				000000000000000000000020 /* Products */,
+				4D87DFCA30D7C094000ECE3F /* BicepCurlAnalyzer.swift */,
+				4D87DFCB30D7C094000ECE3F /* ContentView.swift */,
+				4D87DFCC30D7C094000ECE3F /* ExerciseEngine.swift */,
+				4D87DFCD30D7C094000ECE3F /* Info.plist */,
+				4D87DFCE30D7C094000ECE3F /* MyApp.swift */,
+				4D87DFCF30D7C094000ECE3F /* PoseCamera.swift */,
+				4D87DFD030D7C094000ECE3F /* PoseOverlay.swift */,
+				4D87DFD130D7C094000ECE3F /* SquatAnalyzer.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -102,6 +129,7 @@
 		000000000000000140000000 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				4D87DFD230D7C094000ECE3F /* Info.plist in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */
@@ -110,6 +138,13 @@
 		000000000000000120000000 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				4D87DFD330D7C094000ECE3F /* BicepCurlAnalyzer.swift in Sources */,
+				4D87DFD430D7C094000ECE3F /* MyApp.swift in Sources */,
+				4D87DFD530D7C094000ECE3F /* SquatAnalyzer.swift in Sources */,
+				4D87DFD630D7C094000ECE3F /* ContentView.swift in Sources */,
+				4D87DFD730D7C094000ECE3F /* ExerciseEngine.swift in Sources */,
+				4D87DFD830D7C094000ECE3F /* PoseCamera.swift in Sources */,
+				4D87DFD930D7C094000ECE3F /* PoseOverlay.swift in Sources */,
 			);
 		};
 /* End PBXSourcesBuildPhase section */
