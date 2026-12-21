@@ -14,6 +14,8 @@
 		4D87DFD730D7C094000ECE3F /* ExerciseEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCC30D7C094000ECE3F /* ExerciseEngine.swift */; };
 		4D87DFD830D7C094000ECE3F /* PoseCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCF30D7C094000ECE3F /* PoseCamera.swift */; };
 		4D87DFD930D7C094000ECE3F /* PoseOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFD030D7C094000ECE3F /* PoseOverlay.swift */; };
+		4D87DFDB30D7ED37000ECE3F /* AudioCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFDA30D7EBEE000ECE3F /* AudioCoach.swift */; };
+		4D87DFDD30D9079B000ECE3F /* SetupGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFDC30D9079A000ECE3F /* SetupGuide.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +28,8 @@
 		4D87DFCF30D7C094000ECE3F /* PoseCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseCamera.swift; sourceTree = "<group>"; };
 		4D87DFD030D7C094000ECE3F /* PoseOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseOverlay.swift; sourceTree = "<group>"; };
 		4D87DFD130D7C094000ECE3F /* SquatAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquatAnalyzer.swift; sourceTree = "<group>"; };
+		4D87DFDA30D7EBEE000ECE3F /* AudioCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCoach.swift; sourceTree = "<group>"; };
+		4D87DFDC30D9079A000ECE3F /* SetupGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupGuide.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -51,8 +55,10 @@
 				000000000000000000000010 /* fit2 */,
 				000000000000000000000020 /* Products */,
 				4D87DFCA30D7C094000ECE3F /* BicepCurlAnalyzer.swift */,
+				4D87DFDA30D7EBEE000ECE3F /* AudioCoach.swift */,
 				4D87DFCB30D7C094000ECE3F /* ContentView.swift */,
 				4D87DFCC30D7C094000ECE3F /* ExerciseEngine.swift */,
+				4D87DFDC30D9079A000ECE3F /* SetupGuide.swift */,
 				4D87DFCD30D7C094000ECE3F /* Info.plist */,
 				4D87DFCE30D7C094000ECE3F /* MyApp.swift */,
 				4D87DFCF30D7C094000ECE3F /* PoseCamera.swift */,
@@ -139,6 +145,8 @@
 				4D87DFD330D7C094000ECE3F /* BicepCurlAnalyzer.swift in Sources */,
 				4D87DFD430D7C094000ECE3F /* MyApp.swift in Sources */,
 				4D87DFD530D7C094000ECE3F /* SquatAnalyzer.swift in Sources */,
+				4D87DFDD30D9079B000ECE3F /* SetupGuide.swift in Sources */,
+				4D87DFDB30D7ED37000ECE3F /* AudioCoach.swift in Sources */,
 				4D87DFD630D7C094000ECE3F /* ContentView.swift in Sources */,
 				4D87DFD730D7C094000ECE3F /* ExerciseEngine.swift in Sources */,
 				4D87DFD830D7C094000ECE3F /* PoseCamera.swift in Sources */,

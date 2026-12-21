@@ -18,14 +18,21 @@ final class PoseCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     @Published var squat = SquatState()
     @Published var curl = CurlState()
     @Published var engine = EngineState()
+    @Published var setup = SetupStatus()
+    @Published var isSettingUp = true
     @Published var exercise: Exercise = .squat
     @Published var videoAspect: CGFloat = 9.0 / 16.0
+    @Published var isMuted = false
+    @Published var lastCue = ""
+    let voiceAvailable: Bool
 
     let session = AVCaptureSession()
     private let queue = DispatchQueue(label: "pose.queue")
     private let request = VNDetectHumanBodyPoseRequest()
     private let analyzer = SquatAnalyzer()
     private let curlAnalyzer = BicepCurlAnalyzer()
+    private let setupGuide = SetupGuide()
+    private let coach = AudioCoach()
     private let engines: [Exercise: ExerciseEngine] = Dictionary(
         uniqueKeysWithValues: Exercise.allCases.map {
             ($0, ExerciseEngine(ExerciseLibrary.definition(for: $0)))
@@ -46,9 +53,27 @@ final class PoseCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         (.leftAnkle, "L ankle"), (.rightAnkle, "R ankle")
     ]
 
+    override init() {
+        voiceAvailable = coach.voiceAvailable
+        super.init()
+        coach.onSpeak = { [weak self] text in self?.lastCue = text }
+        coach.onSetupChange = { [weak self] value in self?.isSettingUp = value }
+    }
+
     func select(_ newExercise: Exercise) {
         exercise = newExercise
         queue.async { self.activeExercise = newExercise }
+    }
+
+    func setMuted(_ muted: Bool) {
+        isMuted = muted
+        coach.isMuted = muted
+        if muted { coach.stop() }
+    }
+
+    func restartSetup() {
+        coach.restartSetup()
+        queue.async { self.setupGuide.reset() }
     }
 
     func start() {
@@ -104,7 +129,7 @@ final class PoseCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
             for (name, p) in points where p.confidence > 0 {
                 result[name] = Joint(point: p.location, confidence: p.confidence)
             }
-            // The all-joints warning is squat-specific; curl uses its own arm check
+            // The all-joints warning is squat-specific; other exercises use their own checks
             let weak = keyJoints.filter { (result[$0.0]?.confidence ?? 0) < threshold }
                                 .map { $0.1 }
             message = (current == .squat && !weak.isEmpty)
@@ -123,8 +148,11 @@ final class PoseCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         case .curl:  curlState = curlAnalyzer.update(joints: result, aspect: aspect)
         default: break   // new exercises run on the engine only
         }
-        // New generic engine, running on the same frame for comparison
+        // Generic engine (all exercises)
         let engineState = engines[current]?.update(joints: result, aspect: aspect)
+        // Setup guidance (camera placement, distance, standing angle)
+        let setupStatus = setupGuide.analyze(joints: result, aspect: aspect, exercise: current,
+                                             view: ExerciseLibrary.definition(for: current).view)
 
         DispatchQueue.main.async {
             self.frameImage = image
@@ -132,7 +160,12 @@ final class PoseCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
             self.warning = message
             if let s = squatState { self.squat = s }
             if let c = curlState { self.curl = c }
-            if let e = engineState { self.engine = e }
+            if let e = engineState {
+                self.engine = e
+                self.coach.observe(exercise: current, state: e, setup: setupStatus)
+            }
+            self.setup = setupStatus
+            self.coach.observeSetup(status: setupStatus)
             self.videoAspect = aspect
             self.fps = 0.9 * self.fps + 0.1 * instantFPS
             self.latencyMs = 0.9 * self.latencyMs + 0.1 * latency
