@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var camera = PoseCamera()
+    @ObservedObject private var session = WorkoutSessionController.shared
 
     var body: some View {
         ZStack {
@@ -16,9 +17,64 @@ struct ContentView: View {
             PoseOverlay(joints: camera.joints, videoAspect: camera.videoAspect)
         }
         .overlay(alignment: .topLeading) { hud }
-        .overlay(alignment: .bottom) { exercisePicker }
+        .overlay(alignment: .bottom) {
+            VStack(spacing: 12) {
+                sessionControls
+                exercisePicker
+            }
+            .padding(.bottom, 40)
+        }
         .ignoresSafeArea()
-        .onAppear { camera.start() }
+        .onAppear {
+            camera.start()
+            WatchBridge.shared.attach(camera)
+        }
+    }
+
+    /// حالة الجلسة وأزرارها (نفس أزرار الساعة)
+    private var sessionControls: some View {
+        let s = session.snapshot
+        let status: String
+        switch s.phase {
+        case .ready: status = "جاهز · \(s.totalSets) مجموعات × \(s.repsPerSet)"
+        case .counting: status = "المجموعة \(s.set)/\(s.totalSets) · \(s.reps) من \(s.repsPerSet)"
+        case .rest: status = "راحة · بعدها المجموعة \(min(s.set + 1, s.totalSets))"
+        case .paused: status = "متوقف · \(s.reps) من \(s.repsPerSet)"
+        case .done: status = "خلصت · \(s.goodReps) من \(s.totalTarget) صحيحة"
+        }
+
+        return VStack(spacing: 8) {
+            Text(status)
+                .font(.headline)
+                .foregroundStyle(.white)
+            HStack(spacing: 10) {
+                switch s.phase {
+                case .ready:
+                    sessionButton("ابدأ", .start, primary: true)
+                case .counting:
+                    sessionButton("وقّف", .pause)
+                case .rest:
+                    sessionButton("تخطّي الراحة", .skipRest)
+                case .paused:
+                    sessionButton("كمّل", .resume, primary: true)
+                    sessionButton("إنهاء", .end)
+                case .done:
+                    sessionButton("تم", .finish, primary: true)
+                }
+            }
+        }
+        .padding(12)
+        .background(.black.opacity(0.6), in: RoundedRectangle(cornerRadius: 16))
+        .environment(\.layoutDirection, .rightToLeft)
+    }
+
+    private func sessionButton(_ title: String, _ command: WatchCommand, primary: Bool = false) -> some View {
+        Button(title) { session.handle(command) }
+            .font(.headline)
+            .foregroundStyle(primary ? Color.black : Color.white)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+            .background(primary ? Color.orange : Color.white.opacity(0.2), in: Capsule())
     }
 
     private var exercisePicker: some View {
@@ -33,7 +89,6 @@ struct ContentView: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
         .background(.black.opacity(0.6), in: Capsule())
-        .padding(.bottom, 40)
     }
 
     private var hud: some View {

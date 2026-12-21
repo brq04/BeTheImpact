@@ -14,7 +14,49 @@
 		4D87DFD730D7C094000ECE3F /* ExerciseEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCC30D7C094000ECE3F /* ExerciseEngine.swift */; };
 		4D87DFD830D7C094000ECE3F /* PoseCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCF30D7C094000ECE3F /* PoseCamera.swift */; };
 		4D87DFD930D7C094000ECE3F /* PoseOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFD030D7C094000ECE3F /* PoseOverlay.swift */; };
+		8A5847BF30D989B1002854A6 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8A5847BE30D989B1002854A6 /* WidgetKit.framework */; };
+		8A5847C130D989B1002854A6 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8A5847C030D989B1002854A6 /* SwiftUI.framework */; };
+		8A5847CC30D989B2002854A6 /* FitLiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8A5847BC30D989B1002854A6 /* FitLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8AC05CF830D9107A006ABB7F /* FitCompanionWatch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 8AC05CEE30D9107A006ABB7F /* FitCompanionWatch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8A5847CA30D989B2002854A6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8A5847BB30D989B1002854A6;
+			remoteInfo = FitLiveActivityExtension;
+		};
+		8AC05CF630D9107A006ABB7F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8AC05CED30D9107A006ABB7F;
+			remoteInfo = "FitCompanionWatch Watch App";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8A5847D130D989B2002854A6 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				8A5847CC30D989B2002854A6 /* FitLiveActivityExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+		8AC05CFC30D9107A006ABB7F /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolder = Product;
+			files = (
+				8AC05CF830D9107A006ABB7F /* FitCompanionWatch Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* fit2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fit2.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -26,12 +68,50 @@
 		4D87DFCF30D7C094000ECE3F /* PoseCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseCamera.swift; sourceTree = "<group>"; };
 		4D87DFD030D7C094000ECE3F /* PoseOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseOverlay.swift; sourceTree = "<group>"; };
 		4D87DFD130D7C094000ECE3F /* SquatAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquatAnalyzer.swift; sourceTree = "<group>"; };
+		8A5847BC30D989B1002854A6 /* FitLiveActivityExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FitLiveActivityExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8A5847BE30D989B1002854A6 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
+		8A5847C030D989B1002854A6 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
+		8AC05CEE30D9107A006ABB7F /* FitCompanionWatch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "FitCompanionWatch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8AC05D1030D91330006ABB7F /* FitCompanionWatch-Watch-App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "FitCompanionWatch-Watch-App-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		8A5847CD30D989B2002854A6 /* Exceptions for "FitLiveActivity" folder in "FitLiveActivityExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8A5847BB30D989B1002854A6 /* FitLiveActivityExtension */;
+		};
+		8AC05D0E30D9123B006ABB7F /* Exceptions for "fit2" folder in "FitCompanionWatch Watch App" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				HapticCue.swift,
+			);
+			target = 8AC05CED30D9107A006ABB7F /* FitCompanionWatch Watch App */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		000000000000000000000010 /* fit2 */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8AC05D0E30D9123B006ABB7F /* Exceptions for "fit2" folder in "FitCompanionWatch Watch App" target */,
+			);
 			path = fit2;
+			sourceTree = "<group>";
+		};
+		8A5847C230D989B1002854A6 /* FitLiveActivity */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8A5847CD30D989B2002854A6 /* Exceptions for "FitLiveActivity" folder in "FitLiveActivityExtension" target */,
+			);
+			path = FitLiveActivity;
+			sourceTree = "<group>";
+		};
+		8AC05CEF30D9107A006ABB7F /* FitCompanionWatch Watch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "FitCompanionWatch Watch App";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -42,13 +122,29 @@
 			files = (
 			);
 		};
+		8A5847B930D989B1002854A6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				8A5847C130D989B1002854A6 /* SwiftUI.framework in Frameworks */,
+				8A5847BF30D989B1002854A6 /* WidgetKit.framework in Frameworks */,
+			);
+		};
+		8AC05CEB30D9107A006ABB7F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		000000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				8AC05D1030D91330006ABB7F /* FitCompanionWatch-Watch-App-Info.plist */,
 				000000000000000000000010 /* fit2 */,
+				8AC05CEF30D9107A006ABB7F /* FitCompanionWatch Watch App */,
+				8A5847C230D989B1002854A6 /* FitLiveActivity */,
+				8A5847BD30D989B1002854A6 /* Frameworks */,
 				000000000000000000000020 /* Products */,
 				4D87DFCA30D7C094000ECE3F /* BicepCurlAnalyzer.swift */,
 				4D87DFCB30D7C094000ECE3F /* ContentView.swift */,
@@ -65,8 +161,19 @@
 			isa = PBXGroup;
 			children = (
 				000000000000000000000120 /* fit2.app */,
+				8AC05CEE30D9107A006ABB7F /* FitCompanionWatch Watch App.app */,
+				8A5847BC30D989B1002854A6 /* FitLiveActivityExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		8A5847BD30D989B1002854A6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				8A5847BE30D989B1002854A6 /* WidgetKit.framework */,
+				8A5847C030D989B1002854A6 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -79,8 +186,14 @@
 				000000000000000120000000 /* Sources */,
 				000000000000000130000000 /* Frameworks */,
 				000000000000000140000000 /* Resources */,
+				8AC05CFC30D9107A006ABB7F /* Embed Watch Content */,
+				8A5847D130D989B2002854A6 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
+			);
+			dependencies = (
+				8AC05CF730D9107A006ABB7F /* PBXTargetDependency */,
+				8A5847CB30D989B2002854A6 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				000000000000000000000010 /* fit2 */,
@@ -90,6 +203,42 @@
 			productReference = 000000000000000000000120 /* fit2.app */;
 			productType = "com.apple.product-type.application";
 		};
+		8A5847BB30D989B1002854A6 /* FitLiveActivityExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8A5847CE30D989B2002854A6 /* Build configuration list for PBXNativeTarget "FitLiveActivityExtension" */;
+			buildPhases = (
+				8A5847B830D989B1002854A6 /* Sources */,
+				8A5847B930D989B1002854A6 /* Frameworks */,
+				8A5847BA30D989B1002854A6 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				8A5847C230D989B1002854A6 /* FitLiveActivity */,
+			);
+			name = FitLiveActivityExtension;
+			productName = FitLiveActivityExtension;
+			productReference = 8A5847BC30D989B1002854A6 /* FitLiveActivityExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		8AC05CED30D9107A006ABB7F /* FitCompanionWatch Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8AC05CF930D9107A006ABB7F /* Build configuration list for PBXNativeTarget "FitCompanionWatch Watch App" */;
+			buildPhases = (
+				8AC05CEA30D9107A006ABB7F /* Sources */,
+				8AC05CEB30D9107A006ABB7F /* Frameworks */,
+				8AC05CEC30D9107A006ABB7F /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				8AC05CEF30D9107A006ABB7F /* FitCompanionWatch Watch App */,
+			);
+			name = "FitCompanionWatch Watch App";
+			productName = "FitCompanionWatch Watch App";
+			productReference = 8AC05CEE30D9107A006ABB7F /* FitCompanionWatch Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -97,11 +246,18 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2630;
+				LastSwiftUpdateCheck = 2730;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					000000000000000100000000 = {
 						CreatedOnToolsVersion = 26.3;
+					};
+					8A5847BB30D989B1002854A6 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					8AC05CED30D9107A006ABB7F = {
+						CreatedOnToolsVersion = 27.2;
+						LastSwiftMigration = 2720;
 					};
 				};
 			};
@@ -120,12 +276,24 @@
 			projectRoot = "";
 			targets = (
 				000000000000000100000000 /* fit2 */,
+				8AC05CED30D9107A006ABB7F /* FitCompanionWatch Watch App */,
+				8A5847BB30D989B1002854A6 /* FitLiveActivityExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		000000000000000140000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		8A5847BA30D989B1002854A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		8AC05CEC30D9107A006ABB7F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -145,7 +313,30 @@
 				4D87DFD930D7C094000ECE3F /* PoseOverlay.swift in Sources */,
 			);
 		};
+		8A5847B830D989B1002854A6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		8AC05CEA30D9107A006ABB7F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8A5847CB30D989B2002854A6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8A5847BB30D989B1002854A6 /* FitLiveActivityExtension */;
+			targetProxy = 8A5847CA30D989B2002854A6 /* PBXContainerItemProxy */;
+		};
+		8AC05CF730D9107A006ABB7F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8AC05CED30D9107A006ABB7F /* FitCompanionWatch Watch App */;
+			targetProxy = 8AC05CF630D9107A006ABB7F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		000000000000000011000000 /* Debug configuration for PBXProject "fit2" */ = {
@@ -285,7 +476,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 3DGF7QBLFB;
+				DEVELOPMENT_TEAM = K4W2686GH6;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
@@ -302,6 +493,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = " Used for live pose analysis. Frames are processed locally and never saved.";
 				INFOPLIST_KEY_NSMainCameraUsageDescription = " Used for live pose analysis. Frames are processed locally and never saved.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -315,7 +507,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "devplaceholder.$(PROJECT_UNIQUE_VALUE:identifier).$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.randaalqahtani.fitcompanion;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -335,7 +527,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 3DGF7QBLFB;
+				DEVELOPMENT_TEAM = K4W2686GH6;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
@@ -352,6 +544,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = " Used for live pose analysis. Frames are processed locally and never saved.";
 				INFOPLIST_KEY_NSMainCameraUsageDescription = " Used for live pose analysis. Frames are processed locally and never saved.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -365,7 +558,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "devplaceholder.$(PROJECT_UNIQUE_VALUE:identifier).$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.randaalqahtani.fitcompanion;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -377,6 +570,166 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
+			};
+			name = Release;
+		};
+		8A5847CF30D989B2002854A6 /* Debug configuration for PBXNativeTarget "FitLiveActivityExtension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = K4W2686GH6;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FitLiveActivity/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FitLiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.randaalqahtani.fitcompanion.FitLiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.3;
+			};
+			name = Debug;
+		};
+		8A5847D030D989B2002854A6 /* Release configuration for PBXNativeTarget "FitLiveActivityExtension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = K4W2686GH6;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FitLiveActivity/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FitLiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.randaalqahtani.fitcompanion.FitLiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.3;
+			};
+			name = Release;
+		};
+		8AC05CFA30D9107A006ABB7F /* Debug configuration for PBXNativeTarget "FitCompanionWatch Watch App" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "FitCompanionWatch Watch App/FitCompanionWatch Watch App.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = K4W2686GH6;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "FitCompanionWatch-Watch-App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = FitCompanionWatch;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "نقرأ نبضك أثناء التمرين";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "نحفظ تمرينك في تطبيق الصحة";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.randaalqahtani.fitcompanion;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.randaalqahtani.fitcompanion.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		8AC05CFB30D9107A006ABB7F /* Release configuration for PBXNativeTarget "FitCompanionWatch Watch App" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "FitCompanionWatch Watch App/FitCompanionWatch Watch App.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = K4W2686GH6;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "FitCompanionWatch-Watch-App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = FitCompanionWatch;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "نقرأ نبضك أثناء التمرين";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "نحفظ تمرينك في تطبيق الصحة";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.randaalqahtani.fitcompanion;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.randaalqahtani.fitcompanion.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Release;
 		};
@@ -396,6 +749,22 @@
 			buildConfigurations = (
 				000000000000000111000000 /* Debug configuration for PBXNativeTarget "fit2" */,
 				000000000000000112000000 /* Release configuration for PBXNativeTarget "fit2" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		8A5847CE30D989B2002854A6 /* Build configuration list for PBXNativeTarget "FitLiveActivityExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8A5847CF30D989B2002854A6 /* Debug configuration for PBXNativeTarget "FitLiveActivityExtension" */,
+				8A5847D030D989B2002854A6 /* Release configuration for PBXNativeTarget "FitLiveActivityExtension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		8AC05CF930D9107A006ABB7F /* Build configuration list for PBXNativeTarget "FitCompanionWatch Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8AC05CFA30D9107A006ABB7F /* Debug configuration for PBXNativeTarget "FitCompanionWatch Watch App" */,
+				8AC05CFB30D9107A006ABB7F /* Release configuration for PBXNativeTarget "FitCompanionWatch Watch App" */,
 			);
 			defaultConfigurationName = Release;
 		};
