@@ -7,7 +7,12 @@
 import WatchKit
 
 enum HapticPlayer {
+    /// Increases with every new cue. Pending pulses from an older pattern see a
+    /// different value and are skipped, so two patterns never blend together.
+    private static var generation = 0
+
     static func play(_ cue: HapticCue) {
+        generation += 1
         let device = WKInterfaceDevice.current()
         switch cue {
         case .start:
@@ -45,7 +50,12 @@ enum HapticPlayer {
         }
     }
 
+    /// Plays the rest of a pattern later, unless a newer cue has started meanwhile.
     private static func after(_ seconds: Double, _ block: @escaping () -> Void) {
-        DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: block)
+        let scheduledGeneration = generation
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) {
+            guard generation == scheduledGeneration else { return }
+            block()
+        }
     }
 }

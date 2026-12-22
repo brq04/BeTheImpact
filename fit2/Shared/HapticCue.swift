@@ -68,6 +68,9 @@ nonisolated struct SessionSnapshot: Codable, Equatable, Sendable {
     var goodReps: Int = 0        // كل التكرارات الصحيحة في الجلسة
     var corrections: Int = 0     // عدد التصحيحات في الجلسة
     var correctionText: String? = nil
+    /// وقت الإرسال من الجوال. الساعة تتجاهل أي حالة أقدم من اللي عندها
+    /// (الرسالة الفورية والـ applicationContext ممكن يوصلون بترتيب مختلف)
+    var sentAt: Date? = nil
 
     var totalTarget: Int { repsPerSet * totalSets }
 

@@ -60,10 +60,10 @@ final class WorkoutManager: NSObject, ObservableObject, HKWorkoutSessionDelegate
     }
 
     private func finish(at date: Date) {
-        builder?.endCollection(withEnd: date) { [weak self] _, _ in
-            Task { @MainActor in
-                self?.builder?.finishWorkout { _, _ in }
-            }
+        guard let builder else { return }
+        Task {
+            try? await builder.endCollection(at: date)
+            _ = try? await builder.finishWorkout()
         }
     }
 

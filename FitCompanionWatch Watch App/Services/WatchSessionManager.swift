@@ -18,20 +18,11 @@ final class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
     /// شاشة التصحيح الحمراء (تظهر ثواني وتختفي)
     @Published private(set) var correction: Correction? = nil
     /// شاشة "الجوال بعيد"
-    @Published var phoneFar = false
-
-    struct Correction: Equatable {
-        let text: String
-        let cue: HapticCue
-    }
+    @Published private(set) var phoneFar = false
 
     /// كم ثانية تبقى شاشة التصحيح
     private let correctionDuration: Duration = .seconds(2.5)
     private var correctionTask: Task<Void, Never>?
-
-    override init() {
-        super.init()
-    }
 
     func activate() {
         guard WCSession.isSupported() else { return }
@@ -66,7 +57,8 @@ final class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
     // MARK: استقبال
 
     private func apply(snapshot newSnapshot: SessionSnapshot?, cue: HapticCue?) {
-        if let newSnapshot {
+        // نتجاهل الحالة القديمة اللي توصل متأخرة، عشان العدّ ما يرجع لورا
+        if let newSnapshot, !isOlderThanCurrent(newSnapshot) {
             snapshot = newSnapshot
         }
         guard let cue else { return }
@@ -80,6 +72,11 @@ final class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
             correctionTask?.cancel()
             correction = nil
         }
+    }
+
+    private func isOlderThanCurrent(_ candidate: SessionSnapshot) -> Bool {
+        guard let new = candidate.sentAt, let current = snapshot.sentAt else { return false }
+        return new < current
     }
 
     private func showCorrection(_ value: Correction) {

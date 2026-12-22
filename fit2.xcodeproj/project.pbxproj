@@ -7,13 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		4D87DFD330D7C094000ECE3F /* BicepCurlAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCA30D7C094000ECE3F /* BicepCurlAnalyzer.swift */; };
-		4D87DFD430D7C094000ECE3F /* MyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCE30D7C094000ECE3F /* MyApp.swift */; };
-		4D87DFD530D7C094000ECE3F /* SquatAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFD130D7C094000ECE3F /* SquatAnalyzer.swift */; };
-		4D87DFD630D7C094000ECE3F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCB30D7C094000ECE3F /* ContentView.swift */; };
-		4D87DFD730D7C094000ECE3F /* ExerciseEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCC30D7C094000ECE3F /* ExerciseEngine.swift */; };
-		4D87DFD830D7C094000ECE3F /* PoseCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFCF30D7C094000ECE3F /* PoseCamera.swift */; };
-		4D87DFD930D7C094000ECE3F /* PoseOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87DFD030D7C094000ECE3F /* PoseOverlay.swift */; };
 		8A5847BF30D989B1002854A6 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8A5847BE30D989B1002854A6 /* WidgetKit.framework */; };
 		8A5847C130D989B1002854A6 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8A5847C030D989B1002854A6 /* SwiftUI.framework */; };
 		8A5847CC30D989B2002854A6 /* FitLiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8A5847BC30D989B1002854A6 /* FitLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -60,14 +53,7 @@
 
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* fit2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fit2.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		4D87DFCA30D7C094000ECE3F /* BicepCurlAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BicepCurlAnalyzer.swift; sourceTree = "<group>"; };
-		4D87DFCB30D7C094000ECE3F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		4D87DFCC30D7C094000ECE3F /* ExerciseEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseEngine.swift; sourceTree = "<group>"; };
 		4D87DFCD30D7C094000ECE3F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		4D87DFCE30D7C094000ECE3F /* MyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyApp.swift; sourceTree = "<group>"; };
-		4D87DFCF30D7C094000ECE3F /* PoseCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseCamera.swift; sourceTree = "<group>"; };
-		4D87DFD030D7C094000ECE3F /* PoseOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseOverlay.swift; sourceTree = "<group>"; };
-		4D87DFD130D7C094000ECE3F /* SquatAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquatAnalyzer.swift; sourceTree = "<group>"; };
 		8A5847BC30D989B1002854A6 /* FitLiveActivityExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FitLiveActivityExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		8A5847BE30D989B1002854A6 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
 		8A5847C030D989B1002854A6 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
@@ -86,7 +72,7 @@
 		8AC05D0E30D9123B006ABB7F /* Exceptions for "fit2" folder in "FitCompanionWatch Watch App" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				HapticCue.swift,
+				Shared/HapticCue.swift,
 			);
 			target = 8AC05CED30D9107A006ABB7F /* FitCompanionWatch Watch App */;
 		};
@@ -146,14 +132,7 @@
 				8A5847C230D989B1002854A6 /* FitLiveActivity */,
 				8A5847BD30D989B1002854A6 /* Frameworks */,
 				000000000000000000000020 /* Products */,
-				4D87DFCA30D7C094000ECE3F /* BicepCurlAnalyzer.swift */,
-				4D87DFCB30D7C094000ECE3F /* ContentView.swift */,
-				4D87DFCC30D7C094000ECE3F /* ExerciseEngine.swift */,
 				4D87DFCD30D7C094000ECE3F /* Info.plist */,
-				4D87DFCE30D7C094000ECE3F /* MyApp.swift */,
-				4D87DFCF30D7C094000ECE3F /* PoseCamera.swift */,
-				4D87DFD030D7C094000ECE3F /* PoseOverlay.swift */,
-				4D87DFD130D7C094000ECE3F /* SquatAnalyzer.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -304,13 +283,6 @@
 		000000000000000120000000 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
-				4D87DFD330D7C094000ECE3F /* BicepCurlAnalyzer.swift in Sources */,
-				4D87DFD430D7C094000ECE3F /* MyApp.swift in Sources */,
-				4D87DFD530D7C094000ECE3F /* SquatAnalyzer.swift in Sources */,
-				4D87DFD630D7C094000ECE3F /* ContentView.swift in Sources */,
-				4D87DFD730D7C094000ECE3F /* ExerciseEngine.swift in Sources */,
-				4D87DFD830D7C094000ECE3F /* PoseCamera.swift in Sources */,
-				4D87DFD930D7C094000ECE3F /* PoseOverlay.swift in Sources */,
 			);
 		};
 		8A5847B830D989B1002854A6 /* Sources */ = {

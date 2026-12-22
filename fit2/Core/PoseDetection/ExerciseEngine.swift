@@ -59,6 +59,8 @@ enum EnginePhase: String { case rest, moving, target, returning }
 struct EngineState {
     var phase: EnginePhase = .rest
     var reps = 0
+    /// Reps that moved but did not reach the target (each one triggers one correction)
+    var incompleteReps = 0
     var signal: Double? = nil
     var measurements: [String: Double] = [:]
     var side = "-"
@@ -183,6 +185,7 @@ final class ExerciseEngine {
                     state.reps += 1
                     flash = ("Good rep", Date().addingTimeInterval(2))
                 } else {
+                    state.incompleteReps += 1
                     flash = (d.incompleteMessage, Date().addingTimeInterval(2))
                 }
                 state.phase = .rest

@@ -27,7 +27,9 @@ final class PhoneWatchConnector: NSObject, WCSessionDelegate {
     /// يرسل حالة الجلسة كاملة، ومعها (اختياري) تنبيه يشغّل اهتزاز في الساعة
     func send(_ snapshot: SessionSnapshot, cue: HapticCue? = nil) {
         let s = WCSession.default
-        guard s.activationState == .activated, let data = snapshot.encoded() else { return }
+        var stamped = snapshot
+        stamped.sentAt = Date()
+        guard s.activationState == .activated, let data = stamped.encoded() else { return }
 
         // آخر حالة دايماً محفوظة، عشان لو فتحت الساعة التطبيق بعدين تلقاها
         try? s.updateApplicationContext([WatchMessageKey.snapshot: data])

@@ -3,8 +3,8 @@
 //  الجسر بين كاميرا التحليل (PoseCamera) والجلسة (WorkoutSessionController).
 //  يسمع لنتائج ExerciseEngine ويحوّلها لأحداث: تكرار صحيح / تكرار ناقص (مع التصحيح) / الجسم ظاهر أو لا
 //
-//  الاستخدام: سطر واحد في ContentView:
-//      .onAppear { camera.start(); WatchBridge.shared.attach(camera) }
+//  الاستخدام: WorkoutViewModel.onAppear() يستدعي:
+//      WatchBridge.shared.attach(camera)
 //
 //  ما يعدّل أي شي في كود الكاميرا، بس يسمع له.
 //
@@ -20,7 +20,7 @@ final class WatchBridge {
     private var cancellables = Set<AnyCancellable>()
     private var currentExercise: Exercise = .squat
     private var lastReps = 0
-    private var lastMessage: String? = nil
+    private var lastIncomplete = 0
     private var needsBaseline = true
 
     func attach(_ camera: PoseCamera) {
@@ -34,7 +34,6 @@ final class WatchBridge {
                 guard let self else { return }
                 self.currentExercise = exercise
                 self.needsBaseline = true
-                self.lastMessage = nil
                 let name = ExerciseLibrary.definition(for: exercise).nameAr
                 self.session.setExercise(name: name)
                 // Live Activity جديد لكل تمرين (يظهر على الساعة في الـ Smart Stack)
@@ -63,28 +62,26 @@ final class WatchBridge {
     }
 
     private func handle(_ state: EngineState) {
-        // أول إطار بعد تغيير التمرين: نسجل العدد الحالي بدون أي حدث
+        // أول إطار بعد تغيير التمرين: نسجل العدادات الحالية بدون أي حدث
         if needsBaseline {
             needsBaseline = false
             lastReps = state.reps
+            lastIncomplete = state.incompleteReps
             return
         }
 
-        // تكرار جديد صحيح
+        // نقارن العدادات (مو نص الرسالة) عشان كل تكرار ينحسب مرة وحدة بالضبط،
+        // حتى لو اختفى الجسم لحظة أو صار تكرارين ورا بعض بسرعة
         if state.reps > lastReps {
-            lastReps = state.reps
-            session.repCompleted()
-        } else if state.reps < lastReps {
-            lastReps = state.reps
+            for _ in lastReps..<state.reps { session.repCompleted() }
         }
+        lastReps = state.reps
 
-        // تكرار ما انحسب (مثل "Not deep enough") → تصحيح مرة وحدة
-        let incomplete = ExerciseLibrary.definition(for: currentExercise).incompleteMessage
-        if state.message == incomplete && lastMessage != incomplete {
+        if state.incompleteReps > lastIncomplete {
             let fix = correction(for: currentExercise)
             session.incompleteRep(correction: fix.text, cue: fix.cue)
         }
-        lastMessage = state.message
+        lastIncomplete = state.incompleteReps
     }
 
     /// التصحيح المناسب لكل تمرين: النص اللي ينقال ويظهر، ونمط الاهتزاز
