@@ -1,8 +1,8 @@
 import Foundation
 
 extension Int {
-    /// Arabic-Indic digits (٠١٢٣), without grouping separators.
+    /// The number as the app shows it: Western digits (1 2 3).
     var arabic: String {
-        formatted(.number.locale(Locale(identifier: "ar@numbers=arab")).grouping(.never))
+        String(self)
     }
 }
