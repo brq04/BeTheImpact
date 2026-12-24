@@ -1,17 +1,21 @@
 import SwiftUI
-import Playgrounds
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, worldh!")
-            .padding()
+        TabView {
+            Tab("تمريني", systemImage: "flame.fill") {
+                HomeView(viewModel: .preview(.ready))
+            }
+            Tab("أجهزة النادي", systemImage: "dumbbell.fill") {
+                Text("قريبًا")
+            }
+            Tab("حسابي", systemImage: "person.crop.circle") {
+                Text("قريبًا")
+            }
+        }
     }
 }
 
 #Preview {
-    ContentView()
-}
-
-#Playground {
-    _ = 1 + 2
+    ContentView().appEnvironment()
 }
