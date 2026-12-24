@@ -18,7 +18,7 @@ enum HapticPlayer {
         case .start:
             device.play(.start)                                  // نبضة بداية
         case .good:
-            device.play(.success)                                // نبضة وحدة مريحة
+            device.play(.start)                                  // نبضة وحدة قوية لكل عدّة صحيحة
         case .wrongForm:
             device.play(.retry)                                  // نبضتين قويتين
             after(0.4) { device.play(.retry) }
@@ -28,10 +28,13 @@ enum HapticPlayer {
         case .goLower:
             device.play(.directionDown)                          // نبضتين نازلة
             after(0.35) { device.play(.directionDown) }
+        case .notCounted:
+            device.play(.retry)                                  // نبضتين: الحركة غلط وما انحسبت
+            after(0.4) { device.play(.retry) }
         case .lost:
             device.play(.failure)                                // نبضة فشل
         case .found:
-            device.play(.start)
+            device.play(.success)
         case .setDone:
             device.play(.notification)                           // ثلاث نبضات
             after(0.5) { device.play(.notification) }

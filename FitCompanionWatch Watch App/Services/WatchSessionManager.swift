@@ -23,6 +23,10 @@ final class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
     /// كم ثانية تبقى شاشة التصحيح
     private let correctionDuration: Duration = .seconds(2.5)
     private var correctionTask: Task<Void, Never>?
+    /// Ids of the cues already played (the last 20)
+    private var playedCueIDs: [Int] = []
+    /// A cue older than this (seconds) is no longer meaningful, e.g. the app was just reopened
+    private let maxCueAge: TimeInterval = 3
 
     func activate() {
         guard WCSession.isSupported() else { return }
@@ -56,17 +60,30 @@ final class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
 
     // MARK: استقبال
 
-    private func apply(snapshot newSnapshot: SessionSnapshot?, cue: HapticCue?) {
+    private func apply(snapshot newSnapshot: SessionSnapshot?) {
+        guard let newSnapshot else { return }
         // نتجاهل الحالة القديمة اللي توصل متأخرة، عشان العدّ ما يرجع لورا
-        if let newSnapshot, !isOlderThanCurrent(newSnapshot) {
+        if !isOlderThanCurrent(newSnapshot) {
             snapshot = newSnapshot
         }
-        guard let cue else { return }
+        playCueIfNew(from: newSnapshot)
+    }
+
+    /// The same snapshot can arrive twice (direct message and application context).
+    /// Each cue id is played once, and a cue that arrives too late is skipped.
+    private func playCueIfNew(from received: SessionSnapshot) {
+        guard let cue = received.cue, let id = received.cueID, !playedCueIDs.contains(id) else { return }
+        playedCueIDs.append(id)
+        if playedCueIDs.count > 20 { playedCueIDs.removeFirst() }
+
+        let age = Date().timeIntervalSince(received.sentAt ?? Date())
+        print("Haptic cue \(cue.rawValue): arrived after \(Int(age * 1000)) ms")
+        guard age < maxCueAge else { return }
 
         HapticPlayer.play(cue)
 
         if cue.isError {
-            showCorrection(Correction(text: snapshot.correctionText ?? cue.arabicName, cue: cue))
+            showCorrection(Correction(text: received.correctionText ?? cue.arabicName, cue: cue))
         } else if cue == .good || cue == .setDone || cue == .workoutDone || cue == .restOver {
             // أي تقدّم يلغي شاشة التصحيح
             correctionTask?.cancel()
@@ -113,7 +130,7 @@ final class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
         Task { @MainActor in
             self.reachabilityChanged(reachable)
             if let data, let snap = SessionSnapshot.decode(data) {
-                self.apply(snapshot: snap, cue: nil)
+                self.apply(snapshot: snap)
             }
         }
     }
@@ -126,11 +143,9 @@ final class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
     /// رسالة فورية: الحالة + (اختياري) تنبيه
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
         let data = message[WatchMessageKey.snapshot] as? Data
-        let cueRaw = message[WatchMessageKey.cue] as? String
         Task { @MainActor in
             let snap = data.flatMap { SessionSnapshot.decode($0) }
-            let cue = cueRaw.flatMap { HapticCue(rawValue: $0) }
-            self.apply(snapshot: snap, cue: cue)
+            self.apply(snapshot: snap)
         }
     }
 
@@ -139,7 +154,7 @@ final class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
         let data = applicationContext[WatchMessageKey.snapshot] as? Data
         Task { @MainActor in
             if let data, let snap = SessionSnapshot.decode(data) {
-                self.apply(snapshot: snap, cue: nil)
+                self.apply(snapshot: snap)
             }
         }
     }

@@ -448,7 +448,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = K4W2686GH6;
+				DEVELOPMENT_TEAM = 3DGF7QBLFB;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
@@ -479,7 +479,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.randaalqahtani.fitcompanion;
+				PRODUCT_BUNDLE_IDENTIFIER = com.muniraalhajri.fitcompanion;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -499,7 +499,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = K4W2686GH6;
+				DEVELOPMENT_TEAM = 3DGF7QBLFB;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
@@ -530,7 +530,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.randaalqahtani.fitcompanion;
+				PRODUCT_BUNDLE_IDENTIFIER = com.muniraalhajri.fitcompanion;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -552,7 +552,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = K4W2686GH6;
+				DEVELOPMENT_TEAM = 3DGF7QBLFB;
 				ENABLE_APP_SANDBOX = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FitLiveActivity/Info.plist;
@@ -571,7 +571,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.randaalqahtani.fitcompanion.FitLiveActivity;
+				PRODUCT_BUNDLE_IDENTIFIER = com.muniraalhajri.fitcompanion.FitLiveActivity;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SKIP_INSTALL = YES;
@@ -593,7 +593,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = K4W2686GH6;
+				DEVELOPMENT_TEAM = 3DGF7QBLFB;
 				ENABLE_APP_SANDBOX = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FitLiveActivity/Info.plist;
@@ -612,7 +612,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.randaalqahtani.fitcompanion.FitLiveActivity;
+				PRODUCT_BUNDLE_IDENTIFIER = com.muniraalhajri.fitcompanion.FitLiveActivity;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SKIP_INSTALL = YES;
@@ -636,7 +636,7 @@
 				CODE_SIGN_ENTITLEMENTS = "FitCompanionWatch Watch App/FitCompanionWatch Watch App.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = K4W2686GH6;
+				DEVELOPMENT_TEAM = 3DGF7QBLFB;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "FitCompanionWatch-Watch-App-Info.plist";
@@ -644,13 +644,13 @@
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "نقرأ نبضك أثناء التمرين";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "نحفظ تمرينك في تطبيق الصحة";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.randaalqahtani.fitcompanion;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.muniraalhajri.fitcompanion;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.randaalqahtani.fitcompanion.watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.muniraalhajri.fitcompanion.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -675,7 +675,7 @@
 				CODE_SIGN_ENTITLEMENTS = "FitCompanionWatch Watch App/FitCompanionWatch Watch App.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = K4W2686GH6;
+				DEVELOPMENT_TEAM = 3DGF7QBLFB;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "FitCompanionWatch-Watch-App-Info.plist";
@@ -683,13 +683,13 @@
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "نقرأ نبضك أثناء التمرين";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "نحفظ تمرينك في تطبيق الصحة";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.randaalqahtani.fitcompanion;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.muniraalhajri.fitcompanion;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.randaalqahtani.fitcompanion.watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.muniraalhajri.fitcompanion.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;

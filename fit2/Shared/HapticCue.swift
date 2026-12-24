@@ -8,12 +8,13 @@ import Foundation
 
 // MARK: - التنبيهات (كل نوع له نمط اهتزاز خاص في الساعة)
 
-nonisolated enum HapticCue: String, CaseIterable, Sendable {
+nonisolated enum HapticCue: String, CaseIterable, Sendable, Codable {
     case start        // بداية التمرين          → اهتزازة بداية
     case good         // تكرار صحيح             → نبضة وحدة
     case wrongForm    // الحركة غلط (عام)       → نبضتين قويتين
     case fixUp        // ارفع / مدّ أكثر         → نبضتين لفوق
     case goLower      // انزل أكثر               → نبضتين لتحت
+    case notCounted   // الحركة ما انحسبت (بدون توجيه) → نبضة وقف
     case lost         // الجسم مو ظاهر           → اهتزازة فشل
     case found        // رجع الجسم ظاهر          → اهتزازة بداية
     case setDone      // خلصت المجموعة          → ثلاث نبضات
@@ -28,6 +29,7 @@ nonisolated enum HapticCue: String, CaseIterable, Sendable {
         case .wrongForm: return "الحركة غلط"
         case .fixUp: return "ارفع أكثر"
         case .goLower: return "انزل أكثر"
+        case .notCounted: return "لم تُحسب"
         case .lost: return "ما أشوفك"
         case .found: return "أشوفك"
         case .setDone: return "خلصت المجموعة"
@@ -71,6 +73,10 @@ nonisolated struct SessionSnapshot: Codable, Equatable, Sendable {
     /// وقت الإرسال من الجوال. الساعة تتجاهل أي حالة أقدم من اللي عندها
     /// (الرسالة الفورية والـ applicationContext ممكن يوصلون بترتيب مختلف)
     var sentAt: Date? = nil
+    /// Haptic cue carried with this snapshot, so the haptic always arrives together with the count.
+    var cue: HapticCue? = nil
+    /// Unique id of the cue (milliseconds since 1970). The watch plays each id only once.
+    var cueID: Int? = nil
 
     var totalTarget: Int { repsPerSet * totalSets }
 

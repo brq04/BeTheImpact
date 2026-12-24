@@ -78,6 +78,12 @@ final class ExerciseEngine {
     private let minConfidence: Float = 0.3
     private let alpha = 0.3
     private let sideSwitchMargin: Float = 0.3
+    
+    // A movement only counts as an incomplete rep if it was a real attempt.
+    // Provisional values: tune by live testing.
+    private let minAttemptProgress = 0.5          // fraction of the way from start to target
+    private let minAttemptDuration: TimeInterval = 0.4
+    private var moveStartedAt = Date()
 
     init(_ definition: ExerciseDefinition) { self.definition = definition }
 
@@ -105,6 +111,13 @@ final class ExerciseEngine {
         let v = smoothed[key].map { $0 + alpha * (value - $0) } ?? value
         smoothed[key] = v
         return v
+    }
+    private func isRealAttempt(extreme: Double, start: Double, target: Double) -> Bool {
+        let span = start - target
+        guard span > 0 else { return true }
+        let progress = (start - extreme) / span
+        return progress >= minAttemptProgress
+            && Date().timeIntervalSince(moveStartedAt) >= minAttemptDuration
     }
 
     private func resetTracking() {
@@ -171,7 +184,7 @@ final class ExerciseEngine {
 
         switch state.phase {
         case .rest:
-            if u < start { state.phase = .moving; extreme = u }
+            if u < start { state.phase = .moving; extreme = u; moveStartedAt = Date() }
         case .moving:
             extreme = min(extreme, u)
             if u <= target { state.phase = .target }
@@ -184,7 +197,7 @@ final class ExerciseEngine {
                 if extreme <= target {
                     state.reps += 1
                     flash = ("Good rep", Date().addingTimeInterval(2))
-                } else {
+                } else if isRealAttempt(extreme: extreme, start: start, target: target) {
                     state.incompleteReps += 1
                     flash = (d.incompleteMessage, Date().addingTimeInterval(2))
                 }

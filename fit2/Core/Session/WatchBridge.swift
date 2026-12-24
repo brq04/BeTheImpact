@@ -78,8 +78,14 @@ final class WatchBridge {
         lastReps = state.reps
 
         if state.incompleteReps > lastIncomplete {
-            let fix = correction(for: currentExercise)
-            session.incompleteRep(correction: fix.text, cue: fix.cue)
+            // Corrections are only sent for exercises whose rules were validated by an expert.
+            // Until then the user only hears that the rep was not counted (no advice, no red screen).
+            if ExerciseLibrary.definition(for: currentExercise).validated {
+                let fix = correction(for: currentExercise)
+                session.incompleteRep(correction: fix.text, cue: fix.cue)
+            } else {
+                session.repNotCounted()
+            }
         }
         lastIncomplete = state.incompleteReps
     }

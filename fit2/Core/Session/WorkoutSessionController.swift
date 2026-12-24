@@ -62,8 +62,9 @@ final class WorkoutSessionController: ObservableObject {
         stopRestTimer()
         snapshot = freshSnapshot(exerciseName: snapshot.exerciseName)
         snapshot.phase = .counting
-        publish(cue: .start)
+        publish(cue: nil)
         speech.say("يلا نبدأ. \(snapshot.exerciseName). المجموعة الأولى")
+       
     }
 
     private func pause() {
@@ -76,7 +77,7 @@ final class WorkoutSessionController: ObservableObject {
     private func resume() {
         guard snapshot.phase == .paused else { return }
         snapshot.phase = .counting
-        publish(cue: .start)
+        publish(cue: nil)
         speech.say("كمّل")
     }
 
@@ -118,7 +119,13 @@ final class WorkoutSessionController: ObservableObject {
         publish(cue: cue)
         speech.say(correction, urgent: true)
     }
-
+    /// A movement that did not reach the target and was not counted.
+    /// Neutral on purpose: it says the rep was not counted, never what to change.
+    func repNotCounted() {
+        guard snapshot.phase == .counting else { return }
+        publish(cue: .notCounted)
+        speech.say("لم تُحسب")
+    }
     func bodyVisibility(_ visible: Bool) {
         guard snapshot.phase == .counting else { return }
         publish(cue: visible ? .found : .lost)
