@@ -1,0 +1,78 @@
+import CoreGraphics
+
+/// The three pictures of the body in Assets.
+enum BodySide: String, CaseIterable, Identifiable {
+    case front
+    case back
+    case side
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .front: "أمام"
+        case .back: "خلف"
+        case .side: "جانب"
+        }
+    }
+
+    var imageName: String {
+        switch self {
+        case .front: "BodyFront"
+        case .back: "BodyBack"
+        case .side: "BodySide"
+        }
+    }
+
+    /// In pixels. The muscle spots below use the same numbers.
+    var imageSize: CGSize {
+        switch self {
+        case .front: CGSize(width: 385, height: 960)
+        case .back: CGSize(width: 373, height: 960)
+        case .side: CGSize(width: 339, height: 960)
+        }
+    }
+}
+
+enum Muscle: String {
+    case quads
+    case hamstrings
+    case glutes
+    case abs
+    case lowerBack
+    case chest
+    case triceps
+
+    var name: String {
+        switch self {
+        case .quads: "الفخذ"
+        case .hamstrings: "خلف الفخذ"
+        case .glutes: "الأرداف"
+        case .abs: "البطن"
+        case .lowerBack: "أسفل الظهر"
+        case .chest: "الصدر"
+        case .triceps: "خلف الذراع"
+        }
+    }
+
+    /// Where the muscle is on each picture. Empty when it cannot be seen from there.
+    func spots(on side: BodySide) -> [CGRect] {
+        switch (self, side) {
+        case (.quads, .front): [spot(143, 612, 44, 88), spot(250, 612, 44, 88)]
+        case (.quads, .side): [spot(128, 612, 42, 88), spot(222, 622, 40, 86)]
+        case (.hamstrings, .back): [spot(140, 622, 40, 82), spot(234, 622, 40, 82)]
+        case (.glutes, .back): [spot(150, 446, 44, 46), spot(224, 446, 44, 46)]
+        case (.abs, .front): [spot(196, 312, 36, 58)]
+        case (.abs, .side): [spot(170, 322, 30, 56)]
+        case (.lowerBack, .back): [spot(187, 348, 34, 30)]
+        case (.chest, .front): [spot(155, 238, 46, 30), spot(238, 238, 46, 30)]
+        case (.chest, .side): [spot(178, 236, 40, 30)]
+        case (.triceps, .back): [spot(70, 292, 18, 42), spot(302, 292, 18, 42)]
+        default: []
+        }
+    }
+
+    private func spot(_ centerX: CGFloat, _ centerY: CGFloat, _ halfWidth: CGFloat, _ halfHeight: CGFloat) -> CGRect {
+        CGRect(x: centerX - halfWidth, y: centerY - halfHeight, width: halfWidth * 2, height: halfHeight * 2)
+    }
+}

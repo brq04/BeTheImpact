@@ -1,8 +1,6 @@
 import Foundation
 
 extension Int {
-    /// The number as the app shows it: Western digits (1 2 3).
-    var arabic: String {
-        String(self)
-    }
+    /// The number as shown in the app: Western digits (1 2 3), no grouping separators.
+    var arabic: String { String(self) }
 }
