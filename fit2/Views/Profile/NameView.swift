@@ -2,12 +2,12 @@ import SwiftUI
 
 /// Adds or changes the user's name.
 struct NameView: View {
-    let store: ProfileStore
+    let store: DataStore
 
     @State private var name: String
     @Environment(\.dismiss) private var dismiss
 
-    init(store: ProfileStore) {
+    init(store: DataStore) {
         self.store = store
         _name = State(initialValue: store.profile.name)
     }
@@ -36,7 +36,7 @@ struct NameView: View {
     }
 
     private func save() {
-        store.profile.name = name.trimmingCharacters(in: .whitespaces)
+        store.rename(name)
         dismiss()
     }
 }

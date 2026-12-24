@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Name, totals and schedule.
 struct ProfileView: View {
-    let store: ProfileStore
+    let store: DataStore
 
     private var profile: UserProfile { store.profile }
 
@@ -12,7 +12,7 @@ struct ProfileView: View {
                 VStack(spacing: 20) {
                     avatar
                     name
-                    ProfileStats(profile: profile)
+                    ProfileStats(totals: store.totals)
                     schedule
                 }
                 .padding()
@@ -80,7 +80,7 @@ struct ProfileView: View {
 
 /// Three totals in one card.
 struct ProfileStats: View {
-    let profile: UserProfile
+    let totals: ProfileTotals
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -91,11 +91,11 @@ struct ProfileStats: View {
 
     var body: some View {
         layout {
-            stat(profile.workoutsDone.arabic, "تمارين")
+            stat(totals.workouts.arabic, "تمارين")
             Divider()
-            stat(profile.accuracy.map { "\($0.arabic)%" } ?? "—", "عدّات صحيحة")
+            stat(totals.accuracy.map { "\($0.arabic)%" } ?? "—", "عدّات صحيحة")
             Divider()
-            stat(profile.minutes.arabic, "دقيقة")
+            stat(totals.minutes.arabic, "دقيقة")
         }
         .padding()
         .background(Color(.cardBackground), in: .rect(cornerRadius: 22))
@@ -117,21 +117,23 @@ struct ProfileStats: View {
 
 /// The schedule screen opened from the profile. Saving goes back.
 private struct ScheduleEditor: View {
-    let store: ProfileStore
+    let store: DataStore
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         ScheduleView(current: store.profile.plan ?? .fullBody) { plan in
-            store.profile.plan = plan
+            store.choose(plan)
             dismiss()
         }
     }
 }
 
-#Preview("له اسم") { ProfileView(store: .preview()).appEnvironment() }
+#Preview("له اسم") {
+    ProfileView(store: .preview(workout: WorkoutViewModel.preview(.summary).progress)).appEnvironment()
+}
 #Preview("بدون اسم") { ProfileView(store: .emptyPreview).appEnvironment() }
 #Preview("الإحصائيات") {
-    ProfileStats(profile: ProfileStore.preview().profile).padding().appEnvironment()
+    ProfileStats(totals: ProfileTotals(workouts: 9, minutes: 240, correctReps: 85, totalReps: 100)).padding().appEnvironment()
 }
 #Preview("خط كبير جدًا") {
     ProfileView(store: .preview()).appEnvironment().dynamicTypeSize(.accessibility3)
