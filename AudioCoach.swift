@@ -8,6 +8,7 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
     private(set) var isSettingUp = true
 
     private let synthesizer = AVSpeechSynthesizer()
+    private let introPlayer = ExerciseIntroPlayer()
     private let voice = AVSpeechSynthesisVoice(language: "ar-SA")
     private var currentUtterance: AVSpeechUtterance?
     private var currentPriority = 0
@@ -93,12 +94,31 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
         try? session.setActive(true)
     }
 
-    func stop() { synthesizer.stopSpeaking(at: .immediate) }
+    func stop() {
+        synthesizer.stopSpeaking(at: .immediate)
+        introPlayer.stop()
+    }
 
     func restartSetup() { beginSetup() }
 
+    // MARK: شرح التمرين (الصوت المسجّل)
+
+    /// زر الإعادة: يشغّل الشرح مرة ثانية، وبعدها يبدأ ضبط الوضع من جديد.
+    func replayIntro() {
+        guard let exercise = currentExercise else { return }
+        beginSetup()
+        playIntro(for: exercise)
+    }
+
+    /// يشغّل شرح التمرين (إذا له تسجيل). ضبط الوضع ينتظر لين يخلص.
+    private func playIntro(for exercise: Exercise) {
+        guard !isMuted, introPlayer.play(for: exercise) else { return }
+        onSpeak?("شرح التمرين")   // يظهر في معلومات المطوّر فوق الشاشة
+    }
+
     private func beginSetup() {
         synthesizer.stopSpeaking(at: .immediate)
+        introPlayer.stop()
         isSettingUp = true
         introPending = true
         pendingIssue = nil
@@ -117,7 +137,8 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
     // MARK: Setup mode (call once per frame, main thread)
 
     func observeSetup(status: SetupStatus) {
-        guard isSettingUp else { return }
+        // ننتظر لين يخلص شرح التمرين وفترة الهدوء اللي بعده
+        guard isSettingUp, !introPlayer.isBusy else { return }
         let now = Date()
 
         if introPending {
@@ -172,6 +193,7 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
             currentExercise = exercise
             lastReps = state.reps
             beginSetup()
+            playIntro(for: exercise)   // الشرح أول، بعدها ضبط الوضع
             return
         }
 

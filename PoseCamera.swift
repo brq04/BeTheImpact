@@ -71,6 +71,12 @@ final class PoseCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         if muted { coach.stop() }
     }
 
+    /// زر الإعادة: يشغّل الشرح مرة ثانية، وبعدها يبدأ ضبط الوضع من جديد.
+    func replayIntro() {
+        coach.replayIntro()
+        queue.async { self.setupGuide.reset() }
+    }
+
     func restartSetup() {
         coach.restartSetup()
         queue.async { self.setupGuide.reset() }

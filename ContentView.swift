@@ -42,6 +42,18 @@ struct ContentView: View {
                     .padding(12)
                     .background(.black.opacity(0.6), in: Circle())
             }
+            if ExerciseIntroPlayer.hasIntro(for: camera.exercise) {
+                Button {
+                    camera.replayIntro()
+                } label: {
+                    Image(systemName: "questionmark.bubble.fill")
+                        .font(.title3)
+                        .foregroundColor(.white)
+                        .padding(12)
+                        .background(.black.opacity(0.6), in: Circle())
+                }
+                .accessibilityLabel("أعد شرح التمرين")
+            }
         }
         .padding(.trailing, 16)
         .padding(.top, 60)
