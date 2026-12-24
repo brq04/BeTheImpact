@@ -13,6 +13,13 @@ struct SummaryView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .largeTitle) private var ringSize: CGFloat = 132
 
+    /// Side by side normally. Stacked when the user picks an accessibility text size.
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 8))
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
@@ -24,7 +31,7 @@ struct SummaryView: View {
             .padding()
         }
         .safeAreaInset(edge: .bottom) {
-            AppButton(title: "تم", action: onDone)
+            AppButton(title: "عُد إلى تمريني", action: onDone)
                 .padding()
         }
     }
@@ -32,17 +39,11 @@ struct SummaryView: View {
     private var hero: some View {
         VStack(spacing: 16) {
             ZStack {
-                Circle()
-                    .stroke(Color.white.opacity(0.12), lineWidth: 10)
-                Circle()
-                    .trim(from: 0, to: summary.accuracyProgress)
-                    .stroke(Color.brand, style: StrokeStyle(lineWidth: 10, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
+                ProgressRing(progress: summary.accuracyProgress)
                 Image(systemName: "checkmark")
                     .font(.largeTitle.weight(.bold))
                     .foregroundStyle(Color(.successGreen))
             }
-            .padding(5)
             .frame(width: ringSize, height: ringSize)
             .accessibilityHidden(true)
 
@@ -63,13 +64,11 @@ struct SummaryView: View {
     }
 
     private var stats: some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(spacing: 8))
-            : AnyLayout(HStackLayout(spacing: 8))
-
-        return layout {
+        layout {
             stat(value: "\(summary.minutes.arabic) د", label: "المدة", spoken: "المدة \(summary.minutes.arabic) دقيقة")
-            stat(value: summary.calories.arabic, label: "سعرة", spoken: "\(summary.calories.arabic) سعرة")
+            if let calories = summary.calories {
+                stat(value: calories.arabic, label: "سعرة", spoken: "\(calories.arabic) سعرة")
+            }
             stat(value: summary.corrections.arabic, label: "تصحيحات", spoken: "التصحيحات \(summary.corrections.arabic)")
         }
     }
@@ -129,7 +128,7 @@ struct SummaryView: View {
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
 
-            HStack(spacing: 8) {
+            layout {
                 ForEach(Feeling.allCases, id: \.self) { feeling in
                     let isSelected = selectedFeeling == feeling
                     Button {
@@ -143,6 +142,7 @@ struct SummaryView: View {
                             .background(isSelected ? Color.brand : Color(.secondaryFill), in: .capsule)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("التمرين \(feeling.title)")
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }
@@ -162,4 +162,12 @@ struct SummaryView: View {
     return SummaryView(summary: viewModel.summary, headline: viewModel.summaryHeadline, title: viewModel.summaryTitle,
                        detail: viewModel.summaryDetail, selectedFeeling: .right, onSelectFeeling: { _ in }, onDone: {})
         .appEnvironment()
+}
+
+#Preview("خط كبير جدًا") {
+    let viewModel = WorkoutViewModel.preview(.summary)
+    return SummaryView(summary: viewModel.summary, headline: viewModel.summaryHeadline, title: viewModel.summaryTitle,
+                       detail: viewModel.summaryDetail, selectedFeeling: .right, onSelectFeeling: { _ in }, onDone: {})
+        .appEnvironment()
+        .dynamicTypeSize(.accessibility3)
 }

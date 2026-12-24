@@ -41,7 +41,7 @@ struct WorkoutBanner: View {
 
 #Preview {
     VStack(spacing: 16) {
-        WorkoutBanner(text: "انزل قليلًا، باقي ٤ درجات", symbol: "speaker.wave.2.fill", tone: .neutral)
+        WorkoutBanner(text: "انزل قليلًا، باقي 4 درجات", symbol: "speaker.wave.2.fill", tone: .neutral)
         WorkoutBanner(text: "احتُسبت", symbol: "checkmark", tone: .success)
         WorkoutBanner(text: "ركبتاك مائلتان للداخل", symbol: "xmark", tone: .error)
     }

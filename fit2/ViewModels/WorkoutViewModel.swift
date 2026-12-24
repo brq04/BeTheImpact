@@ -32,202 +32,226 @@ struct WorkoutFeedback {
 
 @Observable
 final class WorkoutViewModel {
-    var state: WorkoutState
+    private(set) var state: WorkoutState
 
-    // Session. Temporary values: they come from the schedule later.
-    var exerciseName: String
-    var setNumber: Int
-    var setsTotal: Int
-    var repsDone: Int
-    var repsTarget: Int
-    var isWatchConnected: Bool
-    var plan: WorkoutPlan
-    var summary: WorkoutSummary
+    // Session
+    let plan: TrainingPlan
+    let exercises: [Exercise]
+    private(set) var exerciseIndex: Int
+    private(set) var setNumber: Int
+    private(set) var repsDone: Int
+    var isWatchConnected = false
 
-    // Live texts. Temporary values: they come from the detection engine later.
-    var movementName: String
-    var liveCue: String
-    var mistakeTitle: String
-    var mistakeFix: String
+    // Live texts. The detection engine sends them.
+    private(set) var movementName = "نزول"
+    private(set) var liveCue = "انزل قليلًا، باقي 4 درجات"
+    private(set) var mistakeTitle = "ركبتاك مائلتان للداخل"
+    private(set) var mistakeFix = "اجعل ركبتيك على خط أصابع قدميك."
 
     // Rest
     let restDuration = 60
-    var restSecondsLeft = 60
+    private(set) var restSecondsLeft = 60
 
-    var feeling: Feeling?
     var isEndConfirmPresented = false
 
-    init(state: WorkoutState, exerciseName: String, setNumber: Int, setsTotal: Int,
-         repsDone: Int, repsTarget: Int, isWatchConnected: Bool,
-         plan: WorkoutPlan, summary: WorkoutSummary,
-         movementName: String, liveCue: String, mistakeTitle: String, mistakeFix: String) {
-        self.state = state
-        self.exerciseName = exerciseName
-        self.setNumber = setNumber
-        self.setsTotal = setsTotal
-        self.repsDone = repsDone
-        self.repsTarget = repsTarget
-        self.isWatchConnected = isWatchConnected
+    // Results
+    private(set) var sets: [SetResult]
+    private var skippedIDs: [String]
+    private var correctInSet: Int
+    private var corrections: Int
+    private(set) var isRepeating = false
+
+    // Training time. It stops while the workout is paused.
+    private var savedSeconds: Int
+    private var runningSince: Date?
+
+    /// Called whenever there is something new to save.
+    var onChange: () -> Void = {}
+
+    var feeling: Feeling? {
+        didSet { onChange() }
+    }
+
+    /// Starts from `progress`: a new workout, or one the user left earlier.
+    init(plan: TrainingPlan = .fullBody, progress: WorkoutProgress = WorkoutProgress(),
+         state: WorkoutState = .counting) {
         self.plan = plan
-        self.summary = summary
-        self.movementName = movementName
-        self.liveCue = liveCue
-        self.mistakeTitle = mistakeTitle
-        self.mistakeFix = mistakeFix
+        exercises = plan.exercises
+        self.state = state
+        exerciseIndex = min(progress.exerciseIndex, plan.exercises.count - 1)
+        setNumber = progress.setNumber
+        repsDone = progress.repsDone
+        correctInSet = progress.correctInSet
+        sets = progress.sets
+        skippedIDs = progress.skippedIDs
+        corrections = progress.corrections
+        savedSeconds = progress.seconds
+        feeling = progress.feeling
+        runningSince = .now
     }
 
-    // MARK: - Navigation bar
+    // MARK: - Progress
 
-    var screenTitle: String {
-        switch state {
-        case .resting: "راحة"
-        case .skipped: "تمرين اليوم"
-        case .summary: ""
-        default: "\(exerciseName) · المجموعة \(setNumber.arabic) من \(setsTotal.arabic)"
+    /// What to save right now.
+    var progress: WorkoutProgress {
+        var progress = WorkoutProgress(exerciseIndex: exerciseIndex, setNumber: setNumber,
+                                       repsDone: repsDone, correctInSet: correctInSet,
+                                       sets: sets, skippedIDs: skippedIDs, corrections: corrections,
+                                       seconds: seconds, feeling: feeling, isFinished: state == .summary)
+        if state == .resting {
+            // This set is done, so the user continues from the next one.
+            progress.exerciseIndex = setNumber < setsTotal ? exerciseIndex : exerciseIndex + 1
+            progress.setNumber = setNumber < setsTotal ? setNumber + 1 : 1
+            progress.repsDone = 0
+            progress.correctInSet = 0
+        } else if state == .skipped {
+            // Not decided yet, so the user comes back to this exercise.
+            progress.skippedIDs.removeAll { $0 == exercise.id }
+        }
+        return progress
+    }
+
+    var summary: WorkoutSummary { WorkoutSummary(plan: plan, progress: progress) }
+
+    private var seconds: Int {
+        savedSeconds + Int(runningSince.map { Date.now.timeIntervalSince($0) } ?? 0)
+    }
+
+    private func stopClock() {
+        savedSeconds = seconds
+        runningSince = nil
+    }
+
+    // MARK: - Current exercise
+
+    var exercise: Exercise { exercises[exerciseIndex] }
+    var setsTotal: Int { exercise.sets }
+    var repsTarget: Int { exercise.target }
+
+    var nextExercise: Exercise? {
+        exerciseIndex + 1 < exercises.count ? exercises[exerciseIndex + 1] : nil
+    }
+
+    // MARK: - Plan
+
+    var todayPlan: TodayPlan {
+        TodayPlan(plan: plan, exercises: exercises.enumerated().map { index, item in
+            let isCurrent = index == exerciseIndex
+            let status: PlanExercise.Status = if skippedIDs.contains(item.id) {
+                .skipped
+            } else if index < exerciseIndex {
+                .done
+            } else if index == exerciseIndex + 1 {
+                .next
+            } else {
+                .upcoming
+            }
+            let detail = isCurrent && setNumber > 1
+                ? "أنهيت مجموعة \((setNumber - 1).arabic) من \(item.sets.arabic)"
+                : item.detail
+            return PlanExercise(id: item.id, name: item.name, detail: detail, status: status,
+                                canReturn: isCurrent && status == .skipped)
+        })
+    }
+
+    // MARK: - From the detection engine
+    // The camera code calls only these six functions.
+
+    /// The user is moving. `cue` is what to do right now.
+    func showCue(_ cue: String, movement: String) {
+        guard isCounting else { return }
+        liveCue = cue
+        movementName = movement
+        state = .counting
+    }
+
+    /// One correct rep, or one correct second.
+    func countRep() {
+        guard isCounting, repsDone < repsTarget else { return }
+        repsDone += 1
+        if !isRepeating { correctInSet += 1 }
+        isRepeating = false
+
+        if repsDone == repsTarget {
+            finishSet()
+        } else {
+            state = exercise.unit == .reps ? .counted : .counting
         }
     }
 
-    var showsCloseButton: Bool { state != .summary }
-
-    // MARK: - Counting texts
-
-    var repsLabel: String {
-        "العدّة \(repsDone.arabic) من \(repsTarget.arabic)"
+    /// A wrong rep. It is not counted, and the user repeats it.
+    func rejectRep(mistake: String, fix: String) {
+        guard isCounting else { return }
+        mistakeTitle = mistake
+        mistakeFix = fix
+        corrections += 1
+        isRepeating = true
+        state = .wrong
     }
 
-    var remainingText: String {
-        let remaining = max(repsTarget - repsDone, 0)
-        return remaining == 0 ? "اكتملت المجموعة" : "باقي \(repsText(remaining))"
+    /// The camera did not see the rep well enough to judge it.
+    func flagUnsureRep() {
+        if isCounting { state = .unsure }
     }
 
-    var feedback: WorkoutFeedback {
-        switch state {
-        case .counted:
-            WorkoutFeedback(bannerText: "احتُسبت", bannerSymbol: "checkmark", tone: .success,
-                            title: repsDone.arabicWord, subtitle: remainingText,
-                            message: "نقرة واحدة في الساعة.", canCountManually: false)
-        case .wrong:
-            WorkoutFeedback(bannerText: mistakeTitle, bannerSymbol: "xmark", tone: .error,
-                            title: "أعد العدّة", subtitle: "لم تُحتسب",
-                            message: mistakeFix, canCountManually: false)
-        case .unsure:
-            WorkoutFeedback(bannerText: "لم أرَ الحركة جيدًا", bannerSymbol: "eye", tone: .neutral,
-                            title: "لم أحتسبها", subtitle: "ليس لأنها خاطئة",
-                            message: nil, canCountManually: true)
-        default:
-            WorkoutFeedback(bannerText: liveCue, bannerSymbol: "speaker.wave.2.fill", tone: .neutral,
-                            title: movementName, subtitle: remainingText,
-                            message: "أعدّ معك وأصحّح بالصوت.", canCountManually: false)
-        }
+    func loseBody() {
+        if isCounting { state = .lostFrame }
     }
 
-    // MARK: - Paused texts
-
-    var pausedDetail: String {
-        "\(exerciseName) · المجموعة \(setNumber.arabic) · \(repsDone.arabic) من \(repsTarget.arabic)"
-    }
-
-    var setProgress: Double {
-        repsTarget > 0 ? min(Double(repsDone) / Double(repsTarget), 1) : 0
-    }
-
-    // MARK: - Rest texts
-
-    var restTimeText: String {
-        String(format: "%d:%02d", restSecondsLeft / 60, restSecondsLeft % 60)
-    }
-
-    var restTimerLabel: String {
-        "باقي \(restSecondsLeft.arabic) ثانية من الراحة"
-    }
-
-    var restProgress: Double {
-        Double(restSecondsLeft) / Double(restDuration)
-    }
-
-    var restFinishedText: String {
-        "انتهت المجموعة \(setNumber.arabic) · \(repsDone.arabic) من \(repsTarget.arabic) صحيحة"
-    }
-
-    var nextSetText: String {
-        "المجموعة \((setNumber + 1).arabic) من \(setsTotal.arabic) · \(repsText(repsTarget))"
-    }
-
-    // MARK: - End confirmation texts
-
-    var endConfirmMessage: String {
-        let saved = "سأحفظ ما أنجزته، وتتابع الباقي لاحقًا من «تمريني»."
-        let setsDone = setNumber - 1
-        switch setsDone {
-        case ...0: return saved
-        case 1: return "أنهيت مجموعة واحدة. " + saved
-        case 2: return "أنهيت مجموعتين. " + saved
-        default: return "أنهيت \(setsDone.arabic) مجموعات. " + saved
-        }
-    }
-
-    var skipOnlyTitle: String { "تخطَّ \(exerciseName) فقط" }
-
-    // MARK: - Skipped texts
-
-    var continueTitle: String {
-        plan.nextExerciseName.map { "تابع: \($0)" } ?? "تابع"
-    }
-
-    // MARK: - Summary texts
-
-    var summaryHeadline: String { "أنهيت تمرين اليوم · \(summary.workoutName)" }
-
-    var summaryTitle: String { "\(summary.accuracy.arabic)% عدّات صحيحة" }
-
-    var summaryDetail: String {
-        "\(summary.correctReps.arabic) من \(summary.totalReps.arabic)، والتصحيحات \(summary.corrections.arabic)"
+    func findBody() {
+        if state == .lostFrame { state = .counting }
     }
 
     // MARK: - Actions
 
-    func pause() { state = .paused }
-
-    func resume() { state = .counting }
-
-    /// VoiceOver two-finger double tap. Works only while exercising.
-    func togglePause() {
+    /// Reps count only here. Not while the "end workout?" question is open.
+    var isCounting: Bool {
         switch state {
-        case .paused: resume()
-        case .counting, .counted, .wrong, .unsure: pause()
-        default: break
+        case .counting, .counted, .wrong, .unsure: !isEndConfirmPresented
+        default: false
         }
     }
 
-    func restartSet() {
-        repsDone = 0
+    func pause() {
+        stopClock()
+        state = .paused
+        onChange()
+    }
+
+    func resume() {
+        if runningSince == nil { runningSince = .now }
         state = .counting
     }
 
-    func countManually() {
-        repsDone = min(repsDone + 1, repsTarget)
-        if repsDone == repsTarget {
-            finishSet()
-        } else {
-            state = .counted
+    /// A call came in, or the user went to another app.
+    func appWentToBackground() {
+        if isCounting || state == .lostFrame { pause() }
+    }
+
+    /// VoiceOver two-finger double tap. Works only while exercising.
+    func togglePause() {
+        if state == .paused {
+            resume()
+        } else if isCounting {
+            pause()
         }
     }
 
-    /// The detection engine calls this when the set is complete.
-    func finishSet() {
-        if setNumber < setsTotal {
-            restSecondsLeft = restDuration
-            state = .resting
-        } else {
-            state = .summary   // TODO: move to the next exercise when the plan has one.
-        }
+    /// Repeats the same set, also from the rest screen after finishing it.
+    func restartSet() {
+        if state == .resting { sets.removeLast() }
+        beginSet()
     }
 
     func startNextSet() {
         guard state == .resting else { return }
-        setNumber += 1
-        repsDone = 0
-        state = .counting
+        if setNumber < setsTotal {
+            setNumber += 1
+        } else {
+            exerciseIndex += 1
+            setNumber = 1
+        }
+        beginSet()
     }
 
     /// Counts the rest down, then starts the next set.
@@ -247,25 +271,55 @@ final class WorkoutViewModel {
 
     func skipExercise() {
         isEndConfirmPresented = false
+        skippedIDs.append(exercise.id)
         state = .skipped
     }
 
-    func returnToSkipped() { state = .counting }
+    func returnToSkipped() {
+        skippedIDs.removeAll { $0 == exercise.id }
+        state = .counting
+    }
 
     func continueAfterSkip() {
-        // TODO: load the next exercise from the plan.
-        state = .counting
+        saveSet()
+        guard nextExercise != nil else {
+            finishWorkout()
+            return
+        }
+        exerciseIndex += 1
+        setNumber = 1
+        beginSet()
+        onChange()
     }
 
     // MARK: - Helpers
 
-    /// "عدّة واحدة", "عدّتان", "5 عدّات", "12 عدّة".
-    private func repsText(_ count: Int) -> String {
-        switch count {
-        case 1: "عدّة واحدة"
-        case 2: "عدّتان"
-        case 3...10: "\(count.arabic) عدّات"
-        default: "\(count.arabic) عدّة"
+    private func beginSet() {
+        repsDone = 0
+        correctInSet = 0
+        isRepeating = false
+        resume()
+    }
+
+    private func finishSet() {
+        saveSet()
+        if setNumber == setsTotal && nextExercise == nil {
+            finishWorkout()
+        } else {
+            restSecondsLeft = restDuration
+            state = .resting
+            onChange()
         }
+    }
+
+    private func finishWorkout() {
+        stopClock()
+        state = .summary
+        onChange()
+    }
+
+    private func saveSet() {
+        guard repsDone > 0 else { return }
+        sets.append(SetResult(exerciseID: exercise.id, setNumber: setNumber, counted: repsDone, correct: correctInSet))
     }
 }

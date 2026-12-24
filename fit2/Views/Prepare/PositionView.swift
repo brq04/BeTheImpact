@@ -31,7 +31,7 @@ struct PositionView: View {
         }
         .navigationTitle("خذ موضعك")
         .safeAreaInset(edge: .bottom) {
-            AppButton(title: "أراك كاملًا، لنبدأ", action: onReady)
+            AppButton(title: "أنا جاهز، انتقل إلى الشرح", action: onReady)
                 .padding()
         }
     }
@@ -58,7 +58,13 @@ struct PositionView: View {
     }
 }
 
-#Preview {
+#Preview("خذ موضعك") {
     NavigationStack { PositionView(onReady: {}) }
         .appEnvironment()
+}
+
+#Preview("خط كبير جدًا") {
+    NavigationStack { PositionView(onReady: {}) }
+        .appEnvironment()
+        .dynamicTypeSize(.accessibility3)
 }

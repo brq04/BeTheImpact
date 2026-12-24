@@ -54,16 +54,8 @@ struct HomeHeroCard: View {
     }
 
     private var button: some View {
-        Button(action: onButtonTap) {
-            Label(content.buttonTitle, systemImage: content.buttonSymbol)
-                .font(.headline)
-                .foregroundStyle(content.isPrimaryButton ? .black : .white)
-                .frame(maxWidth: .infinity)
-        }
-        .buttonStyle(.borderedProminent)
-        .buttonBorderShape(.capsule)
-        .controlSize(.large)
-        .tint(content.isPrimaryButton ? Color.brand : Color(.secondaryFill))
+        AppButton(title: content.buttonTitle, symbol: content.buttonSymbol,
+                  kind: content.isPrimaryButton ? .primary : .secondary, action: onButtonTap)
     }
 
     /// One soft orange light behind the glass. Decoration only.

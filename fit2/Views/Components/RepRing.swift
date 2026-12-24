@@ -33,8 +33,8 @@ struct RepRing: View {
 
 #Preview {
     HStack(spacing: 24) {
-        RepRing(done: 8, total: 12, label: "العدّة ٨ من ١٢")
-        RepRing(done: 9, total: 12, label: "العدّة ٩ من ١٢", color: Color(.successGreen))
+        RepRing(done: 8, total: 12, label: "العدّة 8 من 12")
+        RepRing(done: 9, total: 12, label: "العدّة 9 من 12", color: Color(.successGreen))
     }
     .padding()
     .appEnvironment()

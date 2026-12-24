@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A ring split into equal segments. Not used in Home anymore: kept for the workout screen (reps).
+/// A ring split into equal segments, one per rep.
 struct SegmentedRing: View {
     let total: Int
     let done: Int

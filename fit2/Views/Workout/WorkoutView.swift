@@ -1,8 +1,12 @@
+import Accessibility
 import SwiftUI
 
 struct WorkoutView: View {
     @State var viewModel: WorkoutViewModel
-    var onExit: () -> Void = {}
+    var onFinish: () -> Void = {}
+    var onLeave: () -> Void = {}
+
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack {
@@ -10,12 +14,17 @@ struct WorkoutView: View {
                 CameraPlaceholder()
                 content
             }
+            // Demo only: delete this line when the detection code is connected.
+            .task { await DemoDetector.run(viewModel) }
+            .onChange(of: scenePhase) {
+                if scenePhase == .background { viewModel.appWentToBackground() }
+            }
             .navigationTitle(viewModel.screenTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if viewModel.showsCloseButton {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("إغلاق", systemImage: "xmark", action: viewModel.close)
+                        Button("إنهاء التمرين", systemImage: "xmark", action: viewModel.close)
                     }
                 }
                 if viewModel.isWatchConnected {
@@ -26,8 +35,10 @@ struct WorkoutView: View {
                     }
                 }
             }
-            // VoiceOver: two-finger double tap pauses and resumes.
+            // Two-finger double tap pauses and resumes, with VoiceOver and without it.
             .accessibilityAction(.magicTap, viewModel.togglePause)
+            .gesture(TwoFingerDoubleTap(action: viewModel.togglePause))
+            .onChange(of: viewModel.state) { old, _ in announceChange(from: old) }
             .sheet(isPresented: $viewModel.isEndConfirmPresented) {
                 EndConfirmView(message: viewModel.endConfirmMessage,
                                skipTitle: viewModel.skipOnlyTitle,
@@ -55,20 +66,20 @@ struct WorkoutView: View {
         case .resting:
             RestView(timeText: viewModel.restTimeText, timerLabel: viewModel.restTimerLabel,
                      progress: viewModel.restProgress, finishedText: viewModel.restFinishedText,
-                     nextText: viewModel.nextSetText,
+                     nextText: viewModel.nextSetText, nextButtonTitle: viewModel.nextButtonTitle,
                      onNext: viewModel.startNextSet, onRestart: viewModel.restartSet)
                 .background(.black)
                 .task { await viewModel.runRestTimer() }
         case .skipped:
-            SkippedView(plan: viewModel.plan, continueTitle: viewModel.continueTitle,
-                        onReturn: viewModel.returnToSkipped, onContinue: viewModel.continueAfterSkip)
+            PlanView(today: viewModel.todayPlan, buttonTitle: viewModel.continueTitle, buttonSymbol: "play.fill",
+                     onReturn: viewModel.returnToSkipped, onStart: viewModel.continueAfterSkip)
                 .background(.black)
         case .summary:
             SummaryView(summary: viewModel.summary, headline: viewModel.summaryHeadline,
                         title: viewModel.summaryTitle, detail: viewModel.summaryDetail,
                         selectedFeeling: viewModel.feeling,
                         onSelectFeeling: { viewModel.feeling = $0 },
-                        onDone: onExit)
+                        onDone: onFinish)
                 .background(.black)
         }
     }
@@ -78,22 +89,39 @@ struct WorkoutView: View {
             WorkoutBanner(text: viewModel.feedback.bannerText,
                           symbol: viewModel.feedback.bannerSymbol,
                           tone: viewModel.feedback.tone)
-            Spacer()
-            WorkoutSheet(feedback: viewModel.feedback,
-                         repsDone: viewModel.repsDone,
-                         repsTarget: viewModel.repsTarget,
-                         repsLabel: viewModel.repsLabel,
-                         onCountManually: viewModel.countManually,
-                         onRestart: viewModel.restartSet,
-                         onPause: viewModel.pause,
-                         onSkip: viewModel.skipExercise)
+            // Scrolls only when very large text does not fit.
+            ViewThatFits(in: .vertical) {
+                sheet
+                ScrollView { sheet }
+            }
+            .frame(maxHeight: .infinity, alignment: .bottom)
         }
         .padding(8)
     }
 
+    private var sheet: some View {
+        WorkoutSheet(feedback: viewModel.feedback,
+                     repsDone: viewModel.repsDone,
+                     repsTarget: viewModel.repsTarget,
+                     repsLabel: viewModel.repsLabel,
+                     onCountManually: viewModel.countRep,
+                     onRestart: viewModel.restartSet,
+                     onPause: viewModel.pause,
+                     onSkip: viewModel.skipExercise)
+    }
+
+    /// Tells VoiceOver users what changed, because the screen changes on its own.
+    /// Review this when the voice coach is connected, so the two do not talk over each other.
+    private func announceChange(from old: WorkoutState) {
+        guard let text = viewModel.announcement(from: old) else { return }
+        var message = AttributedString(text)
+        message.accessibilitySpeechAnnouncementPriority = viewModel.state == .counted ? .default : .high
+        AccessibilityNotification.Announcement(message).post()
+    }
+
     private func endWorkout() {
         viewModel.dismissEndConfirm()
-        onExit()
+        onLeave()
     }
 }
 
@@ -102,13 +130,16 @@ private struct CameraPlaceholder: View {
     var body: some View {
         ZStack {
             Color.black
-            Image(systemName: "figure.strengthtraining.functional")
-                .font(.largeTitle)
-                .imageScale(.large)
-                .foregroundStyle(.quaternary)
+            VStack(spacing: 12) {
+                Image(systemName: "figure.strengthtraining.functional")
+                    .font(.largeTitle)
+                    .imageScale(.large)
+                Text("العدّ هنا تجريبي. الكاميرا لم توصل بعد.")
+                    .font(.footnote)
+            }
+            .foregroundStyle(.secondary)
         }
         .ignoresSafeArea()
-        .accessibilityHidden(true)
     }
 }
 
@@ -121,3 +152,6 @@ private struct CameraPlaceholder: View {
 #Preview("راحة") { WorkoutView(viewModel: .preview(.resting)).appEnvironment() }
 #Preview("تخطّيت") { WorkoutView(viewModel: .preview(.skipped)).appEnvironment() }
 #Preview("الملخص") { WorkoutView(viewModel: .preview(.summary)).appEnvironment() }
+#Preview("خط كبير جدًا") {
+    WorkoutView(viewModel: .preview(.counting)).appEnvironment().dynamicTypeSize(.accessibility3)
+}

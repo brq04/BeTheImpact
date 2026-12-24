@@ -74,7 +74,7 @@ struct ProfileView: View {
             .background(Color(.cardBackground), in: .rect(cornerRadius: 22))
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
+        .accessibilityLabel("الجدول: \(profile.plan?.title ?? "لم تختر بعد"). غيّر جدولك")
     }
 }
 
@@ -82,8 +82,15 @@ struct ProfileView: View {
 struct ProfileStats: View {
     let profile: UserProfile
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Side by side normally. Stacked when the user picks an accessibility text size.
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout())
+    }
+
     var body: some View {
-        HStack {
+        layout {
             stat(profile.workoutsDone.arabic, "تمارين")
             Divider()
             stat(profile.accuracy.map { "\($0.arabic)%" } ?? "—", "عدّات صحيحة")
@@ -123,3 +130,9 @@ private struct ScheduleEditor: View {
 
 #Preview("له اسم") { ProfileView(store: .preview()).appEnvironment() }
 #Preview("بدون اسم") { ProfileView(store: .emptyPreview).appEnvironment() }
+#Preview("الإحصائيات") {
+    ProfileStats(profile: ProfileStore.preview().profile).padding().appEnvironment()
+}
+#Preview("خط كبير جدًا") {
+    ProfileView(store: .preview()).appEnvironment().dynamicTypeSize(.accessibility3)
+}

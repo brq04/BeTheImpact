@@ -26,7 +26,7 @@ struct WorkoutSheet: View {
 
             Text("نقرتان بإصبعين في أي مكان توقفان التمرين")
                 .font(.footnote)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
         }
         .padding(20)
@@ -57,7 +57,7 @@ struct WorkoutSheet: View {
             .accessibilityElement(children: .combine)
 
             if feedback.canCountManually {
-                AppButton(title: "احتسبها", kind: .secondary, action: onCountManually)
+                AppButton(title: "احتسب العدّة", kind: .secondary, action: onCountManually)
             }
         }
     }
@@ -66,7 +66,7 @@ struct WorkoutSheet: View {
         HStack(alignment: .bottom, spacing: 20) {
             ControlButton(title: "أعد المجموعة", caption: "أعد",
                           symbol: "arrow.counterclockwise", action: onRestart)
-            ControlButton(title: "إيقاف مؤقت", caption: "أوقف",
+            ControlButton(title: "أوقف مؤقتًا", caption: "أوقف",
                           symbol: "pause.fill", isPrimary: true, action: onPause)
             ControlButton(title: "تخطَّ التمرين", caption: "تخطَّ",
                           symbol: "forward.end.fill", action: onSkip)

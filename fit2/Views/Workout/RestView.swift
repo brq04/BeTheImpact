@@ -7,10 +7,12 @@ struct RestView: View {
     let progress: Double         // 1 → 0
     let finishedText: String
     let nextText: String
+    let nextButtonTitle: String
     let onNext: () -> Void
     let onRestart: () -> Void
 
-    @ScaledMetric(relativeTo: .largeTitle) private var ringSize: CGFloat = 248
+    @ScaledMetric(relativeTo: .largeTitle) private var scaledSize: CGFloat = 248
+    private var ringSize: CGFloat { min(scaledSize, 300) }      // never wider than the screen
 
     var body: some View {
         ScrollView {
@@ -29,7 +31,7 @@ struct RestView: View {
         }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 8) {
-                AppButton(title: "ابدأ المجموعة التالية", action: onNext)
+                AppButton(title: nextButtonTitle, symbol: "play.fill", action: onNext)
                 AppButton(title: "أعد المجموعة", symbol: "arrow.counterclockwise", kind: .secondary, action: onRestart)
             }
             .padding()
@@ -38,12 +40,7 @@ struct RestView: View {
 
     private var timer: some View {
         ZStack {
-            Circle()
-                .stroke(Color.white.opacity(0.12), lineWidth: 12)
-            Circle()
-                .trim(from: 0, to: progress)
-                .stroke(Color.brand, style: StrokeStyle(lineWidth: 12, lineCap: .round))
-                .rotationEffect(.degrees(-90))
+            ProgressRing(progress: progress, lineWidth: 12)
 
             VStack(spacing: 2) {
                 Text(timeText)
@@ -54,7 +51,6 @@ struct RestView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .padding(6)
         .frame(width: ringSize, height: ringSize)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(timerLabel)
@@ -82,10 +78,21 @@ struct RestView: View {
     }
 }
 
-#Preview {
+#Preview("راحة") {
     let viewModel = WorkoutViewModel.preview(.resting)
     return RestView(timeText: viewModel.restTimeText, timerLabel: viewModel.restTimerLabel,
                     progress: viewModel.restProgress, finishedText: viewModel.restFinishedText,
-                    nextText: viewModel.nextSetText, onNext: {}, onRestart: {})
+                    nextText: viewModel.nextSetText, nextButtonTitle: viewModel.nextButtonTitle,
+                    onNext: {}, onRestart: {})
         .appEnvironment()
+}
+
+#Preview("خط كبير جدًا") {
+    let viewModel = WorkoutViewModel.preview(.resting)
+    return RestView(timeText: viewModel.restTimeText, timerLabel: viewModel.restTimerLabel,
+                    progress: viewModel.restProgress, finishedText: viewModel.restFinishedText,
+                    nextText: viewModel.nextSetText, nextButtonTitle: viewModel.nextButtonTitle,
+                    onNext: {}, onRestart: {})
+        .appEnvironment()
+        .dynamicTypeSize(.accessibility3)
 }

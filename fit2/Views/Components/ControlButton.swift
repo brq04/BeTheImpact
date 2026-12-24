@@ -11,7 +11,8 @@ struct ControlButton: View {
     @ScaledMetric(relativeTo: .title3) private var regularSize: CGFloat = 52
     @ScaledMetric(relativeTo: .title) private var primarySize: CGFloat = 72
 
-    private var size: CGFloat { isPrimary ? primarySize : regularSize }
+    /// Grows with the text size, up to what fits three in a row.
+    private var size: CGFloat { isPrimary ? min(primarySize, 104) : min(regularSize, 76) }
 
     var body: some View {
         Button(action: action) {
@@ -25,6 +26,8 @@ struct ControlButton: View {
                 Text(caption)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
             }
         }
         .buttonStyle(.plain)
@@ -35,7 +38,7 @@ struct ControlButton: View {
 #Preview {
     HStack(alignment: .bottom, spacing: 20) {
         ControlButton(title: "أعد المجموعة", caption: "أعد", symbol: "arrow.counterclockwise", action: {})
-        ControlButton(title: "إيقاف مؤقت", caption: "أوقف", symbol: "pause.fill", isPrimary: true, action: {})
+        ControlButton(title: "أوقف مؤقتًا", caption: "أوقف", symbol: "pause.fill", isPrimary: true, action: {})
         ControlButton(title: "تخطَّ التمرين", caption: "تخطَّ", symbol: "forward.end.fill", action: {})
     }
     .padding()

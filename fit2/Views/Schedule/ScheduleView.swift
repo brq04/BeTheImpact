@@ -88,3 +88,12 @@ struct PlanOption: View {
         .appEnvironment()
         .dynamicTypeSize(.accessibility3)
 }
+
+#Preview("بطاقة جدول") {
+    VStack {
+        PlanOption(plan: .fullBody, isSelected: true, action: {})
+        PlanOption(plan: .lowerBody, isSelected: false, action: {})
+    }
+    .padding()
+    .appEnvironment()
+}

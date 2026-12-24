@@ -37,4 +37,10 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
 
     /// "سكوات · بلانك · ضغط على الركبة"
     var exercisesText: String { exercises.map(\.name).joined(separator: " · ") }
+
+    /// "سكوات · المجموعة 2 من 3"
+    func positionText(exerciseIndex: Int, setNumber: Int) -> String {
+        let exercise = exercises[min(exerciseIndex, exercises.count - 1)]
+        return "\(exercise.name) · المجموعة \(setNumber.arabic) من \(exercise.sets.arabic)"
+    }
 }

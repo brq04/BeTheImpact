@@ -23,15 +23,16 @@ struct PausedView: View {
                 }
                 .multilineTextAlignment(.center)
                 .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
 
-                InfoChip(text: "تابع بنقرتين بإصبعين، أو بنقرتين على الساعة", symbol: "applewatch")
+                InfoChip(text: "انقر نقرتين بإصبعين لتتابع", symbol: "hand.tap.fill")
             }
             .padding(.horizontal, 32)
             .frame(maxWidth: .infinity)
         }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 8) {
-                AppButton(title: "تابع", symbol: "play.fill", action: onResume)
+                AppButton(title: "تابع التمرين", symbol: "play.fill", action: onResume)
                 AppButton(title: "أعد المجموعة", symbol: "arrow.counterclockwise", kind: .secondary, action: onRestart)
                 Button("إنهاء التمرين", action: onEnd)
                     .font(.headline)
@@ -44,12 +45,7 @@ struct PausedView: View {
     /// How far the set got, with a pause mark inside. Decoration only: the text says the same.
     private var ring: some View {
         ZStack {
-            Circle()
-                .stroke(Color.white.opacity(0.12), lineWidth: 9)
-            Circle()
-                .trim(from: 0, to: progress)
-                .stroke(Color.white.opacity(0.6), style: StrokeStyle(lineWidth: 9, lineCap: .round))
-                .rotationEffect(.degrees(-90))
+            ProgressRing(progress: progress, lineWidth: 9, color: .white.opacity(0.6))
             Image(systemName: "pause.fill")
                 .font(.largeTitle)
         }

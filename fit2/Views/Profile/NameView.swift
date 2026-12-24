@@ -30,7 +30,7 @@ struct NameView: View {
         }
         .navigationTitle("ما اسمك؟")
         .safeAreaInset(edge: .bottom) {
-            AppButton(title: "احفظ", action: save)
+            AppButton(title: "احفظ اسمي", action: save)
                 .padding()
         }
     }

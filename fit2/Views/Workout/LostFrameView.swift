@@ -10,7 +10,7 @@ struct LostFrameView: View {
             VStack(spacing: 16) {
                 InfoChip(text: "العدّ متوقف", symbol: "pause.fill")
 
-                radar
+                RadarFigure()
                     .padding(.top, 24)
 
                 VStack(spacing: 8) {
@@ -22,6 +22,7 @@ struct LostFrameView: View {
                 }
                 .multilineTextAlignment(.center)
                 .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
 
                 InfoChip(text: "أوجّهك بالنغمة والصوت", symbol: "speaker.wave.2.fill", color: Color(.softCream))
             }
@@ -31,25 +32,11 @@ struct LostFrameView: View {
         }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 8) {
-                AppButton(title: "عدت، تابع", action: onResume)
-                AppButton(title: "أوقف التمرين", kind: .secondary, action: onPause)
+                AppButton(title: "عدت إلى مكاني، تابع", action: onResume)
+                AppButton(title: "أوقف مؤقتًا", kind: .secondary, action: onPause)
             }
             .padding()
         }
-    }
-
-    /// Rings around a figure. Decoration only.
-    private var radar: some View {
-        ZStack {
-            Circle().strokeBorder(Color.brand.opacity(0.25), lineWidth: 1.5)
-            Circle().strokeBorder(Color.brand.opacity(0.45), lineWidth: 1.5).padding(20)
-            Circle().fill(Color.brand.opacity(0.2)).padding(40)
-            Circle().strokeBorder(Color.brand, lineWidth: 1.5).padding(40)
-            Image(systemName: "figure.stand")
-                .font(.largeTitle)
-        }
-        .frame(width: 148, height: 148)
-        .accessibilityHidden(true)
     }
 }
 

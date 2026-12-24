@@ -10,7 +10,8 @@ struct ActivityArcs: View {
 
     let arcs: [Arc]
 
-    @ScaledMetric(relativeTo: .headline) private var size: CGFloat = 140
+    @ScaledMetric(relativeTo: .headline) private var scaledSize: CGFloat = 140
+    private var size: CGFloat { min(scaledSize, 240) }      // never wider than the card
     private let lineWidth: CGFloat = 12
     private let spacing: CGFloat = 5
 
