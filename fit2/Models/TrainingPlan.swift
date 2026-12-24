@@ -16,26 +16,36 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
         }
     }
 
-    var exercises: [Exercise] {
+    /// Only exercises the team's detection code can count.
+    var exercises: [TrainingExercise] {
         switch self {
-        case .fullBody: [.squat, .plank, .kneePushUp]
-        case .lowerBody: [.squat, .lunge, .gluteBridge]
-        case .upperBody: [.kneePushUp, .plank, .superman]
+        case .fullBody: [.squat, .pushUp, .lunge]
+        case .lowerBody: [.squat, .lunge, .deadlift]
+        case .upperBody: [.shoulderPress, .row, .curl]
         }
     }
 
     var muscles: [Muscle] {
         switch self {
-        case .fullBody: [.quads, .abs, .chest]
-        case .lowerBody: [.quads, .glutes]
-        case .upperBody: [.chest, .abs, .lowerBack]
+        case .fullBody: [.quads, .glutes, .chest]
+        case .lowerBody: [.quads, .glutes, .hamstrings]
+        case .upperBody: [.shoulders, .upperBack, .biceps]
         }
     }
 
-    /// "15 دقيقة · 3 تمارين"
-    var detail: String { "15 دقيقة · \(exercises.count.arabic) تمارين" }
+    var equipment: String {
+        switch self {
+        case .fullBody: "بدون أدوات"
+        case .lowerBody, .upperBody: "تحتاج دمبل"
+        }
+    }
 
-    /// "سكوات · بلانك · ضغط على الركبة"
+    var minutes: Int { 15 }
+
+    /// "15 دقيقة · 3 تمارين"
+    var detail: String { "\(minutes.counted(.minute)) · \(exercises.count.counted(.exercise))" }
+
+    /// "سكوات · تمرين الضغط · لانجز"
     var exercisesText: String { exercises.map(\.name).joined(separator: " · ") }
 
     /// "سكوات · المجموعة 2 من 3"

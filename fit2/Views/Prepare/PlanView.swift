@@ -35,6 +35,9 @@ struct PlanView: View {
                 Text(today.plan.detail)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                Text(today.plan.equipment)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
                 Text(today.plan.muscles.map(\.name).joined(separator: " · "))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.brand)
@@ -65,7 +68,7 @@ struct PlanView: View {
     }
 
     private func row(number: Int, exercise: PlanExercise) -> some View {
-        rowLayout {
+        AdaptiveStack {
             Text(number.arabic)
                 .font(.headline)
                 .monospacedDigit()
@@ -97,13 +100,6 @@ struct PlanView: View {
         .padding()
     }
 
-    /// Side by side normally. Stacked when the user picks an accessibility text size.
-    private var rowLayout: AnyLayout {
-        dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
-            : AnyLayout(HStackLayout(spacing: 12))
-    }
-
     private func smallButton(_ title: String, label: String, action: @escaping () -> Void) -> some View {
         Button(title, action: action)
             .font(.subheadline.weight(.semibold))
@@ -125,14 +121,14 @@ struct PlanView: View {
 
 #Preview("قبل التمرين") {
     NavigationStack {
-        PlanView(today: WorkoutViewModel().todayPlan, buttonTitle: "التالي: خذ موضعك", buttonSymbol: "arrow.forward",
+        PlanView(today: TrainingViewModel().todayPlan, buttonTitle: "التالي: شرح سكوات", buttonSymbol: "arrow.forward",
                  onExplain: { _ in }, onStart: {})
     }
     .appEnvironment()
 }
 
 #Preview("بعد التخطي") {
-    let viewModel = WorkoutViewModel.preview(.skipped)
+    let viewModel = TrainingViewModel.preview(.skipped)
     return NavigationStack {
         PlanView(today: viewModel.todayPlan, buttonTitle: viewModel.continueTitle, buttonSymbol: "play.fill", onStart: {})
     }

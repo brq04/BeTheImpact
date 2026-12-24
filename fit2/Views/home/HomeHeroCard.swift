@@ -69,8 +69,8 @@ struct HomeHeroCard: View {
     }
 }
 
-#Preview("لا جدول") {
-    HomeHeroCard(content: HomeViewModel.preview(.noSchedule).card, progressText: "", onButtonTap: {})
+#Preview("لا خطة") {
+    HomeHeroCard(content: HomeViewModel.preview(.noPlan).card, progressText: "", onButtonTap: {})
         .padding()
         .appEnvironment()
 }

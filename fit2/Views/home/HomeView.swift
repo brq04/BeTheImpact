@@ -4,7 +4,7 @@ struct HomeView: View {
     @State var viewModel: HomeViewModel
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $viewModel.path) {
             ScrollView {
                 VStack(spacing: 12) {
                     HomeHeroCard(content: viewModel.card,
@@ -18,11 +18,34 @@ struct HomeView: View {
                 .padding(.horizontal)
             }
             .navigationTitle("تمريني")
+            .navigationDestination(for: HomeRoute.self, destination: screen)
+        }
+        .fullScreenCover(isPresented: $viewModel.isWorkoutPresented) {
+            if let workout = viewModel.workout {
+                TrainingView(viewModel: workout,
+                             onFinish: viewModel.finishWorkout,
+                             onLeave: viewModel.leaveWorkout)
+                    .appEnvironment()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func screen(for route: HomeRoute) -> some View {
+        switch route {
+        case .planPicker:
+            PlanPickerView(onSave: viewModel.choosePlan)
+        case .plan:
+            PlanView(today: viewModel.todayPlan, buttonTitle: viewModel.planButtonTitle, buttonSymbol: "arrow.forward",
+                     onExplain: { viewModel.explain(exerciseID: $0) },
+                     onStart: viewModel.startWorkout)
+        case .explanation(let exercise):
+            LearnView(exercise: exercise)
         }
     }
 }
 
-#Preview("لا جدول") { HomeView(viewModel: .preview(.noSchedule)).appEnvironment() }
+#Preview("لا خطة") { HomeView(viewModel: .preview(.noPlan)).appEnvironment() }
 #Preview("لم يبدأ") { HomeView(viewModel: .preview(.ready)).appEnvironment() }
 #Preview("في المنتصف") { HomeView(viewModel: .preview(.inProgress)).appEnvironment() }
 #Preview("أنهى") { HomeView(viewModel: .preview(.done)).appEnvironment() }

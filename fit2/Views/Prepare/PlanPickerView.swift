@@ -1,20 +1,25 @@
 import SwiftUI
 
 /// The user picks one of the ready plans.
-struct ScheduleView: View {
+struct PlanPickerView: View {
+    let current: TrainingPlan?
+    let hasUnfinishedWorkout: Bool      // changing the plan would drop it
     let onSave: (TrainingPlan) -> Void
 
     @State private var selection: TrainingPlan
+    @State private var isChangeConfirmPresented = false
 
-    init(current: TrainingPlan = .fullBody, onSave: @escaping (TrainingPlan) -> Void) {
-        _selection = State(initialValue: current)
+    init(current: TrainingPlan? = nil, hasUnfinishedWorkout: Bool = false, onSave: @escaping (TrainingPlan) -> Void) {
+        self.current = current
+        self.hasUnfinishedWorkout = hasUnfinishedWorkout
+        _selection = State(initialValue: current ?? .fullBody)
         self.onSave = onSave
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("ابدأ بجدول جاهز. ويمكنك تغييره في أي وقت.")
+                Text("ابدأ بخطة جاهزة، ويمكنك تغييرها في أي وقت.")
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .padding(.bottom, 8)
@@ -25,10 +30,24 @@ struct ScheduleView: View {
             }
             .padding()
         }
-        .navigationTitle("اختر جدولك")
+        .navigationTitle("اختر خطتك")
         .safeAreaInset(edge: .bottom) {
-            AppButton(title: "احفظ جدولي") { onSave(selection) }
+            AppButton(title: "احفظ خطتي", action: saveTapped)
                 .padding()
+        }
+        .alert("تغيير الخطة؟", isPresented: $isChangeConfirmPresented) {
+            Button("أبقِ خطتي", role: .cancel) {}
+            Button("غيّر الخطة", role: .destructive) { onSave(selection) }
+        } message: {
+            Text("لديك تمرين لم تكمله. إذا غيّرت الخطة، يُحذف ولا يمكنك متابعته.")
+        }
+    }
+
+    private func saveTapped() {
+        if hasUnfinishedWorkout && selection != current {
+            isChangeConfirmPresented = true
+        } else {
+            onSave(selection)
         }
     }
 }
@@ -55,6 +74,9 @@ struct PlanOption: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.leading)
+                    Text(plan.equipment)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
 
                 Spacer(minLength: 0)
@@ -79,17 +101,17 @@ struct PlanOption: View {
 }
 
 #Preview {
-    NavigationStack { ScheduleView(onSave: { _ in }) }
+    NavigationStack { PlanPickerView(onSave: { _ in }) }
         .appEnvironment()
 }
 
 #Preview("خط كبير جدًا") {
-    NavigationStack { ScheduleView(onSave: { _ in }) }
+    NavigationStack { PlanPickerView(onSave: { _ in }) }
         .appEnvironment()
         .dynamicTypeSize(.accessibility3)
 }
 
-#Preview("بطاقة جدول") {
+#Preview("بطاقة خطة") {
     VStack {
         PlanOption(plan: .fullBody, isSelected: true, action: {})
         PlanOption(plan: .lowerBody, isSelected: false, action: {})

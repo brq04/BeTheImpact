@@ -2,12 +2,12 @@ import SwiftUI
 
 /// How to do the exercise, and which muscles it works.
 struct LearnView: View {
-    let exercise: Exercise
+    let exercise: TrainingExercise
     var onStart: (() -> Void)?      // nil when opened only to read
 
     @State private var side: BodySide
 
-    init(exercise: Exercise, onStart: (() -> Void)? = nil) {
+    init(exercise: TrainingExercise, onStart: (() -> Void)? = nil) {
         self.exercise = exercise
         self.onStart = onStart
         // Opens on the side that shows the main muscle.
@@ -86,12 +86,12 @@ struct LearnView: View {
 }
 
 #Preview("للقراءة فقط") {
-    NavigationStack { LearnView(exercise: .plank) }
+    NavigationStack { LearnView(exercise: .shoulderPress) }
         .appEnvironment()
 }
 
 #Preview("خط كبير جدًا") {
-    NavigationStack { LearnView(exercise: .kneePushUp, onStart: {}) }
+    NavigationStack { LearnView(exercise: .pushUp, onStart: {}) }
         .appEnvironment()
         .dynamicTypeSize(.accessibility3)
 }

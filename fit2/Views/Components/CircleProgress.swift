@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A plain ring that fills up. Decoration only: the screen always writes the same number.
-struct ProgressRing: View {
+struct CircleProgress: View {
     let progress: Double        // 0–1
     var lineWidth: CGFloat = 10
     var color: Color = .brand
@@ -22,8 +22,8 @@ struct ProgressRing: View {
 
 #Preview {
     HStack(spacing: 24) {
-        ProgressRing(progress: 0.3)
-        ProgressRing(progress: 0.85, lineWidth: 6, color: Color(.successGreen))
+        CircleProgress(progress: 0.3)
+        CircleProgress(progress: 0.85, lineWidth: 6, color: Color(.successGreen))
     }
     .frame(height: 140)
     .padding()

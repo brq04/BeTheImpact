@@ -11,11 +11,9 @@ struct WorkoutSheet: View {
     let onPause: () -> Void
     let onSkip: () -> Void
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
     var body: some View {
         VStack(spacing: 20) {
-            layout {
+            AdaptiveStack(rowAlignment: .top, spacing: 16) {
                 texts
                     .frame(maxWidth: .infinity, alignment: .leading)
                 RepRing(done: repsDone, total: repsTarget, label: repsLabel,
@@ -31,13 +29,6 @@ struct WorkoutSheet: View {
         }
         .padding(20)
         .background(.ultraThinMaterial, in: .rect(cornerRadius: 36))
-    }
-
-    /// Side by side normally. Stacked when the user picks an accessibility text size.
-    private var layout: AnyLayout {
-        dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 16))
-            : AnyLayout(HStackLayout(alignment: .top, spacing: 16))
     }
 
     private var texts: some View {
@@ -75,7 +66,7 @@ struct WorkoutSheet: View {
 }
 
 #Preview("يعدّ") {
-    let viewModel = WorkoutViewModel.preview(.counting)
+    let viewModel = TrainingViewModel.preview(.counting)
     return WorkoutSheet(feedback: viewModel.feedback, repsDone: viewModel.repsDone, repsTarget: viewModel.repsTarget,
                         repsLabel: viewModel.repsLabel, onCountManually: {}, onRestart: {}, onPause: {}, onSkip: {})
         .padding(8)
@@ -83,7 +74,7 @@ struct WorkoutSheet: View {
 }
 
 #Preview("لم أرها") {
-    let viewModel = WorkoutViewModel.preview(.unsure)
+    let viewModel = TrainingViewModel.preview(.unsure)
     return WorkoutSheet(feedback: viewModel.feedback, repsDone: viewModel.repsDone, repsTarget: viewModel.repsTarget,
                         repsLabel: viewModel.repsLabel, onCountManually: {}, onRestart: {}, onPause: {}, onSkip: {})
         .padding(8)

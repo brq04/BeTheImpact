@@ -45,7 +45,7 @@ struct PausedView: View {
     /// How far the set got, with a pause mark inside. Decoration only: the text says the same.
     private var ring: some View {
         ZStack {
-            ProgressRing(progress: progress, lineWidth: 9, color: .white.opacity(0.6))
+            CircleProgress(progress: progress, lineWidth: 9, color: .white.opacity(0.6))
             Image(systemName: "pause.fill")
                 .font(.largeTitle)
         }
@@ -55,7 +55,7 @@ struct PausedView: View {
 }
 
 #Preview {
-    let viewModel = WorkoutViewModel.preview(.paused)
+    let viewModel = TrainingViewModel.preview(.paused)
     return PausedView(detail: viewModel.pausedDetail, progress: viewModel.setProgress,
                       onResume: {}, onRestart: {}, onEnd: {})
         .appEnvironment()

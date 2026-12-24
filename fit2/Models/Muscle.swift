@@ -40,7 +40,10 @@ enum Muscle: String {
     case glutes
     case abs
     case lowerBack
+    case upperBack
     case chest
+    case shoulders
+    case biceps
     case triceps
 
     var name: String {
@@ -50,7 +53,10 @@ enum Muscle: String {
         case .glutes: "الأرداف"
         case .abs: "البطن"
         case .lowerBack: "أسفل الظهر"
+        case .upperBack: "أعلى الظهر"
         case .chest: "الصدر"
+        case .shoulders: "الأكتاف"
+        case .biceps: "أمام الذراع"
         case .triceps: "خلف الذراع"
         }
     }
@@ -65,8 +71,14 @@ enum Muscle: String {
         case (.abs, .front): [spot(196, 312, 36, 58)]
         case (.abs, .side): [spot(170, 322, 30, 56)]
         case (.lowerBack, .back): [spot(187, 348, 34, 30)]
+        case (.upperBack, .back): [spot(145, 265, 34, 58), spot(235, 265, 34, 58)]
         case (.chest, .front): [spot(155, 238, 46, 30), spot(238, 238, 46, 30)]
         case (.chest, .side): [spot(178, 236, 40, 30)]
+        case (.shoulders, .front): [spot(86, 205, 26, 38), spot(303, 205, 26, 38)]
+        case (.shoulders, .back): [spot(75, 205, 26, 36), spot(303, 205, 26, 36)]
+        case (.shoulders, .side): [spot(272, 205, 34, 42)]
+        case (.biceps, .front): [spot(78, 286, 20, 42), spot(312, 286, 20, 42)]
+        case (.biceps, .side): [spot(280, 290, 24, 44)]
         case (.triceps, .back): [spot(70, 292, 18, 42), spot(302, 292, 18, 42)]
         default: []
         }

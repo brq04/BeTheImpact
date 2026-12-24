@@ -19,7 +19,7 @@ struct InfoChip: View {
 #Preview {
     VStack(spacing: 12) {
         InfoChip(text: "العدّ متوقف", symbol: "pause.fill")
-        InfoChip(text: "أوجّهك بالنغمة والصوت", symbol: "speaker.wave.2.fill", color: Color(.softCream))
+        InfoChip(text: "انقر نقرتين بإصبعين لتتابع", symbol: "hand.tap.fill", color: Color(.softCream))
     }
     .padding()
     .appEnvironment()

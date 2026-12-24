@@ -36,7 +36,7 @@ struct EndConfirmView: View {
 }
 
 #Preview {
-    let viewModel = WorkoutViewModel.preview(.counting)
+    let viewModel = TrainingViewModel.preview(.counting)
     return EndConfirmView(message: viewModel.endConfirmMessage, skipTitle: viewModel.skipOnlyTitle,
                           onContinue: {}, onSkip: {}, onEnd: {})
         .appEnvironment()

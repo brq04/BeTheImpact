@@ -31,7 +31,7 @@ struct NumberedSteps: View {
 }
 
 #Preview {
-    NumberedSteps(steps: Exercise.squat.steps)
+    NumberedSteps(steps: TrainingExercise.squat.steps)
         .padding()
         .appEnvironment()
 }

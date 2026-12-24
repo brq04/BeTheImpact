@@ -5,7 +5,7 @@ import SwiftData
 @Model
 final class UserProfile {
     var name: String = ""
-    var planID: String?         // nil until the user picks a schedule
+    var planID: String?         // nil until the user picks a plan
     var joinedAt: Date = Date.now
 
     init(name: String = "", plan: TrainingPlan? = nil) {

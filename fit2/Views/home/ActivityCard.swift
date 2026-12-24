@@ -5,19 +5,14 @@ struct ActivityCard: View {
     let accuracyText: String
     let summary: String
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .footnote) private var dotSize: CGFloat = 10
 
     var body: some View {
-        layout {
+        AdaptiveStack {
             rows
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            ActivityArcs(arcs: [
-                .init(progress: activity.minutesProgress, color: .brand),
-                .init(progress: activity.caloriesProgress, color: Color(.warmAmber)),
-                .init(progress: activity.accuracyProgress, color: Color(.softCream))
-            ])
+            ActivityArcs(arcs: arcs)
         }
         .padding()
         .background(Color(.cardBackground), in: .rect(cornerRadius: 28))
@@ -25,11 +20,13 @@ struct ActivityCard: View {
         .accessibilityLabel(summary)
     }
 
-    /// Side by side normally. Stacked when the user picks an accessibility text size.
-    private var layout: AnyLayout {
-        dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 16))
-            : AnyLayout(HStackLayout(spacing: 12))
+    private var arcs: [ActivityArcs.Arc] {
+        var arcs = [ActivityArcs.Arc(progress: activity.minutesProgress, color: .brand)]
+        if activity.calories != nil {
+            arcs.append(.init(progress: activity.caloriesProgress, color: Color(.warmAmber)))
+        }
+        arcs.append(.init(progress: activity.accuracyProgress, color: Color(.softCream)))
+        return arcs
     }
 
     private var rows: some View {
@@ -39,9 +36,11 @@ struct ActivityCard: View {
 
             Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 8) {
                 row(color: .brand, title: "دقائق التمرين",
-                    value: activity.minutes.arabic, goal: "/ \(activity.minutesGoal.arabic)")
-                row(color: Color(.warmAmber), title: "السعرات",
-                    value: activity.calories.arabic, goal: "/ \(activity.caloriesGoal.arabic)")
+                    value: activity.minutes.arabic, goal: activity.minutesGoal.map { "/ \($0.arabic)" } ?? "")
+                if let calories = activity.calories {
+                    row(color: Color(.warmAmber), title: "السعرات",
+                        value: calories.arabic, goal: "/ \(activity.caloriesGoal.arabic)")
+                }
                 row(color: Color(.softCream), title: "عدّات صحيحة",
                     value: accuracyText, goal: "")
             }
@@ -71,6 +70,13 @@ struct ActivityCard: View {
 #Preview("لم يبدأ") {
     let viewModel = HomeViewModel.preview(.ready)
     return ActivityCard(activity: viewModel.activity, accuracyText: viewModel.accuracyText, summary: viewModel.activitySummary)
+        .padding()
+        .appEnvironment()
+}
+
+#Preview("مع السعرات من صحة") {
+    let activity = TodayActivity(minutes: 14, minutesGoal: 25, calories: 120, caloriesGoal: 300, accuracy: 92)
+    return ActivityCard(activity: activity, accuracyText: "92%", summary: "")
         .padding()
         .appEnvironment()
 }

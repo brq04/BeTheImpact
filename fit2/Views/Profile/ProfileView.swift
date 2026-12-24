@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Name, totals and schedule.
+/// Name, totals and plan.
 struct ProfileView: View {
     let store: DataStore
 
@@ -13,7 +13,7 @@ struct ProfileView: View {
                     avatar
                     name
                     ProfileStats(totals: store.totals)
-                    schedule
+                    plan
                 }
                 .padding()
             }
@@ -52,15 +52,15 @@ struct ProfileView: View {
         .accessibilityLabel(profile.name.isEmpty ? "أضف اسمك" : "\(profile.name). عدّل اسمك")
     }
 
-    private var schedule: some View {
+    private var plan: some View {
         NavigationLink {
-            ScheduleEditor(store: store)
+            PlanEditor(store: store)
         } label: {
             HStack(spacing: 12) {
-                Image(systemName: "calendar")
+                Image(systemName: "list.bullet.clipboard")
                     .foregroundStyle(Color.brand)
                     .accessibilityHidden(true)
-                Text("الجدول")
+                Text("الخطة")
                 Spacer()
                 Text(profile.plan?.title ?? "لم تختر بعد")
                     .foregroundStyle(.secondary)
@@ -74,7 +74,7 @@ struct ProfileView: View {
             .background(Color(.cardBackground), in: .rect(cornerRadius: 22))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("الجدول: \(profile.plan?.title ?? "لم تختر بعد"). غيّر جدولك")
+        .accessibilityLabel("الخطة: \(profile.plan?.title ?? "لم تختر بعد"). غيّر خطتك")
     }
 }
 
@@ -82,26 +82,20 @@ struct ProfileView: View {
 struct ProfileStats: View {
     let totals: ProfileTotals
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    /// Side by side normally. Stacked when the user picks an accessibility text size.
-    private var layout: AnyLayout {
-        dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout())
-    }
-
     var body: some View {
-        layout {
-            stat(totals.workouts.arabic, "تمارين")
+        AdaptiveStack {
+            stat(totals.workouts.arabic, "تمارين", spoken: totals.workouts.counted(.exercise))
             Divider()
-            stat(totals.accuracy.map { "\($0.arabic)%" } ?? "—", "عدّات صحيحة")
+            stat(totals.accuracy.map { "\($0.arabic)%" } ?? "—", "عدّات صحيحة",
+                 spoken: totals.accuracy.map { "العدّات الصحيحة \($0.arabic) بالمئة" } ?? "لا عدّات بعد")
             Divider()
-            stat(totals.minutes.arabic, "دقيقة")
+            stat(totals.minutes.arabic, "دقائق", spoken: totals.minutes.counted(.minute))
         }
         .padding()
         .background(Color(.cardBackground), in: .rect(cornerRadius: 22))
     }
 
-    private func stat(_ value: String, _ label: String) -> some View {
+    private func stat(_ value: String, _ label: String, spoken: String) -> some View {
         VStack(spacing: 2) {
             Text(value)
                 .font(.title3.weight(.bold))
@@ -111,17 +105,18 @@ struct ProfileStats: View {
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spoken)
     }
 }
 
-/// The schedule screen opened from the profile. Saving goes back.
-private struct ScheduleEditor: View {
+/// The plan screen opened from the profile. Saving goes back.
+private struct PlanEditor: View {
     let store: DataStore
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        ScheduleView(current: store.profile.plan ?? .fullBody) { plan in
+        PlanPickerView(current: store.profile.plan, hasUnfinishedWorkout: store.unfinishedSession != nil) { plan in
             store.choose(plan)
             dismiss()
         }
@@ -129,7 +124,7 @@ private struct ScheduleEditor: View {
 }
 
 #Preview("له اسم") {
-    ProfileView(store: .preview(workout: WorkoutViewModel.preview(.summary).progress)).appEnvironment()
+    ProfileView(store: .preview(workout: TrainingViewModel.preview(.summary).progress)).appEnvironment()
 }
 #Preview("بدون اسم") { ProfileView(store: .emptyPreview).appEnvironment() }
 #Preview("الإحصائيات") {
