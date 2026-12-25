@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// The glass card at the top of Home. The only part that changes with the state.
+/// The main card at the top of Home. The only part that changes with the state.
 struct HomeHeroCard: View {
     let content: HomeCardContent
     let progressText: String
     let onButtonTap: () -> Void
+    var onSecondButtonTap: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -12,11 +13,12 @@ struct HomeHeroCard: View {
             if content.exercisesTotal > 0 {
                 progress
             }
-            button
+            buttons
         }
         .padding(20)
-        .background(.ultraThinMaterial, in: .rect(cornerRadius: 32))
         .background(alignment: .leading) { warmLight }
+        .background(Color(.cardBackground))
+        .clipShape(.rect(cornerRadius: .cardCorner))
     }
 
     private var texts: some View {
@@ -53,18 +55,23 @@ struct HomeHeroCard: View {
         .accessibilityLabel(progressText)
     }
 
-    private var button: some View {
-        AppButton(title: content.buttonTitle, symbol: content.buttonSymbol,
-                  kind: content.isPrimaryButton ? .primary : .secondary, action: onButtonTap)
+    private var buttons: some View {
+        VStack(spacing: 8) {
+            AppButton(title: content.buttonTitle, symbol: content.buttonSymbol,
+                      kind: content.isPrimaryButton ? .primary : .secondary, action: onButtonTap)
+            if let title = content.secondButtonTitle {
+                AppButton(title: title, symbol: "list.bullet", kind: .secondary, action: onSecondButtonTap)
+            }
+        }
     }
 
-    /// One soft orange light behind the glass. Decoration only.
+    /// One soft orange light inside the card. Decoration only.
     private var warmLight: some View {
         Circle()
             .fill(Color.brand)
             .frame(width: 240, height: 240)
             .blur(radius: 70)
-            .opacity(content.isPrimaryButton ? 0.7 : 0.35)
+            .opacity(content.isPrimaryButton ? 0.3 : 0.15)
             .accessibilityHidden(true)
     }
 }

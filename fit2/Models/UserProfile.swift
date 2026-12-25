@@ -22,7 +22,6 @@ final class UserProfile {
 /// Totals of all finished workouts.
 struct ProfileTotals {
     var workouts = 0
-    var minutes = 0
     var correctReps = 0
     var totalReps = 0
 

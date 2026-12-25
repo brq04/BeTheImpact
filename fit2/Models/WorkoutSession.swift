@@ -6,6 +6,7 @@ import SwiftData
 final class WorkoutSession {
     var planID: String
     var startedAt: Date = Date.now
+    var updatedAt: Date = Date.now
     var finishedAt: Date?       // nil while the user can still continue it
 
     // Where the user stopped

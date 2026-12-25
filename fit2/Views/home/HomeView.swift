@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @State var viewModel: HomeViewModel
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack(path: $viewModel.path) {
@@ -9,7 +10,8 @@ struct HomeView: View {
                 VStack(spacing: 12) {
                     HomeHeroCard(content: viewModel.card,
                                  progressText: viewModel.progressText,
-                                 onButtonTap: viewModel.cardButtonTapped)
+                                 onButtonTap: viewModel.cardButtonTapped,
+                                 onSecondButtonTap: viewModel.openPlan)
 
                     ActivityCard(activity: viewModel.activity,
                                  accuracyText: viewModel.accuracyText,
@@ -19,6 +21,9 @@ struct HomeView: View {
             }
             .navigationTitle("تمريني")
             .navigationDestination(for: HomeRoute.self, destination: screen)
+        }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active { viewModel.refreshToday() }
         }
         .fullScreenCover(isPresented: $viewModel.isWorkoutPresented) {
             if let workout = viewModel.workout {

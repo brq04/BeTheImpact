@@ -16,6 +16,7 @@ struct WorkoutSummary {
     let correctReps: Int    // correct from the first try
     let totalReps: Int
     let corrections: Int
+    let setsDone: Int       // finished to the last rep
     let minutes: Int
     let calories: Int?      // nil until Health is connected
     let results: [ExerciseResult]
@@ -54,6 +55,7 @@ struct PlanExercise: Identifiable {
     let id: String          // the exercise id
     let name: String
     let detail: String
+    let picture: ExercisePicture
     let status: Status
     var canReturn = false
 }
@@ -71,6 +73,9 @@ extension WorkoutSummary {
         }
 
         workoutName = plan.title
+        setsDone = plan.exercises.reduce(0) { total, exercise in
+            total + sets(of: exercise).filter { $0.counted >= exercise.target }.count
+        }
         correctReps = progress.sets.reduce(0) { $0 + $1.correct }
         totalReps = progress.sets.reduce(0) { $0 + $1.counted }
         corrections = progress.corrections

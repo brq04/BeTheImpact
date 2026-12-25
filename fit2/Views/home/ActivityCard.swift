@@ -15,13 +15,13 @@ struct ActivityCard: View {
             ActivityArcs(arcs: arcs)
         }
         .padding()
-        .background(Color(.cardBackground), in: .rect(cornerRadius: 28))
+        .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(summary)
     }
 
     private var arcs: [ActivityArcs.Arc] {
-        var arcs = [ActivityArcs.Arc(progress: activity.minutesProgress, color: .brand)]
+        var arcs = [ActivityArcs.Arc(progress: activity.setsProgress, color: .brand)]
         if activity.calories != nil {
             arcs.append(.init(progress: activity.caloriesProgress, color: Color(.warmAmber)))
         }
@@ -35,11 +35,11 @@ struct ActivityCard: View {
                 .font(.headline)
 
             Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 8) {
-                row(color: .brand, title: "دقائق التمرين",
-                    value: activity.minutes.arabic, goal: activity.minutesGoal.map { "/ \($0.arabic)" } ?? "")
+                row(color: .brand, title: "المجموعات",
+                    value: activity.sets.arabic, goal: "من \(activity.setsGoal.arabic)")
                 if let calories = activity.calories {
                     row(color: Color(.warmAmber), title: "السعرات",
-                        value: calories.arabic, goal: "/ \(activity.caloriesGoal.arabic)")
+                        value: calories.arabic, goal: "من \(activity.caloriesGoal.arabic)")
                 }
                 row(color: Color(.softCream), title: "عدّات صحيحة",
                     value: accuracyText, goal: "")
@@ -75,7 +75,7 @@ struct ActivityCard: View {
 }
 
 #Preview("مع السعرات من صحة") {
-    let activity = TodayActivity(minutes: 14, minutesGoal: 25, calories: 120, caloriesGoal: 300, accuracy: 92)
+    let activity = TodayActivity(sets: 4, setsGoal: 9, calories: 120, caloriesGoal: 300, accuracy: 92)
     return ActivityCard(activity: activity, accuracyText: "92%", summary: "")
         .padding()
         .appEnvironment()

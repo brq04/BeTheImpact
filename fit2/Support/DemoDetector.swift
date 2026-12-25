@@ -5,19 +5,40 @@ import Foundation
 enum DemoDetector {
     @MainActor
     static func run(_ viewModel: TrainingViewModel) async {
+        var leftIn: Set<String> = []        // exercises where the body already left the picture
         while !Task.isCancelled {
             try? await Task.sleep(for: .seconds(3))
             if Task.isCancelled { return }
+            step(viewModel, leftIn: &leftIn)
+        }
+    }
 
-            switch viewModel.state {
-            case .positioning:
-                guide(viewModel)
-            case .counting where viewModel.repsDone == 4 && viewModel.setNumber == 1 && !viewModel.isRepeating:
-                viewModel.rejectRep(fix: fix(for: viewModel.exercise))
-            case .counting:
+    /// One thing the camera could say.
+    @MainActor
+    static func step(_ viewModel: TrainingViewModel, leftIn: inout Set<String>) {
+        switch viewModel.state {
+        case .positioning: guide(viewModel)
+        case .lostFrame: viewModel.findBody()
+        case .counting where viewModel.repsDone == 4 && !viewModel.isRepeating: surprise(viewModel, leftIn: &leftIn)
+        case .counting, .wrong, .unsure: viewModel.countRep()
+        default: break       // the other screens wait for the user
+        }
+    }
+
+    /// Every exercise shows each case once: a wrong rep in the first set,
+    /// an unclear one in the second, and leaving the picture in the third.
+    @MainActor
+    private static func surprise(_ viewModel: TrainingViewModel, leftIn: inout Set<String>) {
+        switch viewModel.setNumber {
+        case 1:
+            viewModel.rejectRep(fix: fix(for: viewModel.exercise))
+        case 2:
+            viewModel.flagUnsureRep()
+        default:
+            if leftIn.insert(viewModel.exercise.id).inserted {
+                viewModel.loseBody("ابتعد خطوة إلى الخلف.")
+            } else {
                 viewModel.countRep()
-            default:
-                break       // the other screens wait for the user
             }
         }
     }

@@ -5,6 +5,7 @@ struct ControlButton: View {
     let title: String        // read by VoiceOver
     let caption: String      // short visible word
     let symbol: String
+    var hint = ""            // read by VoiceOver after the title
     var isPrimary = false
     let action: () -> Void
 
@@ -32,6 +33,7 @@ struct ControlButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(title)
+        .accessibilityHint(hint)
     }
 }
 

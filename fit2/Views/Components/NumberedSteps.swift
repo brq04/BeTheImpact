@@ -26,7 +26,7 @@ struct NumberedSteps: View {
                 .accessibilityElement(children: .combine)
             }
         }
-        .background(Color(.cardBackground), in: .rect(cornerRadius: 22))
+        .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
     }
 }
 

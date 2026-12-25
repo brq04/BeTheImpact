@@ -52,7 +52,7 @@ struct PlanPickerView: View {
     }
 }
 
-/// One ready plan. The whole card is the button.
+/// One ready plan, with a picture of each exercise. The whole card is the button.
 struct PlanOption: View {
     let plan: TrainingPlan
     let isSelected: Bool
@@ -62,41 +62,63 @@ struct PlanOption: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 14) {
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.title2)
-                    .foregroundStyle(isSelected ? Color.brand : Color.white.opacity(0.4))
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(plan.title)
-                        .font(.headline)
-                    Text(plan.exercisesText)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.leading)
-                    Text(plan.equipment)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-
-                Spacer(minLength: 0)
-
-                if !dynamicTypeSize.isAccessibilitySize {
-                    BodyPair()
-                        .frame(height: 88)
-                }
+            VStack(alignment: .leading, spacing: 12) {
+                header
+                exercises
             }
             .padding()
-            .background(Color(.cardBackground), in: .rect(cornerRadius: 24))
+            .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
             .overlay {
                 if isSelected {
-                    RoundedRectangle(cornerRadius: 24).strokeBorder(Color.brand, lineWidth: 1.5)
+                    RoundedRectangle(cornerRadius: .cardCorner).strokeBorder(Color.brand, lineWidth: 2)
                 }
             }
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(plan.title)، \(plan.equipment)، \(plan.exercisesText)")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private var header: some View {
+        HStack(spacing: 12) {
+            Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                .font(.title2)
+                .foregroundStyle(isSelected ? Color.brand : Color.white.opacity(0.4))
+
+            AdaptiveStack {
+                Text(plan.title)
+                    .font(.title3.weight(.bold))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text(plan.equipment)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    /// Three pictures side by side. Only the names when the text is too large for them.
+    @ViewBuilder
+    private var exercises: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            Text(plan.exercisesText)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.leading)
+        } else {
+            HStack(alignment: .top, spacing: 10) {
+                ForEach(plan.exercises) { exercise in
+                    VStack(spacing: 6) {
+                        ExerciseThumbnail(picture: exercise.picture)
+                            .frame(height: 84)
+                        Text(exercise.name)
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+        }
     }
 }
 

@@ -6,6 +6,7 @@ struct SummaryView: View {
     let headline: String
     let title: String
     let detail: String
+    let footnote: String
     let selectedFeeling: Feeling?
     let onSelectFeeling: (Feeling) -> Void
     let onDone: () -> Void
@@ -16,7 +17,6 @@ struct SummaryView: View {
         ScrollView {
             VStack(spacing: 24) {
                 hero
-                stats
                 results
                 feelings
             }
@@ -46,39 +46,15 @@ struct SummaryView: View {
                 Text(title)
                     .font(.largeTitle.weight(.heavy))
                 Text(detail)
-                    .font(.subheadline)
+                    .font(.headline)
+                Text(footnote)
+                    .font(.footnote)
                     .foregroundStyle(.secondary)
             }
             .multilineTextAlignment(.center)
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
         }
-    }
-
-    private var stats: some View {
-        AdaptiveStack(spacing: 8) {
-            stat(value: "\(summary.minutes.arabic) د", label: "المدة", spoken: "المدة \(summary.minutes.counted(.minute))")
-            if let calories = summary.calories {
-                stat(value: calories.arabic, label: "سعرة", spoken: calories.counted(.calorie))
-            }
-            stat(value: summary.corrections.arabic, label: "تصحيحات", spoken: "التصحيحات \(summary.corrections.arabic)")
-        }
-    }
-
-    private func stat(value: String, label: String, spoken: String) -> some View {
-        VStack(spacing: 2) {
-            Text(value)
-                .font(.title2.weight(.bold))
-                .monospacedDigit()
-            Text(label)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 14)
-        .background(.ultraThinMaterial, in: .rect(cornerRadius: 20))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(spoken)
     }
 
     private var results: some View {
@@ -105,7 +81,7 @@ struct SummaryView: View {
                 .accessibilityLabel("\(result.name): \(result.done.arabic) من \(result.target.counted(.rep))")
             }
         }
-        .background(Color(.cardBackground), in: .rect(cornerRadius: 22))
+        .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
     }
 
     private var feelings: some View {
@@ -145,21 +121,21 @@ struct SummaryView: View {
 #Preview("بدون اختيار") {
     let viewModel = TrainingViewModel.preview(.summary)
     return SummaryView(summary: viewModel.summary, headline: viewModel.summaryHeadline, title: viewModel.summaryTitle,
-                       detail: viewModel.summaryDetail, selectedFeeling: nil, onSelectFeeling: { _ in }, onDone: {})
+                       detail: viewModel.summaryDetail, footnote: viewModel.summaryFootnote, selectedFeeling: nil, onSelectFeeling: { _ in }, onDone: {})
         .appEnvironment()
 }
 
 #Preview("مناسب") {
     let viewModel = TrainingViewModel.preview(.summary)
     return SummaryView(summary: viewModel.summary, headline: viewModel.summaryHeadline, title: viewModel.summaryTitle,
-                       detail: viewModel.summaryDetail, selectedFeeling: .right, onSelectFeeling: { _ in }, onDone: {})
+                       detail: viewModel.summaryDetail, footnote: viewModel.summaryFootnote, selectedFeeling: .right, onSelectFeeling: { _ in }, onDone: {})
         .appEnvironment()
 }
 
 #Preview("خط كبير جدًا") {
     let viewModel = TrainingViewModel.preview(.summary)
     return SummaryView(summary: viewModel.summary, headline: viewModel.summaryHeadline, title: viewModel.summaryTitle,
-                       detail: viewModel.summaryDetail, selectedFeeling: .right, onSelectFeeling: { _ in }, onDone: {})
+                       detail: viewModel.summaryDetail, footnote: viewModel.summaryFootnote, selectedFeeling: .right, onSelectFeeling: { _ in }, onDone: {})
         .appEnvironment()
         .dynamicTypeSize(.accessibility3)
 }

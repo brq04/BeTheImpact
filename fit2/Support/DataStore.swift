@@ -7,6 +7,7 @@ import SwiftData
 final class DataStore {
     let profile: UserProfile
     private(set) var sessions: [WorkoutSession]     // newest first
+    private var today = Date.now
 
     private let container: ModelContainer
     private var context: ModelContext { container.mainContext }
@@ -46,7 +47,6 @@ final class DataStore {
     var totals: ProfileTotals {
         sessions.filter { $0.finishedAt != nil }.map(\.summary).reduce(into: ProfileTotals()) { totals, summary in
             totals.workouts += 1
-            totals.minutes += summary.minutes
             totals.correctReps += summary.correctReps
             totals.totalReps += summary.totalReps
         }
@@ -54,11 +54,22 @@ final class DataStore {
 
     // MARK: - Workouts
 
-    var unfinishedSession: WorkoutSession? { sessions.first { $0.finishedAt == nil } }
+    /// Only today's. A workout left on another day does not hold up a new one.
+    var unfinishedSession: WorkoutSession? {
+        sessions.first { $0.finishedAt == nil && isToday($0.updatedAt) }
+    }
 
     var sessionFinishedToday: WorkoutSession? {
-        sessions.first { $0.finishedAt.map(Calendar.current.isDateInToday) ?? false }
+        sessions.first { $0.finishedAt.map(isToday) ?? false }
     }
+
+    /// Exercises the user has trained before, so their explanation does not open again on its own.
+    var knownExerciseIDs: Set<String> { Set(sessions.flatMap(\.sets).map(\.exerciseID)) }
+
+    /// The app can stay open for days, so it checks the date every time it comes back.
+    func refreshToday(_ date: Date = .now) { today = date }
+
+    private func isToday(_ date: Date) -> Bool { Calendar.current.isDate(date, inSameDayAs: today) }
 
     func startSession(_ plan: TrainingPlan) -> WorkoutSession {
         let session = WorkoutSession(plan: plan)
@@ -77,6 +88,7 @@ final class DataStore {
         session.corrections = progress.corrections
         session.seconds = progress.seconds
         session.feelingID = progress.feeling?.rawValue
+        session.updatedAt = .now
         if progress.isFinished && session.finishedAt == nil { session.finishedAt = .now }
 
         let saved = session.sets.map(\.result)

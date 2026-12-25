@@ -9,8 +9,6 @@ struct PlanView: View {
     var onExplain: ((String) -> Void)?      // nil hides the buttons
     let onStart: () -> Void
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
@@ -28,52 +26,38 @@ struct PlanView: View {
     }
 
     private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(today.plan.title)
-                    .font(.title2.weight(.bold))
-                Text(today.plan.detail)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                Text(today.plan.equipment)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                Text(today.plan.muscles.map(\.name).joined(separator: " · "))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.brand)
-            }
-            .accessibilityElement(children: .combine)
-
-            Spacer(minLength: 8)
-
-            if !dynamicTypeSize.isAccessibilitySize {
-                BodyPair(muscles: today.plan.muscles)
-                    .frame(height: 150)
-            }
+        VStack(alignment: .leading, spacing: 4) {
+            Text(today.plan.title)
+                .font(.title2.weight(.bold))
+            Text("\(today.plan.detail) · \(today.plan.equipment)")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            Text(today.plan.muscles.map(\.name).joined(separator: " · "))
+                .font(.subheadline.weight(.semibold))
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
         .padding()
-        .background(Color(.cardBackground), in: .rect(cornerRadius: 28))
+        .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
     }
 
     private var exercises: some View {
         VStack(spacing: 0) {
-            ForEach(Array(today.exercises.enumerated()), id: \.element.id) { index, exercise in
-                if index > 0 {
-                    Divider()
-                }
-                row(number: index + 1, exercise: exercise)
+            ForEach(today.exercises) { exercise in
+                row(exercise)
             }
         }
-        .background(Color(.cardBackground), in: .rect(cornerRadius: 22))
+        .background(Color(.cardBackground))
+        .clipShape(.rect(cornerRadius: .cardCorner))
     }
 
-    private func row(number: Int, exercise: PlanExercise) -> some View {
+    private func row(_ exercise: PlanExercise) -> some View {
         AdaptiveStack {
-            Text(number.arabic)
-                .font(.headline)
-                .monospacedDigit()
-                .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
+            ExerciseThumbnail(picture: exercise.picture)
+                .frame(width: 84, height: 60)
+                .overlay(alignment: .bottomTrailing) {
+                    if let tag = tag(for: exercise.status) { badge(tag) }
+                }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(exercise.name)
@@ -83,7 +67,7 @@ struct PlanView: View {
                     .foregroundStyle(.secondary)
                 if let tag = tag(for: exercise.status) {
                     Text(tag.text)
-                        .font(.caption.weight(.semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(tag.color)
                 }
             }
@@ -98,23 +82,42 @@ struct PlanView: View {
             }
         }
         .padding()
+        .background(exercise.status == .next ? Color.brand.opacity(0.16) : Color.clear)
+    }
+
+    /// The status again as a symbol, so it is noticed before it is read.
+    private func badge(_ tag: Tag) -> some View {
+        Image(systemName: tag.symbol)
+            .font(.caption.weight(.heavy))
+            .foregroundStyle(.black)
+            .frame(width: 26, height: 26)
+            .background(tag.color, in: .circle)
+            .offset(x: 8, y: 8)
+            .accessibilityHidden(true)
     }
 
     private func smallButton(_ title: String, label: String, action: @escaping () -> Void) -> some View {
         Button(title, action: action)
             .font(.subheadline.weight(.semibold))
             .buttonStyle(.bordered)
+            .tint(Color.white)
             .buttonBorderShape(.capsule)
             .controlSize(.large)
             .accessibilityLabel(label)
     }
 
-    private func tag(for status: PlanExercise.Status) -> (text: String, color: Color)? {
+    private struct Tag {
+        let text: String
+        let symbol: String
+        let color: Color
+    }
+
+    private func tag(for status: PlanExercise.Status) -> Tag? {
         switch status {
-        case .done: return ("أنجزته", Color(.successGreen))
-        case .skipped: return ("تخطّيته", Color(.warmAmber))
-        case .next: return ("التالي", Color(.successGreen))
-        case .upcoming: return nil
+        case .done: Tag(text: "أنجزته", symbol: "checkmark", color: Color(.successGreen))
+        case .skipped: Tag(text: "تخطّيته", symbol: "forward.end.fill", color: Color(.warmAmber))
+        case .next: Tag(text: "التالي", symbol: "play.fill", color: .brand)
+        case .upcoming: nil
         }
     }
 }

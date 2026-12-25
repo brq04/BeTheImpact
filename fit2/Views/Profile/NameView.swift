@@ -24,7 +24,7 @@ struct NameView: View {
                     .textContentType(.givenName)
                     .submitLabel(.done)
                     .padding()
-                    .background(Color(.cardBackground), in: .rect(cornerRadius: 18))
+                    .background(Color(.cardBackground), in: .rect(cornerRadius: .smallCorner))
             }
             .padding()
         }

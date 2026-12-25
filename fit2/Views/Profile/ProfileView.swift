@@ -71,14 +71,14 @@ struct ProfileView: View {
             }
             .font(.body)
             .padding()
-            .background(Color(.cardBackground), in: .rect(cornerRadius: 22))
+            .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
         }
         .buttonStyle(.plain)
         .accessibilityLabel("الخطة: \(profile.plan?.title ?? "لم تختر بعد"). غيّر خطتك")
     }
 }
 
-/// Three totals in one card.
+/// Two totals in one card.
 struct ProfileStats: View {
     let totals: ProfileTotals
 
@@ -88,11 +88,9 @@ struct ProfileStats: View {
             Divider()
             stat(totals.accuracy.map { "\($0.arabic)%" } ?? "—", "عدّات صحيحة",
                  spoken: totals.accuracy.map { "العدّات الصحيحة \($0.arabic) بالمئة" } ?? "لا عدّات بعد")
-            Divider()
-            stat(totals.minutes.arabic, "دقائق", spoken: totals.minutes.counted(.minute))
         }
         .padding()
-        .background(Color(.cardBackground), in: .rect(cornerRadius: 22))
+        .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
     }
 
     private func stat(_ value: String, _ label: String, spoken: String) -> some View {
@@ -128,7 +126,7 @@ private struct PlanEditor: View {
 }
 #Preview("بدون اسم") { ProfileView(store: .emptyPreview).appEnvironment() }
 #Preview("الإحصائيات") {
-    ProfileStats(totals: ProfileTotals(workouts: 9, minutes: 240, correctReps: 85, totalReps: 100)).padding().appEnvironment()
+    ProfileStats(totals: ProfileTotals(workouts: 9, correctReps: 85, totalReps: 100)).padding().appEnvironment()
 }
 #Preview("خط كبير جدًا") {
     ProfileView(store: .preview()).appEnvironment().dynamicTypeSize(.accessibility3)

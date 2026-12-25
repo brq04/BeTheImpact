@@ -40,10 +40,12 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
         }
     }
 
-    var minutes: Int { 15 }
+    var minutes: Int { 15 }     // an estimate, not a goal
 
-    /// "15 دقيقة · 3 تمارين"
-    var detail: String { "\(minutes.counted(.minute)) · \(exercises.count.counted(.exercise))" }
+    var sets: Int { exercises.reduce(0) { $0 + $1.sets } }
+
+    /// "حوالي 15 دقيقة · 3 تمارين"
+    var detail: String { "حوالي \(minutes.counted(.minute)) · \(exercises.count.counted(.exercise))" }
 
     /// "سكوات · تمرين الضغط · لانجز"
     var exercisesText: String { exercises.map(\.name).joined(separator: " · ") }

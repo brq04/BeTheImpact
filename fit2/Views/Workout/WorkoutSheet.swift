@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The glass sheet at the bottom of the workout: counter, texts and controls.
+/// The glass sheet at the bottom of the workout. The number comes first, everything else is smaller.
 struct WorkoutSheet: View {
     let feedback: WorkoutFeedback
     let repsDone: Int
@@ -11,45 +11,37 @@ struct WorkoutSheet: View {
     let onPause: () -> Void
     let onSkip: () -> Void
 
+    private var isSuccess: Bool { feedback.tone == .success }
+
     var body: some View {
-        VStack(spacing: 20) {
-            AdaptiveStack(rowAlignment: .top, spacing: 16) {
+        VStack(spacing: 16) {
+            AdaptiveStack(spacing: 16) {
+                BigNumber(repsDone, size: 120, color: isSuccess ? Color(.successGreen) : .white)
+                    .accessibilityLabel(repsLabel)
                 texts
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                RepRing(done: repsDone, total: repsTarget, label: repsLabel,
-                        color: feedback.tone == .success ? Color(.successGreen) : .brand)
+                Spacer(minLength: 0)
             }
 
-            controls
-
-            Text("نقرتان بإصبعين في أي مكان توقفان التمرين")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-        }
-        .padding(20)
-        .background(.ultraThinMaterial, in: .rect(cornerRadius: 36))
-    }
-
-    private var texts: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(feedback.title)
-                    .font(.title2.weight(.bold))
-                Text(feedback.subtitle)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                if let message = feedback.message {
-                    Text(message)
-                        .font(.subheadline)
-                        .padding(.top, 8)
-                }
-            }
-            .accessibilityElement(children: .combine)
+            SegmentedBar(total: repsTarget, done: repsDone, color: isSuccess ? Color(.successGreen) : .brand, height: 10)
 
             if feedback.canCountManually {
                 AppButton(title: "احتسب العدّة", kind: .secondary, action: onCountManually)
             }
+
+            controls
+        }
+        .padding(20)
+        .background(.ultraThinMaterial, in: .rect(cornerRadius: .sheetCorner))
+    }
+
+    private var texts: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("من \(repsTarget.arabic)")
+                .font(.title.weight(.bold))
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)      // the number already says it
+            Text(feedback.hint)
+                .font(.headline)
         }
     }
 
@@ -57,26 +49,27 @@ struct WorkoutSheet: View {
         HStack(alignment: .bottom, spacing: 20) {
             ControlButton(title: "أعد المجموعة", caption: "أعد",
                           symbol: "arrow.counterclockwise", action: onRestart)
-            ControlButton(title: "أوقف مؤقتًا", caption: "أوقف",
-                          symbol: "pause.fill", isPrimary: true, action: onPause)
+            ControlButton(title: "أوقف مؤقتًا", caption: "أوقف", symbol: "pause.fill",
+                          hint: "أو انقر نقرتين بإصبعين في أي مكان", isPrimary: true, action: onPause)
             ControlButton(title: "تخطَّ التمرين", caption: "تخطَّ",
                           symbol: "forward.end.fill", action: onSkip)
         }
     }
 }
 
-#Preview("يعدّ") {
-    let viewModel = TrainingViewModel.preview(.counting)
-    return WorkoutSheet(feedback: viewModel.feedback, repsDone: viewModel.repsDone, repsTarget: viewModel.repsTarget,
-                        repsLabel: viewModel.repsLabel, onCountManually: {}, onRestart: {}, onPause: {}, onSkip: {})
-        .padding(8)
-        .appEnvironment()
+#Preview("يعدّ") { WorkoutSheet.preview(.counting) }
+#Preview("احتُسبت") { WorkoutSheet.preview(.counted) }
+#Preview("لم أرها") { WorkoutSheet.preview(.unsure) }
+#Preview("خط كبير جدًا") {
+    ScrollView { WorkoutSheet.preview(.counting) }.dynamicTypeSize(.accessibility3)
 }
 
-#Preview("لم أرها") {
-    let viewModel = TrainingViewModel.preview(.unsure)
-    return WorkoutSheet(feedback: viewModel.feedback, repsDone: viewModel.repsDone, repsTarget: viewModel.repsTarget,
-                        repsLabel: viewModel.repsLabel, onCountManually: {}, onRestart: {}, onPause: {}, onSkip: {})
-        .padding(8)
-        .appEnvironment()
+private extension WorkoutSheet {
+    static func preview(_ state: WorkoutState) -> some View {
+        let viewModel = TrainingViewModel.preview(state)
+        return WorkoutSheet(feedback: viewModel.feedback, repsDone: viewModel.repsDone, repsTarget: viewModel.repsTarget,
+                            repsLabel: viewModel.repsLabel, onCountManually: {}, onRestart: {}, onPause: {}, onSkip: {})
+            .padding(8)
+            .appEnvironment()
+    }
 }

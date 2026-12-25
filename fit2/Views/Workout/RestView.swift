@@ -2,12 +2,14 @@ import SwiftUI
 
 /// The break between two sets, with a countdown.
 struct RestView: View {
-    let timeText: String
+    let secondsLeft: Int
+    let unitText: String
     let timerLabel: String       // read by VoiceOver
     let progress: Double         // 1 → 0
     let finishedText: String
     let nextText: String
     let nextButtonTitle: String
+    let nextButtonSymbol: String
     let isNewExerciseNext: Bool
     let onNext: () -> Void
     let onExtend: () -> Void
@@ -33,7 +35,7 @@ struct RestView: View {
         }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 8) {
-                AppButton(title: nextButtonTitle, symbol: isNewExerciseNext ? "arrow.forward" : "play.fill", action: onNext)
+                AppButton(title: nextButtonTitle, symbol: nextButtonSymbol, action: onNext)
                 if isNewExerciseNext {
                     AppButton(title: "أحتاج راحة أطول", symbol: "plus", kind: .secondary, action: onExtend)
                 } else {
@@ -48,14 +50,13 @@ struct RestView: View {
         ZStack {
             CircleProgress(progress: progress, lineWidth: 12)
 
-            VStack(spacing: 2) {
-                Text(timeText)
-                    .font(.largeTitle.weight(.bold))
-                    .monospacedDigit()
-                Text("خذ نفسًا")
-                    .font(.subheadline)
+            VStack(spacing: 0) {
+                BigNumber(secondsLeft, size: 104)
+                Text(unitText)
+                    .font(.headline)
                     .foregroundStyle(.secondary)
             }
+            .padding(32)
         }
         .frame(width: ringSize, height: ringSize)
         .accessibilityElement(children: .ignore)
@@ -79,35 +80,22 @@ struct RestView: View {
             Spacer(minLength: 0)
         }
         .padding()
-        .background(.ultraThinMaterial, in: .rect(cornerRadius: 24))
+        .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
         .accessibilityElement(children: .combine)
     }
 }
 
-#Preview("راحة") {
-    let viewModel = TrainingViewModel.preview(.resting)
-    return RestView(timeText: viewModel.restTimeText, timerLabel: viewModel.restTimerLabel,
-                    progress: viewModel.rest.progress, finishedText: viewModel.restFinishedText,
-                    nextText: viewModel.nextSetText, nextButtonTitle: viewModel.nextButtonTitle,
-                    isNewExerciseNext: false, onNext: {}, onExtend: {}, onRestart: {})
-        .appEnvironment()
-}
+#Preview("راحة") { RestView.preview(.preview(.resting)) }
+#Preview("قبل تمرين جديد") { RestView.preview(.lastSetPreview) }
+#Preview("خط كبير جدًا") { RestView.preview(.preview(.resting)).dynamicTypeSize(.accessibility3) }
 
-#Preview("قبل تمرين جديد") {
-    let viewModel = TrainingViewModel.lastSetPreview
-    return RestView(timeText: viewModel.restTimeText, timerLabel: viewModel.restTimerLabel,
-                    progress: viewModel.rest.progress, finishedText: viewModel.restFinishedText,
-                    nextText: viewModel.nextSetText, nextButtonTitle: viewModel.nextButtonTitle,
-                    isNewExerciseNext: true, onNext: {}, onExtend: {}, onRestart: {})
-        .appEnvironment()
-}
-
-#Preview("خط كبير جدًا") {
-    let viewModel = TrainingViewModel.preview(.resting)
-    return RestView(timeText: viewModel.restTimeText, timerLabel: viewModel.restTimerLabel,
-                    progress: viewModel.rest.progress, finishedText: viewModel.restFinishedText,
-                    nextText: viewModel.nextSetText, nextButtonTitle: viewModel.nextButtonTitle,
-                    isNewExerciseNext: false, onNext: {}, onExtend: {}, onRestart: {})
-        .appEnvironment()
-        .dynamicTypeSize(.accessibility3)
+private extension RestView {
+    static func preview(_ viewModel: TrainingViewModel) -> some View {
+        RestView(secondsLeft: viewModel.rest.secondsLeft, unitText: viewModel.restUnitText,
+                 timerLabel: viewModel.restTimerLabel, progress: viewModel.rest.progress,
+                 finishedText: viewModel.restFinishedText, nextText: viewModel.nextSetText,
+                 nextButtonTitle: viewModel.nextButtonTitle, nextButtonSymbol: viewModel.nextButtonSymbol,
+                 isNewExerciseNext: !viewModel.isNextSetSameExercise, onNext: {}, onExtend: {}, onRestart: {})
+            .appEnvironment()
+    }
 }

@@ -1,29 +1,25 @@
 import SwiftUI
 
-/// The rep counter: a segmented ring with the number inside.
+/// The reps of one set: a ring with one part for each rep, and the number inside.
 struct RepRing: View {
     let done: Int
     let total: Int
     let label: String        // read by VoiceOver
-    var color: Color = .brand
 
-    @ScaledMetric(relativeTo: .largeTitle) private var size: CGFloat = 116
+    @ScaledMetric(relativeTo: .largeTitle) private var scaledSize: CGFloat = 200
+    private var size: CGFloat { min(scaledSize, 280) }      // never wider than the screen
 
     var body: some View {
         ZStack {
-            SegmentedRing(total: total, done: done, lineWidth: 9, color: color)
+            SegmentedRing(total: total, done: done, lineWidth: 12)
 
             VStack(spacing: 0) {
-                Text(done.arabic)
-                    .font(.largeTitle.weight(.bold))
-                    .monospacedDigit()
+                BigNumber(done, size: 88)
                 Text("من \(total.arabic)")
-                    .font(.footnote)
+                    .font(.headline)
                     .foregroundStyle(.secondary)
             }
-            .lineLimit(1)
-            .minimumScaleFactor(0.6)
-            .padding(20)
+            .padding(28)
         }
         .frame(width: size, height: size)
         .accessibilityElement(children: .ignore)
@@ -32,10 +28,13 @@ struct RepRing: View {
 }
 
 #Preview {
-    HStack(spacing: 24) {
-        RepRing(done: 8, total: 12, label: "العدّة 8 من 12")
-        RepRing(done: 9, total: 12, label: "العدّة 9 من 12", color: Color(.successGreen))
-    }
-    .padding()
-    .appEnvironment()
+    RepRing(done: 8, total: 12, label: "العدّة 8 من 12")
+        .padding()
+        .appEnvironment()
+}
+
+#Preview("خط كبير جدًا") {
+    RepRing(done: 12, total: 12, label: "العدّة 12 من 12")
+        .appEnvironment()
+        .dynamicTypeSize(.accessibility3)
 }

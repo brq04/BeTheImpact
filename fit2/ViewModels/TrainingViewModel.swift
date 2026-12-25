@@ -13,6 +13,7 @@ final class TrainingViewModel {
     private(set) var rest = RestTimer()
     private var clock: WorkoutClock
     private(set) var isRepeating = false    // the last rep was wrong
+    private let knownExerciseIDs: Set<String>
     var isEndConfirmPresented = false
 
     // Live texts. The camera sends them.
@@ -28,17 +29,22 @@ final class TrainingViewModel {
     var onChange: () -> Void = {}
 
     /// Called when the camera should guide the user from the beginning.
+    /// A workout that opens in `.positioning` does not call it: the camera guides as soon as it appears.
     var onGuideStart: () -> Void = {}
 
     /// Starts from `progress`: a new workout, or one the user left earlier.
-    init(plan: TrainingPlan = .fullBody, progress: WorkoutProgress = WorkoutProgress(), state: WorkoutState? = nil) {
+    /// The exercises in `knownExerciseIDs` go straight to the camera, without their explanation.
+    init(plan: TrainingPlan = .fullBody, progress: WorkoutProgress = WorkoutProgress(),
+         knownExerciseIDs: Set<String> = [], state: WorkoutState? = nil) {
         var record = progress
         record.exerciseIndex = min(progress.exerciseIndex, plan.exercises.count - 1)
 
         self.plan = plan
         self.record = record
+        self.knownExerciseIDs = knownExerciseIDs
         clock = WorkoutClock(seconds: progress.seconds)
-        let first = state ?? Self.openingState(for: record)
+        let isKnown = knownExerciseIDs.contains(plan.exercises[record.exerciseIndex].id)
+        let first = state ?? Self.openingState(for: record, isKnown: isKnown)
         self.state = first
         previousState = first
     }
@@ -57,6 +63,9 @@ final class TrainingViewModel {
     }
 
     var isNextSetSameExercise: Bool { setNumber < setsTotal }
+
+    /// The next exercise is new to the user, so it opens on its explanation.
+    var isNextExerciseNew: Bool { nextExercise.map { !knownExerciseIDs.contains($0.id) } ?? false }
 
     // MARK: - Saving
 
@@ -181,7 +190,7 @@ final class TrainingViewModel {
         if state.isInSet || state == .lostFrame { pause() }
     }
 
-    /// VoiceOver two-finger double tap. Works only while exercising.
+    /// VoiceOver's two-finger double tap. Works only while exercising.
     func togglePause() {
         if state == .paused {
             resume()
@@ -205,7 +214,7 @@ final class TrainingViewModel {
         startSet(setNumber)
     }
 
-    /// The next set of the same exercise, or the explanation of the next exercise.
+    /// The next set of the same exercise, or the next exercise.
     func startNextSet() {
         guard state == .resting else { return }
         if isNextSetSameExercise {
@@ -248,7 +257,7 @@ final class TrainingViewModel {
     func returnToSkipped() {
         let id = exercise.id        // read before the change: both live in `record`
         record.skippedIDs.removeAll { $0 == id }
-        if Self.openingState(for: record) == .learning {
+        if Self.openingState(for: record, isKnown: knownExerciseIDs.contains(id)) == .learning {
             show(.learning)
         } else {
             startPositioning()
@@ -277,9 +286,9 @@ final class TrainingViewModel {
         eventCount += 1
     }
 
-    /// A new exercise opens on its explanation. One the user already started opens on the camera.
-    private static func openingState(for record: WorkoutProgress) -> WorkoutState {
-        record.setNumber == 1 && record.repsDone == 0 ? .learning : .positioning
+    /// A new exercise opens on its explanation. One the user knows or already started opens on the camera.
+    private static func openingState(for record: WorkoutProgress, isKnown: Bool) -> WorkoutState {
+        !isKnown && record.setNumber == 1 && record.repsDone == 0 ? .learning : .positioning
     }
 
     private func startSet(_ number: Int) {
@@ -289,9 +298,10 @@ final class TrainingViewModel {
     }
 
     private func openNextExercise() {
+        let isNew = isNextExerciseNew
         record.startSet(1, exerciseIndex: record.exerciseIndex + 1)
         isRepeating = false
-        show(.learning)
+        if isNew { show(.learning) } else { startPositioning() }
     }
 
     private func finishSet() {

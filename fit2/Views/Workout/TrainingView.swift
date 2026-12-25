@@ -21,9 +21,9 @@ struct TrainingView: View {
             .navigationTitle(viewModel.screenTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarItems }
-            // Two-finger double tap pauses and resumes, with VoiceOver and without it.
+            // The two VoiceOver gestures: a two-finger double tap pauses, and a two-finger "Z" goes back.
             .accessibilityAction(.magicTap, viewModel.togglePause)
-            .gesture(TwoFingerDoubleTap(action: viewModel.togglePause))
+            .accessibilityAction(.escape, goBack)
             .onChange(of: viewModel.eventCount, initial: true, announce)
             .task(id: viewModel.eventCount) { await viewModel.clearFeedback() }
             .onChange(of: scenePhase, phaseChanged)
@@ -81,19 +81,22 @@ struct TrainingView: View {
                 .background(.black)
         case .counting, .counted, .wrong, .unsure:
             VStack {
-                WorkoutBanner(text: viewModel.feedback.bannerText,
-                              symbol: viewModel.feedback.bannerSymbol,
-                              tone: viewModel.feedback.tone)
+                if let text = viewModel.feedback.bannerText {
+                    WorkoutBanner(text: text, symbol: viewModel.feedback.bannerSymbol, tone: viewModel.feedback.tone)
+                }
                 overCamera { countingSheet }
             }
+            .overlay { ToneFrame(tone: viewModel.feedback.tone) }
         case .paused:
-            PausedView(detail: viewModel.pausedDetail, progress: viewModel.setProgress,
+            PausedView(detail: viewModel.positionText, repsDone: viewModel.repsDone, repsTarget: viewModel.repsTarget,
+                       repsLabel: viewModel.repsLabel,
                        onResume: viewModel.resume, onRestart: viewModel.restartSet, onEnd: closeTapped)
                 .background(.ultraThinMaterial)
         case .resting:
-            RestView(timeText: viewModel.restTimeText, timerLabel: viewModel.restTimerLabel,
-                     progress: viewModel.rest.progress, finishedText: viewModel.restFinishedText,
-                     nextText: viewModel.nextSetText, nextButtonTitle: viewModel.nextButtonTitle,
+            RestView(secondsLeft: viewModel.rest.secondsLeft, unitText: viewModel.restUnitText,
+                     timerLabel: viewModel.restTimerLabel, progress: viewModel.rest.progress,
+                     finishedText: viewModel.restFinishedText, nextText: viewModel.nextSetText,
+                     nextButtonTitle: viewModel.nextButtonTitle, nextButtonSymbol: viewModel.nextButtonSymbol,
                      isNewExerciseNext: !viewModel.isNextSetSameExercise,
                      onNext: viewModel.startNextSet, onExtend: viewModel.extendRest,
                      onRestart: viewModel.restartSet)
@@ -106,6 +109,7 @@ struct TrainingView: View {
         case .summary:
             SummaryView(summary: viewModel.summary, headline: viewModel.summaryHeadline,
                         title: viewModel.summaryTitle, detail: viewModel.summaryDetail,
+                        footnote: viewModel.summaryFootnote,
                         selectedFeeling: viewModel.feeling,
                         onSelectFeeling: { viewModel.feeling = $0 },
                         onDone: onFinish)
@@ -114,7 +118,8 @@ struct TrainingView: View {
     }
 
     private var guideSheet: some View {
-        GuideSheet(instruction: viewModel.instruction, note: viewModel.guideNote, isLost: viewModel.isLost,
+        GuideSheet(instruction: viewModel.instruction, symbol: viewModel.guideSymbol,
+                   note: viewModel.guideNote, isLost: viewModel.isLost,
                    onRestartGuide: viewModel.startPositioning, onPause: viewModel.pause)
     }
 
@@ -143,7 +148,7 @@ struct TrainingView: View {
     private func announce() {
         guard let text = viewModel.announcement else { return }
         var message = AttributedString(text)
-        message.accessibilitySpeechAnnouncementPriority = viewModel.state == .counted ? .default : .high
+        message.accessibilitySpeechAnnouncementPriority = viewModel.isAnnouncementUrgent ? .high : .low
         AccessibilityNotification.Announcement(message).post()
     }
 
@@ -169,6 +174,11 @@ struct TrainingView: View {
         } else {
             onLeave()
         }
+    }
+
+    /// VoiceOver's "Z". The finished workout has nothing to ask about.
+    private func goBack() {
+        if viewModel.state == .summary { onFinish() } else { closeTapped() }
     }
 
     private func endWorkout() {

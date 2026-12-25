@@ -34,11 +34,9 @@ enum FeedbackTone {
 
 /// Everything the banner and the bottom sheet need for one state.
 struct WorkoutFeedback {
-    let bannerText: String
-    let bannerSymbol: String
-    let tone: FeedbackTone
-    let title: String
-    let subtitle: String
-    let message: String?
+    var bannerText: String?     // nil while the counting goes on quietly
+    var bannerSymbol = ""
+    var tone: FeedbackTone = .neutral
+    let hint: String            // the line next to the number
     var canCountManually = false
 }

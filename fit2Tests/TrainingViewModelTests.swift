@@ -1,6 +1,9 @@
 import Foundation
 import Testing
 @testable import fit2
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// The workout from the explanation to the summary, without the camera.
 @MainActor
@@ -62,6 +65,16 @@ struct TrainingViewModelTests {
         #expect(workout.state == .positioning)
     }
 
+    /// The sentences are the ones in the team's `AudioCoach`.
+    @Test(arguments: [("تحرك خطوة صغيرة إلى يمينك.", "arrow.right"), ("تحرك خطوة صغيرة إلى يسارك.", "arrow.left"),
+                      ("اقترب خطوة إلى الأمام.", "arrow.up"), ("ابتعد خطوة إلى الخلف.", "arrow.down"),
+                      ("استدر قليلًا باتجاه عقارب الساعة.", "arrow.clockwise"),
+                      ("استدر قليلًا عكس عقارب الساعة.", "arrow.counterclockwise"),
+                      ("واجه الجوال بجسمك بالكامل.", "figure.stand"), ("جملة جديدة", "figure.stand")])
+    func theArrowMatchesTheSentence(sentence: String, symbol: String) {
+        #expect(CoachText.symbol(for: sentence) == symbol)
+    }
+
     // MARK: - Counting
 
     @Test func anIncompleteRepIsNotCounted() {
@@ -74,6 +87,25 @@ struct TrainingViewModelTests {
         #expect(workout.repsDone == 3)
         #expect(workout.progress.correctInSet == 2)
         #expect(workout.progress.corrections == 1)
+    }
+
+    @Test func aWrongRepWithoutACorrectionStillSaysSomething() {
+        let workout = countingWorkout()
+        workout.rejectRep(fix: "")
+        #expect(workout.feedback.bannerText == "لم تُحتسب")
+        #expect(workout.announcement == "لم تُحتسب. أعد العدّة.")
+    }
+
+    /// Everything else waits, so VoiceOver can finish reading a button.
+    @Test func onlyAWrongRepInterruptsVoiceOver() {
+        let workout = countingWorkout()
+        workout.rejectRep(fix: "انزل أكثر")
+        #expect(workout.isAnnouncementUrgent)
+
+        workout.countRep()
+        #expect(!workout.isAnnouncementUrgent)
+        workout.loseBody()
+        #expect(!workout.isAnnouncementUrgent)
     }
 
     @Test func nothingIsCountedWhilePausedOrLeaving() {
@@ -127,6 +159,21 @@ struct TrainingViewModelTests {
         #expect(workout.exercise == .pushUp)
     }
 
+    @Test func aKnownExerciseGoesFromTheRestToTheCamera() {
+        let progress = WorkoutProgress(setNumber: 3, repsDone: 11, correctInSet: 11)
+        let workout = TrainingViewModel(progress: progress, knownExerciseIDs: ["push_up"], state: .counting)
+        var guides = 0
+        workout.onGuideStart = { guides += 1 }
+
+        workout.countRep()
+        #expect(workout.nextButtonTitle == "ابدأ تمرين الضغط")
+
+        workout.startNextSet()
+        #expect(workout.exercise == .pushUp)
+        #expect(workout.state == .positioning)
+        #expect(guides == 1)
+    }
+
     @Test func restFollowsTheRealTime() {
         let start = Date.now
         var rest = RestTimer(total: 60, now: start)
@@ -175,6 +222,16 @@ struct TrainingViewModelTests {
         #expect(workout.summary.accuracy == 100)
         #expect(workout.progress.isFinished)
     }
+
+    #if canImport(UIKit)
+    @Test(arguments: TrainingPlan.allCases)
+    func everyExerciseHasItsPictures(plan: TrainingPlan) {
+        for picture in plan.exercises.map(\.picture) {
+            #expect(UIImage(named: picture.start) != nil, "\(picture.start)")
+            #expect(UIImage(named: picture.end) != nil, "\(picture.end)")
+        }
+    }
+    #endif
 
     /// The camera can count only these. A new exercise needs both sides.
     @Test(arguments: TrainingPlan.allCases)
