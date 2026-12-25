@@ -11,9 +11,14 @@ final class RootViewModel {
     private(set) var selectedLevel: FitnessLevel?
 
     private let watch: WatchHapticSending
+    private let onFinish: () -> Void
 
-    init(watch: WatchHapticSending = WatchHapticSender.shared) {
+    init(
+        watch: WatchHapticSending = WatchHapticSender.shared,
+        onFinish: @escaping () -> Void = {}
+    ) {
         self.watch = watch
+        self.onFinish = onFinish
     }
 
     /// درس الاهتزاز يظهر فقط لو الجوال مقترن بساعة
@@ -61,6 +66,11 @@ final class RootViewModel {
     /// من أي شاشة إلى إعدادات الوصول
     func showAccessibility() {
         path.append(.accessibility)
+    }
+
+    /// نهاية الـ onboarding: ينتقل التطبيق للشاشة الرئيسية
+    func finish() {
+        onFinish()
     }
 
     /// الرجوع للشاشة السابقة

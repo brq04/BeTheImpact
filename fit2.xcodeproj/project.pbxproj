@@ -35,6 +35,18 @@
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* fit2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fit2.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3AA8297D30DC91B600A788F5 /* fit2Companion Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "fit2Companion Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* Begin PBXContainerItemProxy section */
+		7E57F1720000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000100000000;
+			remoteInfo = fit2;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		7E57F1720000000000000002 /* fit2Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = fit2Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -46,6 +58,11 @@
 		3AA8297E30DC91B600A788F5 /* fit2Companion Watch App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "fit2Companion Watch App";
+			sourceTree = "<group>";
+		};
+		7E57F1720000000000000003 /* fit2Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = fit2Tests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -61,6 +78,11 @@
 			files = (
 			);
 		};
+		7E57F1720000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -70,12 +92,15 @@
 				000000000000000000000010 /* fit2 */,
 				3AA8297E30DC91B600A788F5 /* fit2Companion Watch App */,
 				000000000000000000000020 /* Products */,
+				000000000000000000000010 /* fit2 */,
+				7E57F1720000000000000003 /* fit2Tests */,
 			);
 			sourceTree = "<group>";
 		};
 		000000000000000000000020 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				7E57F1720000000000000002 /* fit2Tests.xctest */,
 				000000000000000000000120 /* fit2.app */,
 				3AA8297D30DC91B600A788F5 /* fit2Companion Watch App.app */,
 			);
@@ -125,6 +150,27 @@
 			productReference = 3AA8297D30DC91B600A788F5 /* fit2Companion Watch App.app */;
 			productType = "com.apple.product-type.application";
 		};
+		7E57F1720000000000000005 /* fit2Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7E57F172000000000000000B /* Build configuration list for PBXNativeTarget "fit2Tests" */;
+			buildPhases = (
+				7E57F1720000000000000007 /* Sources */,
+				7E57F1720000000000000004 /* Frameworks */,
+				7E57F1720000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7E57F1720000000000000008 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				7E57F1720000000000000003 /* fit2Tests */,
+			);
+			name = fit2Tests;
+			productName = fit2Tests;
+			productReference = 7E57F1720000000000000002 /* fit2Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -141,13 +187,17 @@
 					3AA8297C30DC91B600A788F5 = {
 						CreatedOnToolsVersion = 27.1;
 					};
+					7E57F1720000000000000005 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 000000000000000100000000;
+					};
 				};
 			};
 			buildConfigurationList = 000000000000000010000000 /* Build configuration list for PBXProject "fit2" */;
-			developmentRegion = en;
+			developmentRegion = ar;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
+				ar,
 				Base,
 			);
 			mainGroup = 000000000000000000000001;
@@ -159,6 +209,7 @@
 			targets = (
 				000000000000000100000000 /* fit2 */,
 				3AA8297C30DC91B600A788F5 /* fit2Companion Watch App */,
+				7E57F1720000000000000005 /* fit2Tests */,
 			);
 		};
 /* End PBXProject section */
@@ -170,6 +221,11 @@
 			);
 		};
 		3AA8297B30DC91B600A788F5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		7E57F1720000000000000006 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -187,6 +243,11 @@
 			files = (
 			);
 		};
+		7E57F1720000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -194,6 +255,11 @@
 			isa = PBXTargetDependency;
 			target = 3AA8297C30DC91B600A788F5 /* fit2Companion Watch App */;
 			targetProxy = 3AA8298530DC91B700A788F5 /* PBXContainerItemProxy */;
+		};
+		7E57F1720000000000000008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000100000000 /* fit2 */;
+			targetProxy = 7E57F1720000000000000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -333,6 +399,7 @@
 		000000000000000111000000 /* Debug configuration for PBXNativeTarget "fit2" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8YFT835KQ5;
@@ -351,6 +418,7 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 1.0;
@@ -359,19 +427,21 @@
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
 		000000000000000112000000 /* Release configuration for PBXNativeTarget "fit2" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8YFT835KQ5;
@@ -390,6 +460,7 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 1.0;
@@ -398,13 +469,62 @@
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		7E57F1720000000000000009 /* Debug configuration for PBXNativeTarget "fit2Tests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "devplaceholder.$(PROJECT_UNIQUE_VALUE:identifier).$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/fit2.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/fit2";
+			};
+			name = Debug;
+		};
+		7E57F172000000000000000A /* Release configuration for PBXNativeTarget "fit2Tests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "devplaceholder.$(PROJECT_UNIQUE_VALUE:identifier).$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/fit2.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/fit2";
 			};
 			name = Release;
 		};
@@ -497,6 +617,14 @@
 			buildConfigurations = (
 				3AA8298930DC91B700A788F5 /* Debug configuration for PBXNativeTarget "fit2Companion Watch App" */,
 				3AA8298A30DC91B700A788F5 /* Release configuration for PBXNativeTarget "fit2Companion Watch App" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		7E57F172000000000000000B /* Build configuration list for PBXNativeTarget "fit2Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E57F1720000000000000009 /* Debug configuration for PBXNativeTarget "fit2Tests" */,
+				7E57F172000000000000000A /* Release configuration for PBXNativeTarget "fit2Tests" */,
 			);
 			defaultConfigurationName = Release;
 		};

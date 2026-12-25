@@ -1,8 +1,13 @@
 import SwiftUI
 
 /// الواجهة الجذرية للتطبيق: تحتضن التنقّل بين الشاشات
-struct ContentView: View {
-    @State private var viewModel = RootViewModel()
+struct OnboardingFlowView: View {
+    @State private var viewModel: RootViewModel
+
+    /// تُستدعى لما يخلّص المستخدم الـ onboarding (أو يتخطّى التجربة)
+    init(onFinish: @escaping () -> Void = {}) {
+        _viewModel = State(initialValue: RootViewModel(onFinish: onFinish))
+    }
 
     var body: some View {
         NavigationStack(path: $viewModel.path) {
@@ -51,6 +56,8 @@ struct ContentView: View {
                         viewModel: TrialIntroViewModel(
                             currentStep: viewModel.step(for: .trialIntro),
                             totalSteps: viewModel.totalSteps,
+                            onStart: viewModel.finish,
+                            onSkip: viewModel.finish,
                             onBack: viewModel.goBack,
                             onAccessibility: viewModel.showAccessibility
                         )
@@ -71,5 +78,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    OnboardingFlowView()
 }

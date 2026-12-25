@@ -1,0 +1,317 @@
+import Foundation
+import Observation
+
+/// One workout: explanation > position > counting > rest, then the next exercise.
+@Observable
+final class TrainingViewModel {
+    private(set) var state: WorkoutState
+    private(set) var previousState: WorkoutState
+    private(set) var eventCount = 0         // grows with every rep and instruction, see `show`
+
+    let plan: TrainingPlan
+    private(set) var record: WorkoutProgress
+    private(set) var rest = RestTimer()
+    private var clock: WorkoutClock
+    private(set) var isRepeating = false    // the last rep was wrong
+    private let knownExerciseIDs: Set<String>
+    var isEndConfirmPresented = false
+
+    // Live texts. The camera sends them.
+    private(set) var instruction = CoachText.intro
+    private(set) var fix = ""
+
+    // Devices and voice
+    var isWatchConnected = false
+    var isVoiceAvailable = false
+    var isMuted = false
+
+    /// Called whenever there is something new to save.
+    var onChange: () -> Void = {}
+
+    /// Called when the camera should guide the user from the beginning.
+    /// A workout that opens in `.positioning` does not call it: the camera guides as soon as it appears.
+    var onGuideStart: () -> Void = {}
+
+    /// Starts from `progress`: a new workout, or one the user left earlier.
+    /// The exercises in `knownExerciseIDs` go straight to the camera, without their explanation.
+    init(plan: TrainingPlan = .fullBody, progress: WorkoutProgress = WorkoutProgress(),
+         knownExerciseIDs: Set<String> = [], state: WorkoutState? = nil) {
+        var record = progress
+        record.exerciseIndex = min(progress.exerciseIndex, plan.exercises.count - 1)
+
+        self.plan = plan
+        self.record = record
+        self.knownExerciseIDs = knownExerciseIDs
+        clock = WorkoutClock(seconds: progress.seconds)
+        let isKnown = knownExerciseIDs.contains(plan.exercises[record.exerciseIndex].id)
+        let first = state ?? Self.openingState(for: record, isKnown: isKnown)
+        self.state = first
+        previousState = first
+    }
+
+    // MARK: - Current exercise
+
+    var exercises: [TrainingExercise] { plan.exercises }
+    var exercise: TrainingExercise { exercises[record.exerciseIndex] }
+    var setNumber: Int { record.setNumber }
+    var setsTotal: Int { exercise.sets }
+    var repsDone: Int { record.repsDone }
+    var repsTarget: Int { exercise.target }
+
+    var nextExercise: TrainingExercise? {
+        record.exerciseIndex + 1 < exercises.count ? exercises[record.exerciseIndex + 1] : nil
+    }
+
+    var isNextSetSameExercise: Bool { setNumber < setsTotal }
+
+    /// The next exercise is new to the user, so it opens on its explanation.
+    var isNextExerciseNew: Bool { nextExercise.map { !knownExerciseIDs.contains($0.id) } ?? false }
+
+    // MARK: - Saving
+
+    /// What to save right now.
+    var progress: WorkoutProgress {
+        var progress = record
+        progress.seconds = clock.seconds
+        progress.isFinished = state == .summary
+        if state == .resting {
+            progress.moveToNextSet(of: exercise)        // this set is done
+        } else if state == .skipped {
+            progress.skippedIDs.removeAll { $0 == exercise.id }     // not decided yet
+        }
+        return progress
+    }
+
+    /// `false` when there is nothing to save, so the workout closes without a question.
+    var hasProgress: Bool { progress.hasStarted }
+
+    var summary: WorkoutSummary { WorkoutSummary(plan: plan, progress: progress) }
+
+    var feeling: Feeling? {
+        get { record.feeling }
+        set {
+            record.feeling = newValue
+            onChange()
+        }
+    }
+
+    // MARK: - What the camera and the screen need to know
+
+    /// Reps count only here. Not while the "end workout?" question is open.
+    var isCounting: Bool { state.isInSet && !isEndConfirmPresented }
+
+    /// The camera looks and the coach speaks only in these states.
+    var isWatching: Bool { state.needsCamera && !isEndConfirmPresented }
+
+    var isCoachMuted: Bool { isMuted || !isWatching }
+
+    /// The phone stands far from the user, so its screen must not lock.
+    var keepsScreenOn: Bool { state.needsCamera || state == .resting }
+
+    // MARK: - From the camera
+    // The detection code calls only these seven functions.
+
+    /// What the user should do to stand in the right place: "ابتعد خطوة إلى الخلف."
+    func guidePosition(_ text: String) {
+        guard state == .positioning else { return }
+        instruction = text
+        show(.positioning)
+    }
+
+    /// The position is right, so the counting starts on its own.
+    func positionReady() {
+        if state == .positioning { show(.counting) }
+    }
+
+    /// One correct rep.
+    func countRep() {
+        guard isCounting, repsDone < repsTarget else { return }
+        record.countRep(isFirstTry: !isRepeating)
+        isRepeating = false
+        if repsDone == repsTarget {
+            finishSet()
+        } else {
+            show(.counted)
+        }
+    }
+
+    /// An incomplete rep. It is not counted, and the user repeats it.
+    func rejectRep(fix: String) {
+        guard isCounting else { return }
+        self.fix = fix
+        record.corrections += 1
+        isRepeating = true
+        show(.wrong)
+    }
+
+    /// The camera did not see the rep well enough to judge it.
+    func flagUnsureRep() {
+        if isCounting { show(.unsure) }
+    }
+
+    /// The body left the picture. Call it again when the instruction changes.
+    func loseBody(_ text: String = CoachText.bodyNotVisible) {
+        guard isCounting || state == .lostFrame else { return }
+        instruction = text
+        show(.lostFrame)
+    }
+
+    func findBody() {
+        if state == .lostFrame { show(.counting) }
+    }
+
+    /// The screen checks this on its own, so the detection code does not need to.
+    func cameraAccessChanged(isDenied: Bool) {
+        if isDenied && state.needsCamera {
+            show(.cameraDenied)
+        } else if !isDenied && state == .cameraDenied {
+            startPositioning()
+        }
+    }
+
+    // MARK: - Position and pause
+
+    /// "Got it": from the explanation to the camera.
+    func startPositioning() {
+        instruction = CoachText.intro
+        show(.positioning)
+        onGuideStart()
+    }
+
+    func pause() {
+        show(.paused)
+        onChange()
+    }
+
+    func resume() { show(.counting) }
+
+    /// A call came in, or the user went to another app.
+    func appWentToBackground() {
+        if state.isInSet || state == .lostFrame { pause() }
+    }
+
+    /// VoiceOver's two-finger double tap. Works only while exercising.
+    func togglePause() {
+        if state == .paused {
+            resume()
+        } else if isCounting {
+            pause()
+        }
+    }
+
+    /// Shows "counted" for a moment, then goes back to the normal screen.
+    func clearFeedback() async {
+        guard state == .counted else { return }
+        try? await Task.sleep(for: .seconds(1.5))
+        if !Task.isCancelled, state == .counted { show(.counting) }
+    }
+
+    // MARK: - Sets and rest
+
+    /// Repeats the same set, also from the rest screen after finishing it.
+    func restartSet() {
+        if state == .resting { record.sets.removeLast() }
+        startSet(setNumber)
+    }
+
+    /// The next set of the same exercise, or the next exercise.
+    func startNextSet() {
+        guard state == .resting else { return }
+        if isNextSetSameExercise {
+            startSet(setNumber + 1)
+        } else {
+            openNextExercise()
+        }
+    }
+
+    func extendRest() { rest.extend() }
+
+    /// Counts the rest down, then moves on.
+    func runRestTimer() async {
+        while rest.secondsLeft > 0 {
+            try? await Task.sleep(for: .seconds(1))
+            if Task.isCancelled { return }
+            let before = rest.secondsLeft
+            rest.update()
+            if before > 10, (1...10).contains(rest.secondsLeft) { show(.resting) }      // announces it
+        }
+        if rest.isOverdue() && isNextSetSameExercise {
+            show(.resting)          // the user just came back, so they start when ready
+        } else {
+            startNextSet()
+        }
+    }
+
+    // MARK: - Skip and end
+
+    func close() { isEndConfirmPresented = true }
+
+    func dismissEndConfirm() { isEndConfirmPresented = false }
+
+    func skipExercise() {
+        isEndConfirmPresented = false
+        record.skippedIDs.append(exercise.id)
+        show(.skipped)
+    }
+
+    func returnToSkipped() {
+        let id = exercise.id        // read before the change: both live in `record`
+        record.skippedIDs.removeAll { $0 == id }
+        if Self.openingState(for: record, isKnown: knownExerciseIDs.contains(id)) == .learning {
+            show(.learning)
+        } else {
+            startPositioning()
+        }
+    }
+
+    func continueAfterSkip() {
+        record.saveSet(of: exercise)
+        if nextExercise == nil {
+            show(.summary)
+        } else {
+            openNextExercise()
+        }
+        onChange()
+    }
+
+    // MARK: - Helpers
+
+    /// The only way to change the state. `eventCount` grows even when the state stays the same,
+    /// so two reps in a row are both announced.
+    private func show(_ newState: WorkoutState) {
+        if state == .resting && newState != .resting { clock.add(rest.elapsed) }
+        if newState.isInSet { clock.start() } else { clock.stop() }
+        previousState = state
+        state = newState
+        eventCount += 1
+    }
+
+    /// A new exercise opens on its explanation. One the user knows or already started opens on the camera.
+    private static func openingState(for record: WorkoutProgress, isKnown: Bool) -> WorkoutState {
+        !isKnown && record.setNumber == 1 && record.repsDone == 0 ? .learning : .positioning
+    }
+
+    private func startSet(_ number: Int) {
+        record.startSet(number, exerciseIndex: record.exerciseIndex)
+        isRepeating = false
+        show(.counting)
+    }
+
+    private func openNextExercise() {
+        let isNew = isNextExerciseNew
+        record.startSet(1, exerciseIndex: record.exerciseIndex + 1)
+        isRepeating = false
+        if isNew { show(.learning) } else { startPositioning() }
+    }
+
+    private func finishSet() {
+        record.saveSet(of: exercise)
+        if !isNextSetSameExercise && nextExercise == nil {
+            show(.summary)
+        } else {
+            rest = RestTimer()
+            show(.resting)
+        }
+        onChange()
+    }
+}
