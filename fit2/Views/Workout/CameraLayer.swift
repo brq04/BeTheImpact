@@ -15,7 +15,7 @@ struct CameraLayer: View {
     var body: some View {
         ZStack {
             Color.black
-            CameraPreview(camera: detector.camera, showsDebug: isDebug)
+            PoseFramePreview(camera: detector.camera, showsDebug: isDebug)
         }
         .ignoresSafeArea()
         .task { await detector.run(viewModel) }
@@ -33,7 +33,7 @@ struct CameraLayer: View {
 
 /// The camera picture, so a person next to the user can see what the phone sees.
 /// It is never saved: each frame is replaced by the next one.
-private struct CameraPreview: View {
+private struct PoseFramePreview: View {
     @ObservedObject var camera: PoseCamera
     let showsDebug: Bool
 
