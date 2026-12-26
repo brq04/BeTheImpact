@@ -1,33 +1,56 @@
 import SwiftUI
 
-/// The live camera behind the workout. For now it is a placeholder with a demo counter.
-///
-/// This is the only file to change when the team's `PoseCamera` is merged:
-/// - `viewModel.exercise.id` is the same as `ExerciseDefinition.id`
-/// - `viewModel.onGuideStart` → `select(_:)`, `restartSetup()`, and `start()` the first time
-/// - `lastCue` while `isSettingUp` → `guidePosition(_:)`
-/// - `isSettingUp` became `false` → `positionReady()`
-/// - `engine.reps` grew → `countRep()`
-/// - `engine.incompleteReps` grew → `rejectRep(fix:)`
-/// - the body is lost, then seen again → `loseBody(_:)`, then `findBody()`
-/// - `voiceAvailable` → `isVoiceAvailable`, and `isCoachMuted` → `setMuted(_:)`
+/// The live camera behind the workout, and the two things that listen to the workout:
+/// - `WorkoutDetector` turns what the camera sees into the seven camera calls of `TrainingViewModel`
+/// - `WatchMirror` sends the workout to the watch and takes the watch buttons back
 struct CameraLayer: View {
     let viewModel: TrainingViewModel
+
+    @StateObject private var detector = WorkoutDetector()
+    @StateObject private var mirror = WatchMirror()
+    #if DEBUG
+    @AppStorage("showPoseDebug") private var showsDebug = false
+    #endif
 
     var body: some View {
         ZStack {
             Color.black
-            VStack(spacing: 12) {
-                Image(systemName: "figure.strengthtraining.functional")
-                    .font(.largeTitle)
-                    .imageScale(.large)
-                Text("العدّ هنا تجريبي. الكاميرا لم توصل بعد.")
-                    .font(.footnote)
-            }
-            .foregroundStyle(.secondary)
+            CameraPreview(camera: detector.camera, showsDebug: isDebug)
         }
         .ignoresSafeArea()
-        .task { await DemoDetector.run(viewModel) }
+        .task { await detector.run(viewModel) }
+        .task { await mirror.run(viewModel) }
+    }
+
+    private var isDebug: Bool {
+        #if DEBUG
+        showsDebug
+        #else
+        false
+        #endif
+    }
+}
+
+/// The camera picture, so a person next to the user can see what the phone sees.
+/// It is never saved: each frame is replaced by the next one.
+private struct CameraPreview: View {
+    @ObservedObject var camera: PoseCamera
+    let showsDebug: Bool
+
+    var body: some View {
+        ZStack {
+            if let image = camera.frameImage {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+            }
+            if showsDebug {
+                PoseOverlay(joints: camera.joints, videoAspect: camera.videoAspect)
+            }
+        }
+        .overlay(alignment: .topLeading) {
+            if showsDebug { DebugHUDView(camera: camera) }
+        }
     }
 }
 

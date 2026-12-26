@@ -18,6 +18,11 @@ final class PhoneWatchConnector: NSObject, WCSessionDelegate {
         super.init()
     }
 
+    var isPaired: Bool { WCSession.isSupported() && WCSession.default.isPaired }
+
+    /// The watch app is open now, so a message arrives at once.
+    var isReachable: Bool { WCSession.isSupported() && WCSession.default.isReachable }
+
     func activate() {
         guard WCSession.isSupported() else {
             print("[WC] WatchConnectivity not supported")
@@ -61,6 +66,24 @@ final class PhoneWatchConnector: NSObject, WCSessionDelegate {
         s.sendMessage(message, replyHandler: nil) { error in
             print("[WC] message error: \(error.localizedDescription)")
         }
+    }
+
+    /// A vibration by itself (the onboarding lesson). It is not saved as the session state, so the watch
+    /// never plays it later by mistake. Returns false if the watch app is not open now.
+    @discardableResult
+    func sendCueOnly(_ cue: HapticCue) -> Bool {
+        let s = WCSession.default
+        guard WCSession.isSupported(), s.activationState == .activated, s.isReachable else { return false }
+        var snapshot = SessionSnapshot()
+        let now = Date()
+        snapshot.sentAt = now
+        snapshot.cue = cue
+        snapshot.cueID = Int(now.timeIntervalSince1970 * 1000)
+        guard let data = snapshot.encoded() else { return false }
+        s.sendMessage([WatchMessageKey.snapshot: data, WatchMessageKey.cue: cue.rawValue], replyHandler: nil) { error in
+            print("[WC] message error: \(error.localizedDescription)")
+        }
+        return true
     }
 
     // MARK: WCSessionDelegate (تنادى من طابور خلفي، فننقل للـ main)

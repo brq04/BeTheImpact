@@ -92,7 +92,18 @@ final class PoseCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         }
     }
 
+    /// Stops the camera and the voice. `start()` can open it again.
+    func stop() {
+        coach.stop()
+        queue.async { if self.session.isRunning { self.session.stopRunning() } }
+    }
+
     private func configure() {
+        // Opened before: only run it again, never add the camera twice
+        if !session.inputs.isEmpty {
+            if !session.isRunning { session.startRunning() }
+            return
+        }
         session.beginConfiguration()
         session.sessionPreset = .hd1280x720
         guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .front),
