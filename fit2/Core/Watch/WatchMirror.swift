@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 
 /// Shows the workout on the watch. `TrainingViewModel` is the only brain of the workout:
