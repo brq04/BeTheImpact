@@ -5,7 +5,6 @@
 
 import Foundation
 
-#if DEBUG
 extension SessionSnapshot {
     static func preview(_ phase: SessionPhase) -> SessionSnapshot {
         var s = SessionSnapshot()
@@ -18,4 +17,3 @@ extension SessionSnapshot {
         return s
     }
 }
-#endif
