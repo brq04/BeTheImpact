@@ -15,7 +15,10 @@ struct TrainingViewModelTests {
     }
 
     private func finishSet(_ workout: TrainingViewModel) {
-        while workout.isCounting { workout.countRep() }
+        while workout.isCounting {
+            workout.countRep()
+            workout.completeFeedback()      // the "counted" moment of the last rep ends at once in tests
+        }
     }
 
     // MARK: - Position
@@ -166,6 +169,7 @@ struct TrainingViewModelTests {
         workout.onGuideStart = { guides += 1 }
 
         workout.countRep()
+        workout.completeFeedback()
         #expect(workout.nextButtonTitle == "ابدأ تمرين الضغط")
 
         workout.startNextSet()

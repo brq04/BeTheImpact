@@ -128,16 +128,14 @@ final class TrainingViewModel {
         guard isCounting, repsDone < repsTarget else { return }
         record.countRep(isFirstTry: !isRepeating)
         isRepeating = false
-        if repsDone == repsTarget {
-            finishSet()
-        } else {
-            show(.counted)
-        }
+        // The last rep is also shown as "counted" first. The rest starts after a moment (see `clearFeedback`),
+        // so the number is heard and seen before the screen changes.
+        show(.counted)
     }
 
     /// An incomplete rep. It is not counted, and the user repeats it.
     func rejectRep(fix: String) {
-        guard isCounting else { return }
+        guard isCounting, !isSetComplete else { return }
         self.fix = fix
         record.corrections += 1
         isRepeating = true
@@ -146,12 +144,12 @@ final class TrainingViewModel {
 
     /// The camera did not see the rep well enough to judge it.
     func flagUnsureRep() {
-        if isCounting { show(.unsure) }
+        if isCounting, !isSetComplete { show(.unsure) }
     }
 
     /// The body left the picture. Call it again when the instruction changes.
     func loseBody(_ text: String = CoachText.bodyNotVisible) {
-        guard isCounting || state == .lostFrame else { return }
+        guard (isCounting && !isSetComplete) || state == .lostFrame else { return }
         instruction = text
         show(.lostFrame)
     }
@@ -183,7 +181,9 @@ final class TrainingViewModel {
         onChange()
     }
 
-    func resume() { show(.counting) }
+    func resume() {
+        if isSetComplete { finishSet() } else { show(.counting) }
+    }
 
     /// A call came in, or the user went to another app.
     func appWentToBackground() {
@@ -200,11 +200,21 @@ final class TrainingViewModel {
     }
 
     /// Shows "counted" for a moment, then goes back to the normal screen.
+    /// After the last rep of a set it goes on to the rest instead.
     func clearFeedback() async {
         guard state == .counted else { return }
         try? await Task.sleep(for: .seconds(1.5))
-        if !Task.isCancelled, state == .counted { show(.counting) }
+        if !Task.isCancelled, state == .counted { completeFeedback() }
     }
+
+    /// Ends the "counted" moment now: the next rep, or the rest after the last one.
+    func completeFeedback() {
+        guard state == .counted else { return }
+        if isSetComplete { finishSet() } else { show(.counting) }
+    }
+
+    /// All the reps of the set are counted.
+    private var isSetComplete: Bool { repsDone >= repsTarget }
 
     // MARK: - Sets and rest
 

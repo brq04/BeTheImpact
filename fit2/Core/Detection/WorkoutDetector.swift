@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import UIKit
 
 /// The real camera behind the workout. It replaces the demo counter.
 ///
@@ -15,6 +16,7 @@ final class WorkoutDetector: ObservableObject {
     private var isCameraStarted = false
     private var wasPositioning = false
     private var muteAfter: Date?
+    private var lastAnnouncedEvent = -1
 
     // Rep counters of the engine. Only the growth is used, so a rep is never counted twice.
     private var lastReps = 0
@@ -61,6 +63,8 @@ final class WorkoutDetector: ObservableObject {
             .removeDuplicates()
             .sink { [weak self] isSettingUp in
                 guard !isSettingUp, self?.viewModel?.state == .positioning else { return }
+                // The user is still settling into place: movements in the next seconds are not reps
+                self?.ignoreEventsUntil = Date().addingTimeInterval(2)
                 self?.viewModel?.positionReady()
             }
             .store(in: &cancellables)
@@ -77,12 +81,23 @@ final class WorkoutDetector: ObservableObject {
 
     private func tick(_ viewModel: TrainingViewModel) {
         updateMute(viewModel)
+        speakAnnouncement(viewModel)
 
         let isPositioning = viewModel.state == .positioning
         if isPositioning && !wasPositioning { beginGuide(viewModel) }
         wasPositioning = isPositioning
 
         trackBody(viewModel)
+    }
+
+    /// Without VoiceOver nobody reads the screen changes, so the coach's voice says them.
+    /// With VoiceOver on, VoiceOver says them (the screen asks for it), so nothing is said twice.
+    private func speakAnnouncement(_ viewModel: TrainingViewModel) {
+        guard viewModel.eventCount != lastAnnouncedEvent else { return }
+        lastAnnouncedEvent = viewModel.eventCount
+        guard !UIAccessibility.isVoiceOverRunning, !viewModel.isMuted, camera.voiceAvailable,
+              let text = viewModel.announcement else { return }
+        camera.say(text, priority: viewModel.isAnnouncementUrgent ? 3 : 2)
     }
 
     /// The user's mute button works at once. When the workout only leaves the camera (the last rep of a set
@@ -99,7 +114,7 @@ final class WorkoutDetector: ObservableObject {
         muteAfter = deadline
         if Date() >= deadline {
             muteAfter = nil
-            camera.setMuted(true)
+            camera.setMuted(true, stopSpeech: false)     // a line of the rest screen may be speaking now
         }
     }
 
@@ -152,7 +167,7 @@ final class WorkoutDetector: ObservableObject {
         }
         let stable = now.timeIntervalSince(bodyChangedAt)
 
-        if !visible, stable >= lostAfter {
+        if !visible, stable >= lostAfter, now >= ignoreEventsUntil {
             let text = lostText()
             if viewModel.isCounting || (viewModel.state == .lostFrame && viewModel.instruction != text) {
                 viewModel.loseBody(text)

@@ -23,7 +23,10 @@ struct EngineIntegrationTests {
         #expect(WatchMirror.snapshot(of: workout).phase == .counting)
         #expect(WatchMirror.snapshot(of: workout).totalSets == workout.setsTotal)
 
-        while workout.isCounting { workout.countRep() }
+        while workout.isCounting {
+            workout.countRep()
+            workout.completeFeedback()
+        }
         let rest = WatchMirror.snapshot(of: workout)
         #expect(rest.phase == .rest)
         #expect(rest.restEndsAt != nil)
@@ -49,5 +52,24 @@ struct EngineIntegrationTests {
         workout.countRep()
         #expect(WatchMirror.cue(for: workout) == .good)
         #expect(WatchMirror.snapshot(of: workout).reps == 1)
+    }
+}
+
+@MainActor
+struct SetupPhraseTests {
+    @Test func placementAdviceDiffersByExercise() {
+        let pushUp = AudioCoach.Phrase.intro(for: .pushUp)
+        let squat = AudioCoach.Phrase.intro(for: .squat)
+        let press = AudioCoach.Phrase.intro(for: .shoulderPress)
+        #expect(Set([pushUp, squat, press]).count == 3)
+        for text in [pushUp, squat, press] { #expect(text.contains("ضع الجوال")) }
+    }
+
+    @Test func lastRepIsShownBeforeTheRest() {
+        let workout = TrainingViewModel(progress: WorkoutProgress(repsDone: 11, correctInSet: 11), state: .counting)
+        workout.countRep()
+        #expect(workout.state == .counted)
+        workout.completeFeedback()
+        #expect(workout.state == .resting)
     }
 }

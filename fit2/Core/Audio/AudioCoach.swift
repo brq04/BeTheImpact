@@ -45,8 +45,24 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
     // All spoken Arabic text lives here: edit freely.
     // Every instruction tells the user what to DO, not only what the app cannot see.
     enum Phrase {
-        static let intro = "ضع الجوال عموديًا على سطح ثابت أمامك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح."
-        static let stop = "قف هكذا."
+        /// Where to put the phone: it depends on the exercise (a push-up is on the floor, the others standing).
+        /// Keep the words "ضع الجوال": the screen uses them to choose the phone picture.
+        static func intro(for exercise: Exercise?) -> String {
+            switch exercise {
+            case .pushUp:
+                return "ضع الجوال عموديًا على الأرض، وشاشته نحوك. سأرشدك لتأخذ الوضع الصحيح."
+            case .curl, .shoulderPress:
+                return "ضع الجوال عموديًا على سطح ثابت بمستوى صدرك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح."
+            case .squat, .lunge, .deadlift, .row:
+                return "ضع الجوال عموديًا على سطح ثابت بمستوى خصرك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح."
+            case nil:
+                return "ضع الجوال عموديًا على سطح ثابت أمامك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح."
+            }
+        }
+
+        static func stop(for exercise: Exercise?) -> String {
+            exercise == .pushUp ? "ثبّت هكذا." : "قف هكذا."
+        }
         static let ready = "ممتاز، وضعك صحيح. يمكنك البدء."
         static let bodyNotVisible = "لم أتمكن من رؤية جسمك بالكامل"
         static let visibleAgain = "أراك الآن"
@@ -101,6 +117,13 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
 
     func restartSetup() { beginSetup() }
 
+    /// A line from the workout screen (rest, summary...) for a user who does not use VoiceOver.
+    /// The caller checks the user's own mute button.
+    func say(_ text: String, priority: Int = 2) {
+        guard voiceAvailable else { return }
+        speak(text, priority: priority, force: true)
+    }
+
     // MARK: شرح التمرين (الصوت المسجّل)
 
     /// زر الإعادة: يشغّل الشرح مرة ثانية، وبعدها يبدأ ضبط الوضع من جديد.
@@ -143,14 +166,14 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
 
         if introPending {
             introPending = false
-            speak(Phrase.intro, priority: 3)
+            speak(Phrase.intro(for: currentExercise), priority: 3)
             lastSetupCue = now
             return
         }
 
         // Right after the body reaches the correct orientation: tell the user to stop turning
         if status.alignedNow {
-            speak(Phrase.stop, priority: 2)
+            speak(Phrase.stop(for: currentExercise), priority: 2)
             lastSetupCue = now
             lastSpokenIssue = nil
             sameIssueCount = 0
@@ -245,8 +268,8 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
     // A new cue interrupts the current one only if its priority is equal or higher.
     // Returns false if the cue was skipped. When muted, the flow continues silently.
     @discardableResult
-    private func speak(_ text: String, priority: Int) -> Bool {
-        guard !isMuted else { return true }
+    private func speak(_ text: String, priority: Int, force: Bool = false) -> Bool {
+        guard force || !isMuted else { return true }
         if synthesizer.isSpeaking {
             guard priority >= currentPriority else { return false }
             synthesizer.stopSpeaking(at: .immediate)

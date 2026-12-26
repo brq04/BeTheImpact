@@ -65,11 +65,14 @@ final class PoseCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         queue.async { self.activeExercise = newExercise }
     }
 
-    func setMuted(_ muted: Bool) {
+    /// `stopSpeech: false` lets the sentence that is being said finish (the coach is just not used any more).
+    func setMuted(_ muted: Bool, stopSpeech: Bool = true) {
         isMuted = muted
         coach.isMuted = muted
-        if muted { coach.stop() }
+        if muted && stopSpeech { coach.stop() }
     }
+
+    func say(_ text: String, priority: Int = 2) { coach.say(text, priority: priority) }
 
     /// زر الإعادة: يشغّل الشرح مرة ثانية، وبعدها يبدأ ضبط الوضع من جديد.
     func replayIntro() {
