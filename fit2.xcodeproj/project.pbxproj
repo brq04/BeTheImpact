@@ -508,6 +508,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = fit2.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 3DGF7QBLFB;
@@ -553,6 +554,8 @@
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
 				ENABLE_RESOURCE_ACCESS_USB = NO;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "نقرأ نبضك من الساعة أثناء التمرين";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "نحفظ تمرينك في تطبيق الصحة";
 				INFOPLIST_KEY_NSMainCameraUsageDescription = " Used for live pose analysis. Frames are processed locally and never saved.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 			};
@@ -562,6 +565,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = fit2.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 3DGF7QBLFB;
@@ -607,6 +611,8 @@
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
 				ENABLE_RESOURCE_ACCESS_USB = NO;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "نقرأ نبضك من الساعة أثناء التمرين";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "نحفظ تمرينك في تطبيق الصحة";
 				INFOPLIST_KEY_NSMainCameraUsageDescription = " Used for live pose analysis. Frames are processed locally and never saved.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 			};

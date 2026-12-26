@@ -5,6 +5,8 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
     case fullBody
     case lowerBody
     case upperBody
+    /// The first try in the onboarding: three squats. Not offered in the plan list.
+    case trial
 
     var id: String { rawValue }
 
@@ -13,8 +15,12 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
         case .fullBody: "الجسم كامل"
         case .lowerBody: "الجزء السفلي"
         case .upperBody: "الجزء العلوي"
+        case .trial: "تجربة"
         }
     }
+
+    /// The plans the user can choose from.
+    static var choices: [TrainingPlan] { allCases.filter { $0 != .trial } }
 
     /// Only exercises the team's detection code can count.
     var exercises: [TrainingExercise] {
@@ -22,6 +28,13 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
         case .fullBody: [.squat, .pushUp, .lunge]
         case .lowerBody: [.squat, .lunge, .deadlift]
         case .upperBody: [.shoulderPress, .row, .curl]
+        case .trial:
+            {
+                var squat = TrainingExercise.squat
+                squat.sets = 1
+                squat.target = 3
+                return [squat]
+            }()
         }
     }
 
@@ -30,12 +43,14 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
         case .fullBody: [.quads, .glutes, .chest]
         case .lowerBody: [.quads, .glutes, .hamstrings]
         case .upperBody: [.shoulders, .upperBack, .biceps]
+        case .trial: [.quads, .glutes]
         }
     }
 
     var equipment: String {
         switch self {
         case .fullBody: "بدون أدوات"
+        case .trial: "بدون أدوات"
         case .lowerBody, .upperBody: "تحتاج دمبل"
         }
     }

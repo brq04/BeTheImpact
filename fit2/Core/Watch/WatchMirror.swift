@@ -21,6 +21,7 @@ final class WatchMirror: ObservableObject {
             self.apply(command, to: viewModel)
         }
         viewModel.isWatchConnected = connector.isReachable
+        WatchLauncher.launch()
 
         while !Task.isCancelled {
             if viewModel.eventCount != lastEvent {
@@ -33,6 +34,8 @@ final class WatchMirror: ObservableObject {
     }
 
     private func stop() {
+        // Back to "ready": the watch ends its workout session and stops using the battery
+        connector.send(SessionSnapshot())
         connector.onReachabilityChange = nil
         connector.onCommand = nil
         LiveActivityManager.shared.endAll()
@@ -102,6 +105,7 @@ final class WatchMirror: ObservableObject {
         switch viewModel.state {
         case .counted: return .good
         case .wrong:
+            if viewModel.fix.isEmpty { return .notCounted }     // no advice: only "not counted"
             let exercise = ExerciseCorrection.exercise(withID: viewModel.exercise.id)
             return exercise.map(ExerciseCorrection.cue(for:)) ?? .wrongForm
         case .unsure: return .notCounted

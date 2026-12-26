@@ -14,6 +14,7 @@ final class WorkoutDetector: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
     private var isCameraStarted = false
     private var wasPositioning = false
+    private var muteAfter: Date?
 
     // Rep counters of the engine. Only the growth is used, so a rep is never counted twice.
     private var lastReps = 0
@@ -75,13 +76,31 @@ final class WorkoutDetector: ObservableObject {
     // MARK: - Every 0.1 second: what the screen asks of the camera
 
     private func tick(_ viewModel: TrainingViewModel) {
-        if camera.isMuted != viewModel.isCoachMuted { camera.setMuted(viewModel.isCoachMuted) }
+        updateMute(viewModel)
 
         let isPositioning = viewModel.state == .positioning
         if isPositioning && !wasPositioning { beginGuide(viewModel) }
         wasPositioning = isPositioning
 
         trackBody(viewModel)
+    }
+
+    /// The user's mute button works at once. When the workout only leaves the camera (the last rep of a set
+    /// goes straight to the rest), the coach finishes the number it is saying, so it is not cut in the middle.
+    private func updateMute(_ viewModel: TrainingViewModel) {
+        let shouldMute = viewModel.isCoachMuted
+        if !shouldMute || viewModel.isMuted || viewModel.isEndConfirmPresented {
+            muteAfter = nil
+            if camera.isMuted != shouldMute { camera.setMuted(shouldMute) }
+            return
+        }
+        guard !camera.isMuted else { return }
+        let deadline = muteAfter ?? Date().addingTimeInterval(2)
+        muteAfter = deadline
+        if Date() >= deadline {
+            muteAfter = nil
+            camera.setMuted(true)
+        }
     }
 
     /// The screen opens the camera step: choose the exercise and guide from the beginning.
@@ -112,12 +131,9 @@ final class WorkoutDetector: ObservableObject {
 
         if state.incompleteReps > lastIncomplete {
             let definition = ExerciseLibrary.definition(for: camera.exercise)
-            if definition.validated {
-                viewModel.rejectRep(fix: ExerciseCorrection.text(for: camera.exercise))
-            } else {
-                // The rules of this exercise are not validated yet, so there is no advice: only "not counted".
-                viewModel.flagUnsureRep()
-            }
+            // Validated exercises say what to fix. The others only say "not counted, repeat it": no advice yet.
+            let fix = definition.validated ? ExerciseCorrection.text(for: camera.exercise) : ""
+            viewModel.rejectRep(fix: fix)
         }
     }
 

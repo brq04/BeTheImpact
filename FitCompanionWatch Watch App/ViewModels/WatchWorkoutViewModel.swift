@@ -26,6 +26,11 @@ final class WatchWorkoutViewModel: ObservableObject {
             .sink { [weak self] _ in self?.objectWillChange.send() }
             .store(in: &cancellables)
 
+        // The phone opened the app for a workout: start the HealthKit session now, so the app stays alive
+        NotificationCenter.default.publisher(for: .phoneStartedWorkout)
+            .sink { [weak self] _ in self?.startFromPhone() }
+            .store(in: &cancellables)
+
         // Keep the HealthKit session in step with the phone's session phase.
         link.$snapshot
             .map(\.phase)
@@ -70,6 +75,12 @@ final class WatchWorkoutViewModel: ObservableObject {
         workout.onHeartRate = { [link] bpm in
             link.sendHeartRate(bpm)
         }
+        if WatchAppDelegate.isStartRequested { startFromPhone() }
+    }
+
+    private func startFromPhone() {
+        WatchAppDelegate.isStartRequested = false
+        if !workout.running { workout.start() }
     }
 
     // MARK: - User actions

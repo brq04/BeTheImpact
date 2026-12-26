@@ -56,7 +56,7 @@ struct OnboardingFlowView: View {
                         viewModel: TrialIntroViewModel(
                             currentStep: viewModel.step(for: .trialIntro),
                             totalSteps: viewModel.totalSteps,
-                            onStart: viewModel.finish,
+                            onStart: viewModel.startTrial,
                             onSkip: viewModel.finish,
                             onBack: viewModel.goBack,
                             onAccessibility: viewModel.showAccessibility
@@ -73,6 +73,12 @@ struct OnboardingFlowView: View {
                     .toolbar(.hidden, for: .navigationBar)
                 }
             }
+        }
+        .fullScreenCover(isPresented: $viewModel.isTrialPresented) {
+            TrainingView(viewModel: viewModel.trial,
+                         onFinish: viewModel.finishTrial,
+                         onLeave: viewModel.finishTrial)
+                .appEnvironment()
         }
     }
 }

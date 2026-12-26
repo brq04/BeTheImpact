@@ -37,6 +37,13 @@ struct EngineIntegrationTests {
         #expect(WatchMirror.snapshot(of: workout).correctionText == nil)
     }
 
+    @Test func notCountedRepWithoutAdviceVibratesAsNotCounted() {
+        let workout = TrainingViewModel(state: .counting)
+        workout.rejectRep(fix: "")
+        #expect(WatchMirror.cue(for: workout) == .notCounted)
+        #expect(workout.repsDone == 0)
+    }
+
     @Test func repGivesOneGoodVibration() {
         let workout = TrainingViewModel(state: .counting)
         workout.countRep()

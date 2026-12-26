@@ -24,7 +24,7 @@ struct PlanPickerView: View {
                     .foregroundStyle(.secondary)
                     .padding(.bottom, 8)
 
-                ForEach(TrainingPlan.allCases) { plan in
+                ForEach(TrainingPlan.choices) { plan in
                     PlanOption(plan: plan, isSelected: selection == plan) { selection = plan }
                 }
             }

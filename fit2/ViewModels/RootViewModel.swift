@@ -68,6 +68,20 @@ final class RootViewModel {
         path.append(.accessibility)
     }
 
+    /// التجربة الحقيقية: ثلاث سكوات بالكاميرا، وبعدها ينتهي الـ onboarding
+    var isTrialPresented = false
+    private(set) var trial = TrainingViewModel(plan: .trial)
+
+    func startTrial() {
+        trial = TrainingViewModel(plan: .trial)
+        isTrialPresented = true
+    }
+
+    func finishTrial() {
+        isTrialPresented = false
+        finish()
+    }
+
     /// نهاية الـ onboarding: ينتقل التطبيق للشاشة الرئيسية
     func finish() {
         onFinish()
