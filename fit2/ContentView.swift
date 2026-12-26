@@ -12,7 +12,9 @@ struct ContentView: View {
             Tab("تمريني", systemImage: "figure.strengthtraining.traditional") {
                 HomeView(viewModel: HomeViewModel(store: store))
             }
-            // Add the gym machines tab here when its branch is merged.
+            Tab("أجهزة النادي", systemImage: "dumbbell.fill") {
+                MachineFlowView()
+            }
             Tab("حسابي", systemImage: "person.crop.circle") {
                 ProfileView(store: store)
             }
