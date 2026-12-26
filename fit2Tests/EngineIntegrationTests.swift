@@ -12,6 +12,15 @@ struct EngineIntegrationTests {
         }
     }
 
+    /// The engine and the screens share only the text id, so a typo in one of them breaks the link silently.
+    @Test func engineAndScreensKnowTheSameExercises() {
+        let engineIDs = Exercise.allCases.map { ExerciseLibrary.definition(for: $0).id }
+        #expect(Set(engineIDs).count == engineIDs.count, "two engine exercises share an id")
+
+        let screenIDs = Set(TrainingPlan.choices.flatMap(\.exercises).map(\.id))
+        #expect(screenIDs == Set(engineIDs))
+    }
+
     @Test func noExerciseGivesAdviceUntilItsRulesAreValidated() {
         for exercise in Exercise.allCases {
             #expect(ExerciseLibrary.definition(for: exercise).validated == false)
