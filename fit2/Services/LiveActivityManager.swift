@@ -27,7 +27,7 @@ final class LiveActivityManager {
         endAll()
 
         let state = WorkoutActivityAttributes.ContentState(
-            reps: 0, target: target, cueText: "بانتظار التمرين", isError: false, setDone: false
+            reps: 0, target: target, cueText: String(localized: "بانتظار التمرين"), isError: false, setDone: false
         )
         do {
             activity = try Activity.request(
@@ -46,7 +46,7 @@ final class LiveActivityManager {
         let state = WorkoutActivityAttributes.ContentState(
             reps: reps,
             target: target,
-            cueText: cue?.arabicName ?? "تكرار \(reps)",
+            cueText: cue?.arabicName ?? String(localized: "تكرار \(reps)"),
             isError: cue?.isError ?? false,
             setDone: cue == .setDone
         )

@@ -13,10 +13,10 @@ struct PausedScreen: View {
     var body: some View {
         VStack(spacing: 6) {
             TopBar(
-                leading: "متوقف",
+                leading: String(localized: "متوقف"),
                 leadingColor: .white,
                 leadingIcon: "pause.fill",
-                trailing: "\(ar(snapshot.reps)) من \(ar(snapshot.repsPerSet))"
+                trailing: String(localized: "\(ar(snapshot.reps)) من \(ar(snapshot.repsPerSet))")
             )
             ProgressRing(progress: 1, color: Color(white: 0.45), lineWidth: 7) {
                 Image(systemName: "pause.fill")

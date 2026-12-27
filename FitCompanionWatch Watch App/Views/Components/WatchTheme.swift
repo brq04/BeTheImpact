@@ -12,18 +12,24 @@ enum WatchTheme {
     static let track = Color(white: 0.25)
 }
 
-/// Arabic-Indic digits (١٢٣)
+extension Locale {
+    /// True when the watch shows Arabic. Arabic is the development language, so it is the fallback.
+    static var appIsArabic: Bool { Bundle.main.preferredLocalizations.first?.hasPrefix("ar") ?? true }
+}
+
+/// Arabic-Indic digits (١٢٣) in Arabic; the watch's own digits in other languages.
 func ar(_ n: Int) -> String {
-    n.formatted(.number.locale(Locale(identifier: "ar@numbers=arab")).grouping(.never))
+    let locale = Locale.appIsArabic ? Locale(identifier: "ar@numbers=arab") : Locale.current
+    return n.formatted(.number.locale(locale).grouping(.never))
 }
 
 /// "تصحيح واحد / تصحيحين / ٣ تصحيحات"
 func correctionsLabel(_ n: Int) -> String {
     switch n {
-    case 0: return "بدون تصحيح"
-    case 1: return "تصحيح واحد بس"
-    case 2: return "تصحيحين بس"
-    case 3...10: return "\(ar(n)) تصحيحات"
-    default: return "\(ar(n)) تصحيح"
+    case 0: return String(localized: "بدون تصحيح")
+    case 1: return String(localized: "تصحيح واحد بس")
+    case 2: return String(localized: "تصحيحين بس")
+    case 3...10: return String(localized: "\(ar(n)) تصحيحات")
+    default: return String(localized: "\(ar(n)) تصحيح")
     }
 }

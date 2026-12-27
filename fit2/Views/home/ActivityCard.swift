@@ -47,7 +47,7 @@ struct ActivityCard: View {
         }
     }
 
-    private func row(color: Color, title: String, value: String, goal: String) -> some View {
+    private func row(color: Color, title: LocalizedStringKey, value: String, goal: LocalizedStringKey) -> some View {
         GridRow {
             Circle()
                 .fill(color)

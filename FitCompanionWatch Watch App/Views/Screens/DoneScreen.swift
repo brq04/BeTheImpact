@@ -12,7 +12,7 @@ struct DoneScreen: View {
     var body: some View {
         VStack(spacing: 4) {
             TopBar(
-                leading: "خلصت",
+                leading: String(localized: "خلصت"),
                 trailing: correctionsLabel(snapshot.corrections)
             )
             Spacer(minLength: 0)

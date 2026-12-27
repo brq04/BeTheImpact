@@ -24,18 +24,18 @@ nonisolated enum HapticCue: String, CaseIterable, Sendable, Codable {
 
     var arabicName: String {
         switch self {
-        case .start: return "يلا نبدأ"
-        case .good: return "تكرار صحيح"
-        case .wrongForm: return "الحركة غلط"
-        case .fixUp: return "ارفع أكثر"
-        case .goLower: return "انزل أكثر"
-        case .notCounted: return "لم تُحسب"
-        case .lost: return "ما أشوفك"
-        case .found: return "أشوفك"
-        case .setDone: return "خلصت المجموعة"
-        case .restEnding: return "الراحة قربت تخلص"
-        case .restOver: return "المجموعة الجاية"
-        case .workoutDone: return "خلص التمرين"
+        case .start: return String(localized: "يلا نبدأ")
+        case .good: return String(localized: "تكرار صحيح")
+        case .wrongForm: return String(localized: "الحركة غلط")
+        case .fixUp: return String(localized: "ارفع أكثر")
+        case .goLower: return String(localized: "انزل أكثر")
+        case .notCounted: return String(localized: "لم تُحسب")
+        case .lost: return String(localized: "ما أشوفك")
+        case .found: return String(localized: "أشوفك")
+        case .setDone: return String(localized: "خلصت المجموعة")
+        case .restEnding: return String(localized: "الراحة قربت تخلص")
+        case .restOver: return String(localized: "المجموعة الجاية")
+        case .workoutDone: return String(localized: "خلص التمرين")
         }
     }
 

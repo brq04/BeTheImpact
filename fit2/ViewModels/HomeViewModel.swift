@@ -61,25 +61,25 @@ final class HomeViewModel {
     var card: HomeCardContent {
         switch state {
         case .noPlan:
-            HomeCardContent(eyebrow: "لا خطة لديك بعد", isSuccess: false, title: "اختر خطتك",
-                            detail: "ثلاث خطط جاهزة. اختر ما يناسبك.",
-                            buttonTitle: "اختر خطتك", buttonSymbol: "plus",
+            HomeCardContent(eyebrow: String(localized: "لا خطة لديك بعد"), isSuccess: false, title: String(localized: "اختر خطتك"),
+                            detail: String(localized: "ثلاث خطط جاهزة. اختر ما يناسبك."),
+                            buttonTitle: String(localized: "اختر خطتك"), buttonSymbol: "plus",
                             isPrimaryButton: true, exercisesDone: 0, exercisesTotal: 0)
         case .ready:
-            HomeCardContent(eyebrow: "تمرين اليوم", isSuccess: false, title: plan.title, detail: plan.detail,
-                            buttonTitle: "ابدأ التمرين", buttonSymbol: "bolt.fill",
-                            isPrimaryButton: true, secondButtonTitle: isPlanNew ? nil : "تمارين اليوم",
+            HomeCardContent(eyebrow: String(localized: "تمرين اليوم"), isSuccess: false, title: plan.title, detail: plan.detail,
+                            buttonTitle: String(localized: "ابدأ التمرين"), buttonSymbol: "bolt.fill",
+                            isPrimaryButton: true, secondButtonTitle: isPlanNew ? nil : String(localized: "تمارين اليوم"),
                             exercisesDone: 0, exercisesTotal: plan.exercises.count)
         case .inProgress:
-            HomeCardContent(eyebrow: "توقّفت في المنتصف", isSuccess: false, title: plan.title,
+            HomeCardContent(eyebrow: String(localized: "توقّفت في المنتصف"), isSuccess: false, title: plan.title,
                             detail: store.unfinishedSession?.positionText ?? "",
-                            buttonTitle: "استأنف التمرين", buttonSymbol: "play.fill",
+                            buttonTitle: String(localized: "استأنف التمرين"), buttonSymbol: "play.fill",
                             isPrimaryButton: true, exercisesDone: store.unfinishedSession?.exerciseIndex ?? 0,
                             exercisesTotal: plan.exercises.count)
         case .done:
-            HomeCardContent(eyebrow: "أنهيت تمرين اليوم", isSuccess: true, title: "أحسنت",
-                            detail: "استرح اليوم، أو كرّره إن أردت.",
-                            buttonTitle: "كرّر التمرين", buttonSymbol: "arrow.counterclockwise",
+            HomeCardContent(eyebrow: String(localized: "أنهيت تمرين اليوم"), isSuccess: true, title: String(localized: "أحسنت"),
+                            detail: String(localized: "استرح اليوم، أو كرّره إن أردت."),
+                            buttonTitle: String(localized: "كرّر التمرين"), buttonSymbol: "arrow.counterclockwise",
                             isPrimaryButton: false, exercisesDone: plan.exercises.count,
                             exercisesTotal: plan.exercises.count)
         }
@@ -90,7 +90,7 @@ final class HomeViewModel {
         let content = card
         return content.exercisesDone == 0
             ? content.exercisesTotal.counted(.exercise)
-            : "\(content.exercisesDone.arabic) من \(content.exercisesTotal.counted(.exercise))"
+            : String(localized: "\(content.exercisesDone.arabic) من \(content.exercisesTotal.counted(.exercise))")
     }
 
     // MARK: - Activity
@@ -110,14 +110,15 @@ final class HomeViewModel {
 
     /// One sentence for VoiceOver.
     var activitySummary: String {
-        var parts = ["نشاطك اليوم", "المجموعات \(activity.sets.arabic) من \(activity.setsGoal.arabic)"]
+        var parts = [String(localized: "نشاطك اليوم"),
+                     String(localized: "المجموعات \(activity.sets.arabic) من \(activity.setsGoal.arabic)")]
         if let calories = activity.calories {
-            parts.append("السعرات \(calories.arabic) من \(activity.caloriesGoal.arabic)")
+            parts.append(String(localized: "السعرات \(calories.arabic) من \(activity.caloriesGoal.arabic)"))
         }
         if let accuracy = activity.accuracy {
-            parts.append("العدّات الصحيحة \(accuracy.arabic) بالمئة")
+            parts.append(String(localized: "العدّات الصحيحة \(accuracy.arabic) بالمئة"))
         }
-        return parts.joined(separator: "، ")
+        return parts.joined(separator: Locale.appIsArabic ? "، " : ", ")
     }
 
     // MARK: - Plan
@@ -131,7 +132,7 @@ final class HomeViewModel {
     /// The first button of the plan: "التالي: شرح سكوات", or "ابدأ التمرين" when the user knows the exercise.
     var planButtonTitle: String {
         let first = plan.exercises[0]
-        return store.knownExerciseIDs.contains(first.id) ? "ابدأ التمرين" : "التالي: شرح \(first.name)"
+        return store.knownExerciseIDs.contains(first.id) ? String(localized: "ابدأ التمرين") : String(localized: "التالي: شرح \(first.name)")
     }
 
     // MARK: - Actions

@@ -12,10 +12,10 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .fullBody: "الجسم كامل"
-        case .lowerBody: "الجزء السفلي"
-        case .upperBody: "الجزء العلوي"
-        case .trial: "تجربة"
+        case .fullBody: String(localized: "الجسم كامل")
+        case .lowerBody: String(localized: "الجزء السفلي")
+        case .upperBody: String(localized: "الجزء العلوي")
+        case .trial: String(localized: "تجربة")
         }
     }
 
@@ -49,9 +49,9 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
 
     var equipment: String {
         switch self {
-        case .fullBody: "بدون أدوات"
-        case .trial: "بدون أدوات"
-        case .lowerBody, .upperBody: "تحتاج دمبل"
+        case .fullBody: String(localized: "بدون أدوات")
+        case .trial: String(localized: "بدون أدوات")
+        case .lowerBody, .upperBody: String(localized: "تحتاج دمبل")
         }
     }
 
@@ -60,7 +60,7 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
     var sets: Int { exercises.reduce(0) { $0 + $1.sets } }
 
     /// "حوالي 15 دقيقة · 3 تمارين"
-    var detail: String { "حوالي \(minutes.counted(.minute)) · \(exercises.count.counted(.exercise))" }
+    var detail: String { String(localized: "حوالي \(minutes.counted(.minute)) · \(exercises.count.counted(.exercise))") }
 
     /// "سكوات · تمرين الضغط · لانجز"
     var exercisesText: String { exercises.map(\.name).joined(separator: " · ") }
@@ -68,6 +68,6 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
     /// "سكوات · المجموعة 2 من 3"
     func positionText(exerciseIndex: Int, setNumber: Int) -> String {
         let exercise = exercises[min(exerciseIndex, exercises.count - 1)]
-        return "\(exercise.name) · المجموعة \(setNumber.arabic) من \(exercise.sets.arabic)"
+        return String(localized: "\(exercise.name) · المجموعة \(setNumber.arabic) من \(exercise.sets.arabic)")
     }
 }

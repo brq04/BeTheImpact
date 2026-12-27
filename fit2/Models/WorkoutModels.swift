@@ -36,9 +36,9 @@ enum Feeling: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .easy: "سهل"
-        case .right: "مناسب"
-        case .hard: "صعب"
+        case .easy: String(localized: "سهل")
+        case .right: String(localized: "مناسب")
+        case .hard: String(localized: "صعب")
         }
     }
 }

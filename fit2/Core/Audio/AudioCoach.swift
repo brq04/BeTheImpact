@@ -9,7 +9,7 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
 
     private let synthesizer = AVSpeechSynthesizer()
     private let introPlayer = ExerciseIntroPlayer()
-    private let voice = AVSpeechSynthesisVoice(language: "ar-SA")
+    private let voice = AVSpeechSynthesisVoice(language: Locale.appVoiceLanguage)
     private var currentUtterance: AVSpeechUtterance?
     private var currentPriority = 0
 
@@ -50,38 +50,38 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
         static func intro(for exercise: Exercise?) -> String {
             switch exercise {
             case .pushUp:
-                return "ضع الجوال عموديًا على الأرض، وشاشته نحوك. سأرشدك لتأخذ الوضع الصحيح."
+                return String(localized: "ضع الجوال عموديًا على الأرض، وشاشته نحوك. سأرشدك لتأخذ الوضع الصحيح.")
             case .curl, .shoulderPress:
-                return "ضع الجوال عموديًا على سطح ثابت بمستوى صدرك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح."
+                return String(localized: "ضع الجوال عموديًا على سطح ثابت بمستوى صدرك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح.")
             case .squat, .lunge, .deadlift, .row:
-                return "ضع الجوال عموديًا على سطح ثابت بمستوى خصرك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح."
+                return String(localized: "ضع الجوال عموديًا على سطح ثابت بمستوى خصرك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح.")
             case nil:
-                return "ضع الجوال عموديًا على سطح ثابت أمامك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح."
+                return String(localized: "ضع الجوال عموديًا على سطح ثابت أمامك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح.")
             }
         }
 
         static func stop(for exercise: Exercise?) -> String {
-            exercise == .pushUp ? "ثبّت هكذا." : "قف هكذا."
+            exercise == .pushUp ? String(localized: "ثبّت هكذا.") : String(localized: "قف هكذا.")
         }
-        static let ready = "ممتاز، وضعك صحيح. يمكنك البدء."
-        static let bodyNotVisible = "لم أتمكن من رؤية جسمك بالكامل"
-        static let visibleAgain = "أراك الآن"
+        static var ready: String { String(localized: "ممتاز، وضعك صحيح. يمكنك البدء.") }
+        static var bodyNotVisible: String { String(localized: "لم أتمكن من رؤية جسمك بالكامل") }
+        static var visibleAgain: String { String(localized: "أراك الآن") }
 
         static func text(for issue: SetupIssue, attempt: Int = 0) -> String {
             switch issue {
             case .noBody:
                 return attempt == 0
-                    ? "لا أراك. ابتعد خطوتين إلى الخلف."
-                    : "ما زلت لا أراك. تأكد أن الجوال موجه نحوك وأن الإضاءة جيدة، ثم قف أمامه."
-            case .partlyVisible: return "أراك بصعوبة. تأكد أن الإضاءة جيدة وأن لا شيء يحجبك."
-            case .tooClose: return "ابتعد خطوة إلى الخلف."
-            case .tooFar: return "اقترب خطوة إلى الأمام."
-            case .moveRight: return "تحرك خطوة صغيرة إلى يمينك."
-            case .moveLeft: return "تحرك خطوة صغيرة إلى يسارك."
-            case .turnToSide: return "استدر ربع دورة باتجاه عقارب الساعة، حتى يصبح جنبك نحو الجوال."
-            case .turnMoreClockwise: return "استدر قليلًا باتجاه عقارب الساعة."
-            case .turnBackCounterClockwise: return "استدر قليلًا عكس عقارب الساعة."
-            case .faceCamera: return "واجه الجوال بجسمك بالكامل."
+                    ? String(localized: "لا أراك. ابتعد خطوتين إلى الخلف.")
+                    : String(localized: "ما زلت لا أراك. تأكد أن الجوال موجه نحوك وأن الإضاءة جيدة، ثم قف أمامه.")
+            case .partlyVisible: return String(localized: "أراك بصعوبة. تأكد أن الإضاءة جيدة وأن لا شيء يحجبك.")
+            case .tooClose: return String(localized: "ابتعد خطوة إلى الخلف.")
+            case .tooFar: return String(localized: "اقترب خطوة إلى الأمام.")
+            case .moveRight: return String(localized: "تحرك خطوة صغيرة إلى يمينك.")
+            case .moveLeft: return String(localized: "تحرك خطوة صغيرة إلى يسارك.")
+            case .turnToSide: return String(localized: "استدر ربع دورة باتجاه عقارب الساعة، حتى يصبح جنبك نحو الجوال.")
+            case .turnMoreClockwise: return String(localized: "استدر قليلًا باتجاه عقارب الساعة.")
+            case .turnBackCounterClockwise: return String(localized: "استدر قليلًا عكس عقارب الساعة.")
+            case .faceCamera: return String(localized: "واجه الجوال بجسمك بالكامل.")
             }
         }
 
@@ -101,7 +101,7 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
     ]
 
     override init() {
-        voiceAvailable = AVSpeechSynthesisVoice(language: "ar-SA") != nil
+        voiceAvailable = AVSpeechSynthesisVoice(language: Locale.appVoiceLanguage) != nil
         super.init()
         synthesizer.delegate = self
         // .playback keeps speech audible even when the silent switch is on
@@ -261,9 +261,8 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
         lastReps = state.reps
     }
 
-    private func numberPhrase(_ n: Int) -> String {
-        (1..<AudioCoach.numberWords.count).contains(n) ? AudioCoach.numberWords[n] : String(n)
-    }
+    /// 1 → "واحد" (or "one" in English); above 20 the digits.
+    private func numberPhrase(_ n: Int) -> String { n.arabicWord }
 
     // A new cue interrupts the current one only if its priority is equal or higher.
     // Returns false if the cue was skipped. When muted, the flow continues silently.

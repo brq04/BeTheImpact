@@ -36,7 +36,9 @@ final class ExerciseIntroPlayer {
     @discardableResult
     func play(for exercise: Exercise) -> Bool {
         stop()
-        guard let name = Self.files[exercise],
+        // The recordings are Arabic only for now: in other languages the coach says the phone sentence instead.
+        guard Locale.appIsArabic,
+              let name = Self.files[exercise],
               let url = Bundle.main.url(forResource: name, withExtension: "mp3"),
               let newPlayer = try? AVAudioPlayer(contentsOf: url),
               newPlayer.play() else { return false }

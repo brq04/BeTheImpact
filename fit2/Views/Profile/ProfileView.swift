@@ -62,7 +62,7 @@ struct ProfileView: View {
                     .accessibilityHidden(true)
                 Text("الخطة")
                 Spacer()
-                Text(profile.plan?.title ?? "لم تختر بعد")
+                Text(planTitle)
                     .foregroundStyle(.secondary)
                 Image(systemName: "chevron.forward")
                     .font(.footnote)
@@ -74,8 +74,10 @@ struct ProfileView: View {
             .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("الخطة: \(profile.plan?.title ?? "لم تختر بعد"). غيّر خطتك")
+        .accessibilityLabel("الخطة: \(planTitle). غيّر خطتك")
     }
+
+    private var planTitle: String { profile.plan?.title ?? String(localized: "لم تختر بعد") }
 }
 
 /// Two totals in one card.
@@ -87,13 +89,13 @@ struct ProfileStats: View {
             stat(totals.workouts.arabic, "تمارين", spoken: totals.workouts.counted(.exercise))
             Divider()
             stat(totals.accuracy.map { "\($0.arabic)%" } ?? "—", "عدّات صحيحة",
-                 spoken: totals.accuracy.map { "العدّات الصحيحة \($0.arabic) بالمئة" } ?? "لا عدّات بعد")
+                 spoken: totals.accuracy.map { String(localized: "العدّات الصحيحة \($0.arabic) بالمئة") } ?? String(localized: "لا عدّات بعد"))
         }
         .padding()
         .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
     }
 
-    private func stat(_ value: String, _ label: String, spoken: String) -> some View {
+    private func stat(_ value: String, _ label: LocalizedStringKey, spoken: String) -> some View {
         VStack(spacing: 2) {
             Text(value)
                 .font(.title3.weight(.bold))

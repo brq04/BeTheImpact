@@ -20,7 +20,7 @@ struct PlanView: View {
         .navigationTitle("تمرين اليوم")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
-            AppButton(title: buttonTitle, symbol: buttonSymbol, action: onStart)
+            AppButton(verbatim: buttonTitle, symbol: buttonSymbol, action: onStart)
                 .padding()
         }
     }
@@ -96,7 +96,7 @@ struct PlanView: View {
             .accessibilityHidden(true)
     }
 
-    private func smallButton(_ title: String, label: String, action: @escaping () -> Void) -> some View {
+    private func smallButton(_ title: LocalizedStringKey, label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(title, action: action)
             .font(.subheadline.weight(.semibold))
             .buttonStyle(.bordered)
@@ -107,7 +107,7 @@ struct PlanView: View {
     }
 
     private struct Tag {
-        let text: String
+        let text: LocalizedStringKey
         let symbol: String
         let color: Color
     }

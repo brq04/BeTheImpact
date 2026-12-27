@@ -35,7 +35,7 @@ struct RestView: View {
         }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 8) {
-                AppButton(title: nextButtonTitle, symbol: nextButtonSymbol, action: onNext)
+                AppButton(verbatim: nextButtonTitle, symbol: nextButtonSymbol, action: onNext)
                 if isNewExerciseNext {
                     AppButton(title: "أحتاج راحة أطول", symbol: "plus", kind: .secondary, action: onExtend)
                 } else {

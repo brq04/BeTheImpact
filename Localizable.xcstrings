@@ -1,0 +1,3546 @@
+{
+  "sourceLanguage" : "ar",
+  "strings" : {
+    "" : {
+
+    },
+    "%@" : {
+
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · المجموعة %@ من %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · المجموعة %2$@ من %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ · Set %2$@ of %3$@"
+          }
+        }
+      }
+    },
+    "%@ | camera: %@ view" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ | camera: %2$@ view"
+          }
+        }
+      }
+    },
+    "%@ للثبات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ for stability"
+          }
+        }
+      }
+    },
+    "%@ من %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ من %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "%@ من %@، والتصحيحات %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ من %2$@، والتصحيحات %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ of %2$@, corrections: %3$@"
+          }
+        }
+      }
+    },
+    "%@ من %@. %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ من %2$@. %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ of %2$@. %3$@"
+          }
+        }
+      }
+    },
+    "%@، %@، %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@، %2$@، %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@, %2$@, %3$@"
+          }
+        }
+      }
+    },
+    "%@: %@ من %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ من %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@: %2$@ of %3$@"
+          }
+        }
+      }
+    },
+    "%@. راحة %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@. راحة %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@. Rest: %2$@"
+          }
+        }
+      }
+    },
+    "%@. عدّل اسمك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@. Edit your name"
+          }
+        }
+      }
+    },
+    "%@%% عدّات صحيحة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@%% correct reps"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld عدّات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld reps"
+          }
+        }
+      }
+    },
+    "%lld من %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld من %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "١" : {
+
+    },
+    "٢" : {
+
+    },
+    "٣" : {
+
+    },
+    "count.calorie.few" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "سعرات"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "calories"
+          }
+        }
+      }
+    },
+    "count.calorie.many" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "سعرة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "calories"
+          }
+        }
+      }
+    },
+    "count.calorie.one" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "سعرة واحدة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 calorie"
+          }
+        }
+      }
+    },
+    "count.calorie.two" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "سعرتان"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "2 calories"
+          }
+        }
+      }
+    },
+    "count.exercise.few" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "تمارين"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "exercises"
+          }
+        }
+      }
+    },
+    "count.exercise.many" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "تمرينًا"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "exercises"
+          }
+        }
+      }
+    },
+    "count.exercise.one" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "تمرين واحد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 exercise"
+          }
+        }
+      }
+    },
+    "count.exercise.two" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "تمرينان"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "2 exercises"
+          }
+        }
+      }
+    },
+    "count.minute.few" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "دقائق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "minutes"
+          }
+        }
+      }
+    },
+    "count.minute.many" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "دقيقة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "minutes"
+          }
+        }
+      }
+    },
+    "count.minute.one" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "دقيقة واحدة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 minute"
+          }
+        }
+      }
+    },
+    "count.minute.two" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "دقيقتان"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "2 minutes"
+          }
+        }
+      }
+    },
+    "count.rep.few" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "عدّات"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "reps"
+          }
+        }
+      }
+    },
+    "count.rep.many" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "عدّة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "reps"
+          }
+        }
+      }
+    },
+    "count.rep.one" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "عدّة واحدة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 rep"
+          }
+        }
+      }
+    },
+    "count.rep.two" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "عدّتان"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "2 reps"
+          }
+        }
+      }
+    },
+    "count.second.few" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "ثوانٍ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "seconds"
+          }
+        }
+      }
+    },
+    "count.second.many" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "ثانية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "seconds"
+          }
+        }
+      }
+    },
+    "count.second.one" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "ثانية واحدة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 second"
+          }
+        }
+      }
+    },
+    "count.second.two" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "ثانيتان"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "2 seconds"
+          }
+        }
+      }
+    },
+    "count.set.few" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "مجموعات"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "sets"
+          }
+        }
+      }
+    },
+    "count.set.many" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "مجموعة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "sets"
+          }
+        }
+      }
+    },
+    "count.set.one" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "مجموعة واحدة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 set"
+          }
+        }
+      }
+    },
+    "count.set.two" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "مجموعتان"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "2 sets"
+          }
+        }
+      }
+    },
+    "ENGINE  Reps: %lld | %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "ENGINE  Reps: %1$lld | %2$@"
+          }
+        }
+      }
+    },
+    "OLD  Reps: %lld | %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "OLD  Reps: %1$lld | %2$@"
+          }
+        }
+      }
+    },
+    "Private API Key" : {
+
+    },
+    "WARNING: %@" : {
+
+    },
+    "أبقِ خطتي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Keep my plan"
+          }
+        }
+      }
+    },
+    "أجهزة النادي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gym machines"
+          }
+        }
+      }
+    },
+    "أحتاج الكاميرا" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I need the camera"
+          }
+        }
+      }
+    },
+    "أحتاج راحة أطول" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I need a longer rest"
+          }
+        }
+      }
+    },
+    "أحتاجها لأوجّهك وأعدّ معك. فعّلها من الإعدادات، ثم ارجع إلى التطبيق." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I need it to guide you and count with you. Turn it on in Settings, then come back to the app."
+          }
+        }
+      }
+    },
+    "أحسنت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Well done"
+          }
+        }
+      }
+    },
+    "أحلّل حركتك على جوالك. لا أسجّل ولا أحفظ أي فيديو." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I analyze your movement on your phone. I don't record or save any video."
+          }
+        }
+      }
+    },
+    "أخذناها من إعدادات جوالك. عدّل ما تشاء." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "We took it from your phone settings. Edit as you like."
+          }
+        }
+      }
+    },
+    "أراك الآن" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I see you now"
+          }
+        }
+      }
+    },
+    "أراك بصعوبة. تأكد أن الإضاءة جيدة وأن لا شيء يحجبك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I can barely see you. Make sure the lighting is good and nothing is blocking you."
+          }
+        }
+      }
+    },
+    "أستخدم الصورة على جهازك فقط، ولا أحفظها." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I use the image on your device only, and I don't save it."
+          }
+        }
+      }
+    },
+    "أسفل الظهر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lower back"
+          }
+        }
+      }
+    },
+    "أشرح الحركة أول مرة بس" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I explain the move the first time only"
+          }
+        }
+      }
+    },
+    "أشرح لك كل حركة خطوة بخطوة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I explain every move step by step"
+          }
+        }
+      }
+    },
+    "أشوفك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I see you"
+          }
+        }
+      }
+    },
+    "أصحح لك بدون شرح" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I correct you without explaining"
+          }
+        }
+      }
+    },
+    "أصوّره بنفسي أول ما يبان كامل." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I'll capture it myself as soon as it's fully in view."
+          }
+        }
+      }
+    },
+    "أضف اسمك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add your name"
+          }
+        }
+      }
+    },
+    "أعد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Redo"
+          }
+        }
+      }
+    },
+    "أعد التوجيه" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Restart the guide"
+          }
+        }
+      }
+    },
+    "أعد العدّة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Redo the rep."
+          }
+        }
+      }
+    },
+    "أعد المجموعة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Redo set"
+          }
+        }
+      }
+    },
+    "أعدّ لك كل 4 ثواني، امشِ معي ببطء." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I count every 4 seconds, so move with me slowly."
+          }
+        }
+      }
+    },
+    "أعدّ معك، وأقول لك وش تعدّل بالصوت والاهتزاز." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I count with you and tell you what to adjust by voice and vibration."
+          }
+        }
+      }
+    },
+    "أعلى الظهر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Upper back"
+          }
+        }
+      }
+    },
+    "أمام" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Front"
+          }
+        }
+      }
+    },
+    "أمام الذراع" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Biceps"
+          }
+        }
+      }
+    },
+    "أمسك الدمبل عند كتفيك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hold the dumbbells at your shoulders"
+          }
+        }
+      }
+    },
+    "أنجزته" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "أنزله ببطء" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lower it slowly"
+          }
+        }
+      }
+    },
+    "أنزله ببطء إلى كتفيك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lower them slowly to your shoulders"
+          }
+        }
+      }
+    },
+    "أنهِ التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "End workout"
+          }
+        }
+      }
+    },
+    "أنهيت تمرين اليوم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You finished today's workout"
+          }
+        }
+      }
+    },
+    "أنهيت تمرين اليوم · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You finished today's workout · %@"
+          }
+        }
+      }
+    },
+    "أنهيت مجموعة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You finished one set"
+          }
+        }
+      }
+    },
+    "أنهيت مجموعتين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You finished two sets"
+          }
+        }
+      }
+    },
+    "أو انقر نقرتين بإصبعين في أي مكان" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Or double-tap with two fingers anywhere"
+          }
+        }
+      }
+    },
+    "أوقف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pause"
+          }
+        }
+      }
+    },
+    "أوقف مؤقتًا" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pause"
+          }
+        }
+      }
+    },
+    "أي جهاز قدامك؟" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Which machine is in front of you?"
+          }
+        }
+      }
+    },
+    "إعدادات الوصول" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Accessibility settings"
+          }
+        }
+      }
+    },
+    "إغلاق" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "إنهاء التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "End workout"
+          }
+        }
+      }
+    },
+    "ابتعد خطوة إلى الخلف." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Step back one step."
+          }
+        }
+      }
+    },
+    "ابدأ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Start %@"
+          }
+        }
+      }
+    },
+    "ابدأ التجربة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Start the trial"
+          }
+        }
+      }
+    },
+    "ابدأ التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Start workout"
+          }
+        }
+      }
+    },
+    "ابدأ المجموعة %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Start set %@"
+          }
+        }
+      }
+    },
+    "ابدأ بخطة جاهزة، ويمكنك تغييرها في أي وقت." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Start with a ready-made plan. You can change it anytime."
+          }
+        }
+      }
+    },
+    "احتسب العدّة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Count the rep"
+          }
+        }
+      }
+    },
+    "احتُسبت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Counted"
+          }
+        }
+      }
+    },
+    "احفظ اسمي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Save my name"
+          }
+        }
+      }
+    },
+    "احفظ خطتي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Save my plan"
+          }
+        }
+      }
+    },
+    "اختر خطتك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Choose your plan"
+          }
+        }
+      }
+    },
+    "اختياري" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Optional"
+          }
+        }
+      }
+    },
+    "ادفع الأرض وارجع" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Push the floor away and come back up"
+          }
+        }
+      }
+    },
+    "ادفع الدمبل حتى تمتد ذراعاك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Press the dumbbell until your arms are straight"
+          }
+        }
+      }
+    },
+    "ادفع بقدمك الأمامية وارجع" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Push through your front foot and come back"
+          }
+        }
+      }
+    },
+    "ادفع وركيك للخلف وانزل بظهر مستقيم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Push your hips back and lower with a straight back"
+          }
+        }
+      }
+    },
+    "ادفع وركيك للخلف، وظهرك مستقيم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Push your hips back, back straight"
+          }
+        }
+      }
+    },
+    "ادفعه فوق رأسك حتى تمتد ذراعاك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Press them overhead until your arms are straight"
+          }
+        }
+      }
+    },
+    "ارجع واقفًا" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Return to standing"
+          }
+        }
+      }
+    },
+    "ارفع أكثر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lift higher"
+          }
+        }
+      }
+    },
+    "ارفع الدمبل أكثر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lift the dumbbell higher"
+          }
+        }
+      }
+    },
+    "ارفع الدمبل نحو كتفك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Curl the dumbbell toward your shoulder"
+          }
+        }
+      }
+    },
+    "ارفع الدمبل، ومرفقاك ملاصقان لجسمك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Curl the dumbbell, elbows close to your body"
+          }
+        }
+      }
+    },
+    "استأنف التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Resume workout"
+          }
+        }
+      }
+    },
+    "استدر ربع دورة باتجاه عقارب الساعة، حتى يصبح جنبك نحو الجوال." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Turn a quarter turn clockwise, until your side faces the phone."
+          }
+        }
+      }
+    },
+    "استدر قليلًا باتجاه عقارب الساعة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Turn a little clockwise."
+          }
+        }
+      }
+    },
+    "استدر قليلًا عكس عقارب الساعة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Turn a little counterclockwise."
+          }
+        }
+      }
+    },
+    "استرح اليوم، أو كرّره إن أردت." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rest today, or repeat it if you like."
+          }
+        }
+      }
+    },
+    "اسحب أكثر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pull more"
+          }
+        }
+      }
+    },
+    "اسحب الدمبل نحو خصرك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pull the dumbbell toward your waist"
+          }
+        }
+      }
+    },
+    "اسحبه نحو خصرك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pull it toward your waist"
+          }
+        }
+      }
+    },
+    "اسمح بالكاميرا" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Allow camera"
+          }
+        }
+      }
+    },
+    "اسمع الشرح" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hear the explanation"
+          }
+        }
+      }
+    },
+    "اسمك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your name"
+          }
+        }
+      }
+    },
+    "اسمك الأول يكفي، ويمكنك تغييره في أي وقت." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your first name is enough. You can change it anytime."
+          }
+        }
+      }
+    },
+    "اضغط مرة ثانية للإيقاف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tap again to stop"
+          }
+        }
+      }
+    },
+    "افتح الإعدادات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Open Settings"
+          }
+        }
+      }
+    },
+    "اقترب خطوة إلى الأمام." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Step forward one step."
+          }
+        }
+      }
+    },
+    "اكتم صوت المدرب" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mute the coach"
+          }
+        }
+      }
+    },
+    "اكتملت المجموعة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Set complete"
+          }
+        }
+      }
+    },
+    "الأرداف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Glutes"
+          }
+        }
+      }
+    },
+    "الأكتاف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Shoulders"
+          }
+        }
+      }
+    },
+    "البداية" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Start"
+          }
+        }
+      }
+    },
+    "البطن" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abs"
+          }
+        }
+      }
+    },
+    "التالي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Next"
+          }
+        }
+      }
+    },
+    "التالي: شرح %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Next: how to do %@"
+          }
+        }
+      }
+    },
+    "التصحيح بالصوت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Voice correction"
+          }
+        }
+      }
+    },
+    "التمرين %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Exercise %@"
+          }
+        }
+      }
+    },
+    "الجزء السفلي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lower body"
+          }
+        }
+      }
+    },
+    "الجزء العلوي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Upper body"
+          }
+        }
+      }
+    },
+    "الجسم كامل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Full body"
+          }
+        }
+      }
+    },
+    "الحركة غلط" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wrong form"
+          }
+        }
+      }
+    },
+    "الخطة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Plan"
+          }
+        }
+      }
+    },
+    "الخطة: %@. غيّر خطتك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Plan: %@. Change your plan"
+          }
+        }
+      }
+    },
+    "الخطوة %lld من %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "الخطوة %1$lld من %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Step %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "الخطوة %lld من %lld · %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "الخطوة %1$lld من %2$lld · %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Step %1$lld of %2$lld · %3$@"
+          }
+        }
+      }
+    },
+    "الراحة قربت تخلص" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rest is ending"
+          }
+        }
+      }
+    },
+    "الساعة متصلة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Watch connected"
+          }
+        }
+      }
+    },
+    "السعرات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Calories"
+          }
+        }
+      }
+    },
+    "السعرات %@ من %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "السعرات %1$@ من %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Calories %1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "الشرح" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Guide"
+          }
+        }
+      }
+    },
+    "الشرح نفسه الذي يسبق كل تمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The same explanation that comes before every exercise"
+          }
+        }
+      }
+    },
+    "الصدر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chest"
+          }
+        }
+      }
+    },
+    "الصفحة %lld من %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "الصفحة %1$lld من %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "العدّ متوقف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Counting paused"
+          }
+        }
+      }
+    },
+    "العدّات الصحيحة %@ بالمئة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Correct reps %@ percent"
+          }
+        }
+      }
+    },
+    "العدّة %@ من %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "العدّة %1$@ من %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rep %1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "العضلات العاملة: %@، و%@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "العضلات العاملة: %1$@، و%2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Muscles worked: %1$@ and %2$@"
+          }
+        }
+      }
+    },
+    "الفخذ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quads"
+          }
+        }
+      }
+    },
+    "الكاميرا تعدّ، وأصحّح لك بالصوت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The camera counts, and I correct you by voice"
+          }
+        }
+      }
+    },
+    "الكاميرا شغّالة. هكذا أراك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The camera is on. This is how I see you"
+          }
+        }
+      }
+    },
+    "الكاميرا غير مفعّلة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Camera is off"
+          }
+        }
+      }
+    },
+    "الكاميرا غير مفعّلة. فعّلها من الإعدادات لأعدّ معك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The camera is off. Turn it on in Settings so I can count with you"
+          }
+        }
+      }
+    },
+    "الكاميرا لم تُفعَّل بعد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The camera hasn't been enabled yet"
+          }
+        }
+      }
+    },
+    "المجموعات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sets"
+          }
+        }
+      }
+    },
+    "المجموعات %@ من %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "المجموعات %1$@ من %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sets %1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "المجموعة %@ من %@ · %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "المجموعة %1$@ من %2$@ · %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Set %1$@ of %2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "المجموعة الجاية" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Next set"
+          }
+        }
+      }
+    },
+    "النبضات تسرع كل ما صار الجهاز أقرب للنص" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The pulses speed up as the machine gets closer to the center"
+          }
+        }
+      }
+    },
+    "النتيجة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Result"
+          }
+        }
+      }
+    },
+    "النهاية" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "End"
+          }
+        }
+      }
+    },
+    "انتهت الراحة. ابدأ حين تستعد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rest is over. Start when you're ready"
+          }
+        }
+      }
+    },
+    "انتهت المجموعة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Set complete"
+          }
+        }
+      }
+    },
+    "انتهت المجموعة %@ · %@ من %@ صحيحة" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "انتهت المجموعة %1$@ · %2$@ من %3$@ صحيحة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Set %1$@ done · %2$@ of %3$@ correct"
+          }
+        }
+      }
+    },
+    "انتهى التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Workout finished"
+          }
+        }
+      }
+    },
+    "انحنِ للأمام بظهر مستقيم، والدمبل في يدك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lean forward with a straight back, dumbbell in hand"
+          }
+        }
+      }
+    },
+    "انزل أكثر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Go lower"
+          }
+        }
+      }
+    },
+    "انزل بصدرك نحو الأرض ببطء" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lower your chest toward the floor slowly"
+          }
+        }
+      }
+    },
+    "انزل حتى تقترب ركبتك الخلفية من الأرض" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lower until your back knee nears the floor"
+          }
+        }
+      }
+    },
+    "انزل كأنك تجلس على كرسي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lower down as if sitting on a chair"
+          }
+        }
+      }
+    },
+    "اهتزاز طويل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Long vibration"
+          }
+        }
+      }
+    },
+    "اهتزاز مع كل عدّة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A vibration with every rep"
+          }
+        }
+      }
+    },
+    "اهتزازات الساعة نفسها التي تعرفها" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The same watch vibrations you know"
+          }
+        }
+      }
+    },
+    "اهتزازات مطابقة لـ Apple Watch. ودون ساعة، يهتزّ الجوال بالطريقة نفسها." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vibrations matching Apple Watch. Without a watch, your phone vibrates the same way."
+          }
+        }
+      }
+    },
+    "باقي %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ left"
+          }
+        }
+      }
+    },
+    "باقي %@ من الراحة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ of rest left"
+          }
+        }
+      }
+    },
+    "بانتظار التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Waiting for workout"
+          }
+        }
+      }
+    },
+    "بدون أدوات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No equipment"
+          }
+        }
+      }
+    },
+    "بعدها" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Next up"
+          }
+        }
+      }
+    },
+    "تابع التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Continue workout"
+          }
+        }
+      }
+    },
+    "تابع: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Continue: %@"
+          }
+        }
+      }
+    },
+    "تجديف بالدمبل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dumbbell row"
+          }
+        }
+      }
+    },
+    "تجربة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Trial"
+          }
+        }
+      }
+    },
+    "تحتاج دمبل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Needs dumbbells"
+          }
+        }
+      }
+    },
+    "تحرك خطوة صغيرة إلى يسارك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Take a small step to your left."
+          }
+        }
+      }
+    },
+    "تحرك خطوة صغيرة إلى يمينك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Take a small step to your right."
+          }
+        }
+      }
+    },
+    "تخطَّ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skip"
+          }
+        }
+      }
+    },
+    "تخطَّ %@ فقط" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skip %@ only"
+          }
+        }
+      }
+    },
+    "تخطَّ التجربة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skip the trial"
+          }
+        }
+      }
+    },
+    "تخطَّ التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skip exercise"
+          }
+        }
+      }
+    },
+    "تخطّيت %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You skipped %@"
+          }
+        }
+      }
+    },
+    "تخطّيته" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skipped"
+          }
+        }
+      }
+    },
+    "تعرّفت عليه" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I recognized it"
+          }
+        }
+      }
+    },
+    "تغيير الخطة؟" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Change plan?"
+          }
+        }
+      }
+    },
+    "تكرار %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rep %lld"
+          }
+        }
+      }
+    },
+    "تكرار صحيح" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Correct rep"
+          }
+        }
+      }
+    },
+    "تم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "تمارين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Workouts"
+          }
+        }
+      }
+    },
+    "تمارين اليوم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Today's exercises"
+          }
+        }
+      }
+    },
+    "تمرّن صح،\nوأنا أعدّ معك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Train right,\nand I'll count with you"
+          }
+        }
+      }
+    },
+    "تمرّن والشاشة مطفأة، وكل شيء يصلك بالصوت." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Train with the screen off. Everything reaches you by voice."
+          }
+        }
+      }
+    },
+    "تمرين البايسبس" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Biceps curl"
+          }
+        }
+      }
+    },
+    "تمرين الضغط" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Push-up"
+          }
+        }
+      }
+    },
+    "تمرين اليوم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Today's workout"
+          }
+        }
+      }
+    },
+    "تمريني" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "My workout"
+          }
+        }
+      }
+    },
+    "توقّف التمرين مؤقتًا" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Workout paused"
+          }
+        }
+      }
+    },
+    "توقّف العدّ. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Counting stopped. %@"
+          }
+        }
+      }
+    },
+    "توقّفت في المنتصف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You stopped midway"
+          }
+        }
+      }
+    },
+    "ثبّت هكذا." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hold it there."
+          }
+        }
+      }
+    },
+    "ثلاث خطط جاهزة. اختر ما يناسبك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Three ready plans. Pick what suits you."
+          }
+        }
+      }
+    },
+    "ثلاثة اهتزازات فقط" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Just three vibrations"
+          }
+        }
+      }
+    },
+    "جانب" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Side"
+          }
+        }
+      }
+    },
+    "جرّب" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Try"
+          }
+        }
+      }
+    },
+    "جرّب %lld سكوات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Try %lld squats"
+          }
+        }
+      }
+    },
+    "جرّب اهتزاز انتهاء المجموعة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Try the set-complete vibration"
+          }
+        }
+      }
+    },
+    "جرّب اهتزاز عدّة خاطئة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Try the wrong-rep vibration"
+          }
+        }
+      }
+    },
+    "جرّب اهتزاز عدّة صحيحة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Try the correct-rep vibration"
+          }
+        }
+      }
+    },
+    "حجم النص" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Text size"
+          }
+        }
+      }
+    },
+    "حسابي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "My account"
+          }
+        }
+      }
+    },
+    "حوالي %@ · %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "حوالي %1$@ · %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "About %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "خلص التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Workout done"
+          }
+        }
+      }
+    },
+    "خلصت المجموعة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Set done"
+          }
+        }
+      }
+    },
+    "خلف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Back"
+          }
+        }
+      }
+    },
+    "خلف الذراع" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Triceps"
+          }
+        }
+      }
+    },
+    "خلف الفخذ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hamstrings"
+          }
+        }
+      }
+    },
+    "دقيقة واحدة تتعرّف فيها على سير كل تمرين." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "One minute to get to know how each exercise goes."
+          }
+        }
+      }
+    },
+    "ديدلفت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Deadlift"
+          }
+        }
+      }
+    },
+    "راحة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rest"
+          }
+        }
+      }
+    },
+    "ربط الموديل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Connect the model"
+          }
+        }
+      }
+    },
+    "رجوع" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Back"
+          }
+        }
+      }
+    },
+    "سأحفظ ما أنجزته، وتتابع الباقي لاحقًا من «تمريني»." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I'll save what you've done, and you can continue the rest later from “My workout”."
+          }
+        }
+      }
+    },
+    "سكوات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Squat"
+          }
+        }
+      }
+    },
+    "سهل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Easy"
+          }
+        }
+      }
+    },
+    "شرح %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Explain %@"
+          }
+        }
+      }
+    },
+    "شرح %@. ابدأ حين تستعد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ explanation. Start when you're ready"
+          }
+        }
+      }
+    },
+    "شرح الحركة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Move explanation"
+          }
+        }
+      }
+    },
+    "شعار التطبيق، واسمه مدربي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "App logo, named My Coach"
+          }
+        }
+      }
+    },
+    "شغّل صوت المدرب" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Unmute the coach"
+          }
+        }
+      }
+    },
+    "صدرك مرفوع، وركبتاك باتجاه أصابع قدميك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chest up, knees pointing toward your toes"
+          }
+        }
+      }
+    },
+    "صعب" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hard"
+          }
+        }
+      }
+    },
+    "صغير" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Small"
+          }
+        }
+      }
+    },
+    "صوت التطبيق فقط وقت التمرين. VoiceOver يصمت حتى تلمس الشاشة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "App voice only during workouts. VoiceOver stays quiet until you touch the screen"
+          }
+        }
+      }
+    },
+    "صوّر الآن" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Capture now"
+          }
+        }
+      }
+    },
+    "صوّر الجهاز" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Capture the machine"
+          }
+        }
+      }
+    },
+    "صوّره، وأقول لك وش هو وكيف تستخدمه." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Capture it, and I'll tell you what it is and how to use it."
+          }
+        }
+      }
+    },
+    "ضع الجوال عموديًا على الأرض، وشاشته نحوك. سأرشدك لتأخذ الوضع الصحيح." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Place the phone upright on the floor, screen facing you. I'll guide you into the right position."
+          }
+        }
+      }
+    },
+    "ضع الجوال عموديًا على سطح ثابت أمامك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Place the phone upright on a stable surface in front of you, screen facing you. I'll guide you to stand in the right position."
+          }
+        }
+      }
+    },
+    "ضع الجوال عموديًا على سطح ثابت بمستوى خصرك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Place the phone upright on a stable surface at waist level, screen facing you. I'll guide you to stand in the right position."
+          }
+        }
+      }
+    },
+    "ضع الجوال عموديًا على سطح ثابت بمستوى صدرك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Place the phone upright on a stable surface at chest level, screen facing you. I'll guide you to stand in the right position."
+          }
+        }
+      }
+    },
+    "ضغط الأكتاف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Shoulder press"
+          }
+        }
+      }
+    },
+    "عادي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Normal"
+          }
+        }
+      }
+    },
+    "عُد إلى %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Go back to %@"
+          }
+        }
+      }
+    },
+    "عُد إلى تمريني" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Back to My workout"
+          }
+        }
+      }
+    },
+    "عُد إليه" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Go back"
+          }
+        }
+      }
+    },
+    "عدّات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reps"
+          }
+        }
+      }
+    },
+    "عدّات صحيحة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Correct reps"
+          }
+        }
+      }
+    },
+    "عدّة خاطئة، أعدها" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wrong rep, redo it"
+          }
+        }
+      }
+    },
+    "عدّة صحيحة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Correct rep"
+          }
+        }
+      }
+    },
+    "على حسبه أقرّر كم أشرح لك. تقدر تغيّره بأي وقت." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Based on it, I decide how much to explain. You can change it anytime."
+          }
+        }
+      }
+    },
+    "غيّر الخطة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Change plan"
+          }
+        }
+      }
+    },
+    "فهمت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Got it"
+          }
+        }
+      }
+    },
+    "فهمت، ابدأ التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Got it, start the workout"
+          }
+        }
+      }
+    },
+    "قف هكذا." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stay right there."
+          }
+        }
+      }
+    },
+    "قف والدمبل في يديك أمام فخذيك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stand with the dumbbells in front of your thighs"
+          }
+        }
+      }
+    },
+    "قف وقدماك بعرض كتفيك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stand with your feet shoulder-width apart"
+          }
+        }
+      }
+    },
+    "قف ومرفقاك ملاصقان لجسمك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stand with your elbows close to your body"
+          }
+        }
+      }
+    },
+    "قف، ثم خذ خطوة كبيرة للأمام" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stand, then take a big step forward"
+          }
+        }
+      }
+    },
+    "كبير" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Large"
+          }
+        }
+      }
+    },
+    "كبير جدًا" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Extra large"
+          }
+        }
+      }
+    },
+    "كرّر التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Repeat workout"
+          }
+        }
+      }
+    },
+    "كيف تستخدمه" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "How to use it"
+          }
+        }
+      }
+    },
+    "كيف شعرت؟" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "How did you feel?"
+          }
+        }
+      }
+    },
+    "لأعدّ معك وأصحّح حركتك. ودونها أعدّ لك بالوقت." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "So I can count with you and correct your form. Without it, I count by time."
+          }
+        }
+      }
+    },
+    "لا أراك. ابتعد خطوتين إلى الخلف." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I can't see you. Step back two steps."
+          }
+        }
+      }
+    },
+    "لا خطة لديك بعد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You don't have a plan yet"
+          }
+        }
+      }
+    },
+    "لا عدّات بعد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No reps yet"
+          }
+        }
+      }
+    },
+    "لانجز" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lunge"
+          }
+        }
+      }
+    },
+    "لديك تمرين لم تكمله. إذا غيّرت الخطة، يُحذف ولا يمكنك متابعته." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You have an unfinished workout. If you change the plan, it will be deleted and you can't resume it."
+          }
+        }
+      }
+    },
+    "لصق" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Paste"
+          }
+        }
+      }
+    },
+    "لم أتمكن من رؤية جسمك بالكامل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I can't see your whole body"
+          }
+        }
+      }
+    },
+    "لم أحتسبها، وليس لأنها خاطئة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I didn't count it, and not because it was wrong."
+          }
+        }
+      }
+    },
+    "لم أرَ الحركة جيدًا" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I didn't see the move well"
+          }
+        }
+      }
+    },
+    "لم أرَ الحركة جيدًا، فلم أحتسبها" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I didn't see the move well, so I didn't count it"
+          }
+        }
+      }
+    },
+    "لم تُحتسب" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Not counted"
+          }
+        }
+      }
+    },
+    "لم تُحتسب. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Not counted. %@"
+          }
+        }
+      }
+    },
+    "لم تُحتسب. أعدها." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Not counted. Redo it."
+          }
+        }
+      }
+    },
+    "لم تُحسب" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Not counted"
+          }
+        }
+      }
+    },
+    "لم تختر بعد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Not chosen yet"
+          }
+        }
+      }
+    },
+    "ليس الآن" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Not now"
+          }
+        }
+      }
+    },
+    "ما أتقنته، وما نحسّنه" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "What you've mastered, and what we're improving"
+          }
+        }
+      }
+    },
+    "ما أشوفك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I can't see you"
+          }
+        }
+      }
+    },
+    "ما اسمك؟" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "What's your name?"
+          }
+        }
+      }
+    },
+    "ما زلت لا أراك. تأكد أن الجوال موجه نحوك وأن الإضاءة جيدة، ثم قف أمامه." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I still can't see you. Make sure the phone is facing you and the lighting is good, then stand in front of it."
+          }
+        }
+      }
+    },
+    "ما عرفته؟ أقول لك بالصوت وش تسوي." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Didn't recognize it? I'll tell you by voice what to do."
+          }
+        }
+      }
+    },
+    "مبتدئ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Beginner"
+          }
+        }
+      }
+    },
+    "متابعة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Continue"
+          }
+        }
+      }
+    },
+    "متمرّس" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Advanced"
+          }
+        }
+      }
+    },
+    "متوسط" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intermediate"
+          }
+        }
+      }
+    },
+    "متوقف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Paused"
+          }
+        }
+      }
+    },
+    "مدّ ذراعك لفوق" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Extend your arms upward"
+          }
+        }
+      }
+    },
+    "مدرّبك في جوالك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your coach in your phone"
+          }
+        }
+      }
+    },
+    "مستواك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your level"
+          }
+        }
+      }
+    },
+    "مستوى اللياقة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fitness level"
+          }
+        }
+      }
+    },
+    "ممتاز، وضعك صحيح. يمكنك البدء." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Great, your position is right. You can start."
+          }
+        }
+      }
+    },
+    "من %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "of %@"
+          }
+        }
+      }
+    },
+    "مناسب" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Just right"
+          }
+        }
+      }
+    },
+    "نشاطك اليوم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your activity today"
+          }
+        }
+      }
+    },
+    "نعدّ الآن. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Counting now. %@"
+          }
+        }
+      }
+    },
+    "نقرة واحدة خفيفة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "One light tap"
+          }
+        }
+      }
+    },
+    "نقرتان متتاليتان" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Two quick taps"
+          }
+        }
+      }
+    },
+    "هكذا أراك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "This is how I see you"
+          }
+        }
+      }
+    },
+    "هل تريد إيقاف التمرين الآن؟" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Do you want to stop the workout now?"
+          }
+        }
+      }
+    },
+    "واجه الجوال بجسمك بالكامل." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Face the phone with your whole body."
+          }
+        }
+      }
+    },
+    "وش مستوى لياقتك؟" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "What's your fitness level?"
+          }
+        }
+      }
+    },
+    "يبدأ العدّ وحده حين يصبح وضعك صحيحًا." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Counting starts by itself when your position is right."
+          }
+        }
+      }
+    },
+    "يتبع حجم الخط في جوالك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Follows your phone's font size"
+          }
+        }
+      }
+    },
+    "يداك على الأرض أوسع من كتفيك، وجسمك خط واحد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hands on the floor wider than your shoulders, body in one line"
+          }
+        }
+      }
+    },
+    "يشغّل الاهتزاز لتحسّ به" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Plays the vibration so you can feel it"
+          }
+        }
+      }
+    },
+    "يكمل العدّ وحده حين أراك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Counting resumes by itself when I see you."
+          }
+        }
+      }
+    },
+    "يلا نبدأ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Let's go"
+          }
+        }
+      }
+    },
+    "يلّا نبدأ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Let's go"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

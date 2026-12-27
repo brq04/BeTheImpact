@@ -19,56 +19,73 @@ struct TrainingExercise: Identifiable, Hashable {
 
     var musclesText: String { muscles.map(\.name).joined(separator: " · ") }
 
-    var supportText: String { support.map(\.name).joined(separator: " · ") + " للثبات" }
+    var supportText: String {
+        let names = support.map(\.name).joined(separator: " · ")
+        return String(localized: "\(names) للثبات")
+    }
 }
 
 extension TrainingExercise {
     static let squat = TrainingExercise(
-        id: "squat", name: "سكوات",
+        id: "squat", name: String(localized: "سكوات"),
         muscles: [.quads, .glutes], support: [.abs],
-        steps: ["قف وقدماك بعرض كتفيك", "انزل كأنك تجلس على كرسي", "صدرك مرفوع، وركبتاك باتجاه أصابع قدميك"],
-        reminder: "انزل كأنك تجلس على كرسي",
+        steps: [String(localized: "قف وقدماك بعرض كتفيك"),
+                String(localized: "انزل كأنك تجلس على كرسي"),
+                String(localized: "صدرك مرفوع، وركبتاك باتجاه أصابع قدميك")],
+        reminder: String(localized: "انزل كأنك تجلس على كرسي"),
         picture: ExercisePicture(name: "Squat"))
 
     static let pushUp = TrainingExercise(
-        id: "push_up", name: "تمرين الضغط", target: 8,
+        id: "push_up", name: String(localized: "تمرين الضغط"), target: 8,
         muscles: [.chest, .triceps], support: [.abs],
-        steps: ["يداك على الأرض أوسع من كتفيك، وجسمك خط واحد", "انزل بصدرك نحو الأرض ببطء", "ادفع الأرض وارجع"],
-        reminder: "انزل بصدرك نحو الأرض ببطء",
+        steps: [String(localized: "يداك على الأرض أوسع من كتفيك، وجسمك خط واحد"),
+                String(localized: "انزل بصدرك نحو الأرض ببطء"),
+                String(localized: "ادفع الأرض وارجع")],
+        reminder: String(localized: "انزل بصدرك نحو الأرض ببطء"),
         picture: ExercisePicture(name: "PushUp", shape: .wide, thumbnailIsStart: true))
 
     static let lunge = TrainingExercise(
-        id: "lunge", name: "لانجز",
+        id: "lunge", name: String(localized: "لانجز"),
         muscles: [.quads, .glutes], support: [.abs],
-        steps: ["قف، ثم خذ خطوة كبيرة للأمام", "انزل حتى تقترب ركبتك الخلفية من الأرض", "ادفع بقدمك الأمامية وارجع"],
-        reminder: "انزل حتى تقترب ركبتك الخلفية من الأرض",
+        steps: [String(localized: "قف، ثم خذ خطوة كبيرة للأمام"),
+                String(localized: "انزل حتى تقترب ركبتك الخلفية من الأرض"),
+                String(localized: "ادفع بقدمك الأمامية وارجع")],
+        reminder: String(localized: "انزل حتى تقترب ركبتك الخلفية من الأرض"),
         picture: ExercisePicture(name: "Lunge"))
 
     static let deadlift = TrainingExercise(
-        id: "deadlift", name: "ديدلفت",
+        id: "deadlift", name: String(localized: "ديدلفت"),
         muscles: [.hamstrings, .glutes], support: [.lowerBack],
-        steps: ["قف والدمبل في يديك أمام فخذيك", "ادفع وركيك للخلف وانزل بظهر مستقيم", "ارجع واقفًا"],
-        reminder: "ادفع وركيك للخلف، وظهرك مستقيم",
+        steps: [String(localized: "قف والدمبل في يديك أمام فخذيك"),
+                String(localized: "ادفع وركيك للخلف وانزل بظهر مستقيم"),
+                String(localized: "ارجع واقفًا")],
+        reminder: String(localized: "ادفع وركيك للخلف، وظهرك مستقيم"),
         picture: ExercisePicture(name: "Deadlift"))
 
     static let shoulderPress = TrainingExercise(
-        id: "shoulder_press", name: "ضغط الأكتاف",
+        id: "shoulder_press", name: String(localized: "ضغط الأكتاف"),
         muscles: [.shoulders, .triceps], support: [.abs],
-        steps: ["أمسك الدمبل عند كتفيك", "ادفعه فوق رأسك حتى تمتد ذراعاك", "أنزله ببطء إلى كتفيك"],
-        reminder: "ادفع الدمبل حتى تمتد ذراعاك",
+        steps: [String(localized: "أمسك الدمبل عند كتفيك"),
+                String(localized: "ادفعه فوق رأسك حتى تمتد ذراعاك"),
+                String(localized: "أنزله ببطء إلى كتفيك")],
+        reminder: String(localized: "ادفع الدمبل حتى تمتد ذراعاك"),
         picture: ExercisePicture(name: "ShoulderPress", shape: .tall, thumbnailIsStart: true))
 
     static let row = TrainingExercise(
-        id: "dumbbell_row", name: "تجديف بالدمبل",
+        id: "dumbbell_row", name: String(localized: "تجديف بالدمبل"),
         muscles: [.upperBack], support: [.biceps],
-        steps: ["انحنِ للأمام بظهر مستقيم، والدمبل في يدك", "اسحبه نحو خصرك", "أنزله ببطء"],
-        reminder: "اسحب الدمبل نحو خصرك",
+        steps: [String(localized: "انحنِ للأمام بظهر مستقيم، والدمبل في يدك"),
+                String(localized: "اسحبه نحو خصرك"),
+                String(localized: "أنزله ببطء")],
+        reminder: String(localized: "اسحب الدمبل نحو خصرك"),
         picture: ExercisePicture(name: "Row"))
 
     static let curl = TrainingExercise(
-        id: "bicep_curl", name: "تمرين البايسبس",
+        id: "bicep_curl", name: String(localized: "تمرين البايسبس"),
         muscles: [.biceps], support: [.abs],
-        steps: ["قف ومرفقاك ملاصقان لجسمك", "ارفع الدمبل نحو كتفك", "أنزله ببطء"],
-        reminder: "ارفع الدمبل، ومرفقاك ملاصقان لجسمك",
+        steps: [String(localized: "قف ومرفقاك ملاصقان لجسمك"),
+                String(localized: "ارفع الدمبل نحو كتفك"),
+                String(localized: "أنزله ببطء")],
+        reminder: String(localized: "ارفع الدمبل، ومرفقاك ملاصقان لجسمك"),
         picture: ExercisePicture(name: "Curl", shape: .tall))
 }

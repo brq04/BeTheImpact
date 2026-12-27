@@ -16,7 +16,7 @@ struct LevelView: View {
                 StepHeader(
                     step: viewModel.currentStep,
                     totalSteps: viewModel.totalSteps,
-                    title: "مستواك",
+                    title: String(localized: "مستواك"),
                     onBack: viewModel.backTapped,
                     onAccessibility: viewModel.accessibilityTapped
                 )
@@ -54,7 +54,6 @@ struct LevelView: View {
             .padding(.horizontal, 28)
             .padding(.vertical, 20)
         }
-        .environment(\.layoutDirection, .rightToLeft)
     }
 
     // MARK: - Content

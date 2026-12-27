@@ -7,10 +7,26 @@ struct AppButton: View {
         case secondary
     }
 
-    let title: String
-    var symbol: String? = nil
-    var kind: Kind = .primary
-    let action: () -> Void
+    private let title: Text
+    private let symbol: String?
+    private let kind: Kind
+    private let action: () -> Void
+
+    /// A button titled by a text written in the code. The text is translated.
+    init(title: LocalizedStringKey, symbol: String? = nil, kind: Kind = .primary, action: @escaping () -> Void) {
+        self.title = Text(title)
+        self.symbol = symbol
+        self.kind = kind
+        self.action = action
+    }
+
+    /// A button titled by a text that is already translated, for example one a view model made.
+    init(verbatim title: String, symbol: String? = nil, kind: Kind = .primary, action: @escaping () -> Void) {
+        self.title = Text(verbatim: title)
+        self.symbol = symbol
+        self.kind = kind
+        self.action = action
+    }
 
     var body: some View {
         Button(action: action) {
@@ -28,9 +44,9 @@ struct AppButton: View {
     @ViewBuilder
     private var label: some View {
         if let symbol {
-            Label(title, systemImage: symbol)
+            Label { title } icon: { Image(systemName: symbol) }
         } else {
-            Text(title)
+            title
         }
     }
 }

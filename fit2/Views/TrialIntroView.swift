@@ -48,9 +48,8 @@ struct TrialIntroView: View {
             .padding(.horizontal, 28)
             .padding(.vertical, 20)
         }
-        .environment(\.layoutDirection, .rightToLeft)
-        // الأرقام بالعربية كما في التصميم
-        .environment(\.locale, Locale(identifier: "ar"))
+        // الأرقام بالعربية كما في التصميم، وبالإنجليزي تتبع لغة الجهاز
+        .environment(\.locale, .appDigits)
     }
 
     // MARK: - Parts

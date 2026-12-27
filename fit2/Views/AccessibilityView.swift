@@ -40,7 +40,6 @@ struct AccessibilityView: View {
             .padding(.horizontal, 28)
             .padding(.vertical, 20)
         }
-        .environment(\.layoutDirection, .rightToLeft)
         // نحفظ الإعدادات عند أي تغيير
         .onChange(of: viewModel.settings) { viewModel.saveSettings() }
     }

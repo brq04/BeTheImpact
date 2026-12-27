@@ -71,7 +71,6 @@ struct MachineCaptureView: View {
         .sheet(isPresented: $viewModel.needsKey, onDismiss: viewModel.keySheetDismissed) {
             MachineKeySetupView(viewModel: MachineKeySetupViewModel(onSaved: viewModel.keySaved))
                 .foregroundStyle(.white)
-                .environment(\.layoutDirection, .rightToLeft)
                 .preferredColorScheme(.dark)
         }
     }

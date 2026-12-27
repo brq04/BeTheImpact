@@ -20,7 +20,7 @@ struct StepHeader: View {
                 stepLabel
                     .font(Typography.footnote)
                     .foregroundStyle(.white.opacity(0.6))
-                    .environment(\.locale, Locale(identifier: "ar"))
+                    .environment(\.locale, .appDigits)
 
                 progressBar
             }

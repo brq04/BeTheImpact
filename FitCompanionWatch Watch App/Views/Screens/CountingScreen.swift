@@ -13,7 +13,7 @@ struct CountingScreen: View {
     var body: some View {
         VStack(spacing: 6) {
             TopBar(
-                leading: "المجموعة \(ar(snapshot.set))/\(ar(snapshot.totalSets))",
+                leading: String(localized: "المجموعة \(ar(snapshot.set))/\(ar(snapshot.totalSets))"),
                 trailing: heartRate.map { ar($0) },
                 trailingIcon: heartRate == nil ? nil : "heart.fill"
             )

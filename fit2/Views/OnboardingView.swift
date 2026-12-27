@@ -56,7 +56,6 @@ struct OnboardingView: View {
             .padding(.horizontal, 28)
             .padding(.vertical, 20)
         }
-        .environment(\.layoutDirection, .rightToLeft)
         .task { await viewModel.onAppear() }
     }
 

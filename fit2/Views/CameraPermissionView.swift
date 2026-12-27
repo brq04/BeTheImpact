@@ -49,7 +49,6 @@ struct CameraPermissionView: View {
             .padding(.horizontal, 28)
             .padding(.vertical, 20)
         }
-        .environment(\.layoutDirection, .rightToLeft)
         .onAppear { viewModel.onAppear() }
         .onDisappear { viewModel.onDisappear() }
         // المستخدم الكفيف ما يشوف البث، فنخبره بصوت إن الكاميرا اشتغلت

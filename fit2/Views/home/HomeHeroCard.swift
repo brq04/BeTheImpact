@@ -57,10 +57,10 @@ struct HomeHeroCard: View {
 
     private var buttons: some View {
         VStack(spacing: 8) {
-            AppButton(title: content.buttonTitle, symbol: content.buttonSymbol,
+            AppButton(verbatim: content.buttonTitle, symbol: content.buttonSymbol,
                       kind: content.isPrimaryButton ? .primary : .secondary, action: onButtonTap)
             if let title = content.secondButtonTitle {
-                AppButton(title: title, symbol: "list.bullet", kind: .secondary, action: onSecondButtonTap)
+                AppButton(verbatim: title, symbol: "list.bullet", kind: .secondary, action: onSecondButtonTap)
             }
         }
     }

@@ -1,7 +1,7 @@
 import Foundation
 import Vision
 
-enum SetupIssue: Equatable {
+enum SetupIssue: Equatable, CaseIterable {
     case noBody, partlyVisible, tooClose, tooFar
     case moveRight, moveLeft                      // in the user's own left/right
     case turnToSide, turnMoreClockwise, turnBackCounterClockwise, faceCamera

@@ -26,7 +26,7 @@ struct ExercisePoses: View {
     }
 
     /// Both pictures have the same height in Assets, so the person keeps the same size.
-    private func pose(_ name: String, caption: String) -> some View {
+    private func pose(_ name: String, caption: LocalizedStringKey) -> some View {
         VStack(spacing: 8) {
             Image(name)
                 .resizable()

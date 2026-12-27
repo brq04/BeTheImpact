@@ -2,10 +2,10 @@ import SwiftUI
 
 /// A round workout control with a short caption under it.
 struct ControlButton: View {
-    let title: String        // read by VoiceOver
-    let caption: String      // short visible word
+    let title: LocalizedStringKey        // read by VoiceOver
+    let caption: LocalizedStringKey      // short visible word
     let symbol: String
-    var hint = ""            // read by VoiceOver after the title
+    var hint: LocalizedStringKey = ""    // read by VoiceOver after the title
     var isPrimary = false
     let action: () -> Void
 

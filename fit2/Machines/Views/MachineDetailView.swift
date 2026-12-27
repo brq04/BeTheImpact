@@ -48,7 +48,6 @@ struct MachineDetailView: View {
         .fullScreenCover(isPresented: $viewModel.isTraining) {
             MachineRepCounterView(viewModel: MachineRepCounterViewModel(machineName: machine.name))
                 .foregroundStyle(.white)
-                .environment(\.layoutDirection, .rightToLeft)
                 .preferredColorScheme(.dark)
         }
     }

@@ -22,7 +22,7 @@ struct EndConfirmView: View {
 
                 VStack(spacing: 8) {
                     AppButton(title: "تابع التمرين", symbol: "play.fill", action: onContinue)
-                    AppButton(title: skipTitle, symbol: "forward.end.fill", kind: .secondary, action: onSkip)
+                    AppButton(verbatim: skipTitle, symbol: "forward.end.fill", kind: .secondary, action: onSkip)
                     Button("أنهِ التمرين", role: .destructive, action: onEnd)
                         .font(.headline)
                         .frame(maxWidth: .infinity)

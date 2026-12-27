@@ -1,0 +1,494 @@
+{
+  "sourceLanguage" : "ar",
+  "strings" : {
+    "%@ تصحيح" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ corrections"
+          }
+        }
+      }
+    },
+    "%@ تصحيحات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ corrections"
+          }
+        }
+      }
+    },
+    "%@ مجموعات × %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ مجموعات × %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ sets × %2$@"
+          }
+        }
+      }
+    },
+    "%@ من %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ من %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "%lld من %lld، المجموعة %lld من %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld من %2$lld، المجموعة %3$lld من %4$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld of %2$lld, set %3$lld of %4$lld"
+          }
+        }
+      }
+    },
+    "أشوفك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I see you"
+          }
+        }
+      }
+    },
+    "إنهاء" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "End"
+          }
+        }
+      }
+    },
+    "ابدأ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Start"
+          }
+        }
+      }
+    },
+    "ارفع أكثر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lift higher"
+          }
+        }
+      }
+    },
+    "الجوال بعيد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Phone is far"
+          }
+        }
+      }
+    },
+    "الحركة غلط" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wrong form"
+          }
+        }
+      }
+    },
+    "الراحة قربت تخلص" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rest is ending"
+          }
+        }
+      }
+    },
+    "العدّة %@ من %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "العدّة %1$@ من %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rep %1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "المجموعة %@/%@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "المجموعة %1$@/%2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Set %1$@/%2$@"
+          }
+        }
+      }
+    },
+    "المجموعة الجاية" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Next set"
+          }
+        }
+      }
+    },
+    "انزل أكثر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Go lower"
+          }
+        }
+      }
+    },
+    "بدون تصحيح" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No corrections"
+          }
+        }
+      }
+    },
+    "بعدها %@/%@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "بعدها %1$@/%2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Next %1$@/%2$@"
+          }
+        }
+      }
+    },
+    "بنبّهك قبل النهاية بـ ١٠ ثواني" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I'll alert you 10 seconds before the end"
+          }
+        }
+      }
+    },
+    "تخطّي الراحة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skip rest"
+          }
+        }
+      }
+    },
+    "تصحيح بالصوت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Voice correction"
+          }
+        }
+      }
+    },
+    "تصحيح واحد بس" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 correction"
+          }
+        }
+      }
+    },
+    "تصحيح: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Correction: %@"
+          }
+        }
+      }
+    },
+    "تصحيحين بس" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "2 corrections"
+          }
+        }
+      }
+    },
+    "تكرار صحيح" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Correct rep"
+          }
+        }
+      }
+    },
+    "تم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "ثانية" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "sec"
+          }
+        }
+      }
+    },
+    "خلص التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Workout done"
+          }
+        }
+      }
+    },
+    "خلصت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "خلصت التمرين. %lld من %lld عدّة صحيحة. %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "خلصت التمرين. %1$lld من %2$lld عدّة صحيحة. %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Workout done. %1$lld of %2$lld correct reps. %3$@"
+          }
+        }
+      }
+    },
+    "خلصت المجموعة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Set done"
+          }
+        }
+      }
+    },
+    "راحة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rest"
+          }
+        }
+      }
+    },
+    "راحة، باقي %lld ثانية" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rest, %lld seconds left"
+          }
+        }
+      }
+    },
+    "عدّة صحيحة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "correct reps"
+          }
+        }
+      }
+    },
+    "قرّبي الجوال، وهو يعدّ معك بالصوت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bring your phone closer. It counts with you by voice."
+          }
+        }
+      }
+    },
+    "كمّل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Resume"
+          }
+        }
+      }
+    },
+    "لم تُحسب" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Not counted"
+          }
+        }
+      }
+    },
+    "ما أشوفك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I can't see you"
+          }
+        }
+      }
+    },
+    "متوقف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Paused"
+          }
+        }
+      }
+    },
+    "متوقف عند %lld من %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "متوقف عند %1$lld من %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Paused at %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "من %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "of %@"
+          }
+        }
+      }
+    },
+    "وقّف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pause"
+          }
+        }
+      }
+    },
+    "يبدأ التمرين. الساعة بتهتز مع كل تكرار" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Starts the workout. The watch vibrates with every rep"
+          }
+        }
+      }
+    },
+    "يلا نبدأ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Let's go"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

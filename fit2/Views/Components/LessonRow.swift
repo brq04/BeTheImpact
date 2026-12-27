@@ -38,11 +38,11 @@ struct LessonRow: View {
     // MARK: - Parts
 
     private var numberBadge: some View {
-        // الأرقام بالعربية كما في التصميم
+        // الأرقام بالعربية كما في التصميم، وبالإنجليزي تتبع لغة الجهاز
         Text("\(number)")
             .font(Typography.subheadline.weight(.bold))
             .foregroundStyle(Color.flameOrange)
-            .environment(\.locale, Locale(identifier: "ar"))
+            .environment(\.locale, .appDigits)
             .frame(width: 40, height: 40)
             .background(Color.flameOrange.opacity(0.2), in: Circle())
             .accessibilityHidden(true)

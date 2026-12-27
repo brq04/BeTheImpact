@@ -1,4 +1,5 @@
 import CoreGraphics
+import Foundation
 
 /// The three pictures of the body in Assets.
 enum BodySide: String, CaseIterable, Identifiable {
@@ -10,9 +11,9 @@ enum BodySide: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .front: "أمام"
-        case .back: "خلف"
-        case .side: "جانب"
+        case .front: String(localized: "أمام")
+        case .back: String(localized: "خلف")
+        case .side: String(localized: "جانب")
         }
     }
 
@@ -48,16 +49,16 @@ enum Muscle: String {
 
     var name: String {
         switch self {
-        case .quads: "الفخذ"
-        case .hamstrings: "خلف الفخذ"
-        case .glutes: "الأرداف"
-        case .abs: "البطن"
-        case .lowerBack: "أسفل الظهر"
-        case .upperBack: "أعلى الظهر"
-        case .chest: "الصدر"
-        case .shoulders: "الأكتاف"
-        case .biceps: "أمام الذراع"
-        case .triceps: "خلف الذراع"
+        case .quads: String(localized: "الفخذ")
+        case .hamstrings: String(localized: "خلف الفخذ")
+        case .glutes: String(localized: "الأرداف")
+        case .abs: String(localized: "البطن")
+        case .lowerBack: String(localized: "أسفل الظهر")
+        case .upperBack: String(localized: "أعلى الظهر")
+        case .chest: String(localized: "الصدر")
+        case .shoulders: String(localized: "الأكتاف")
+        case .biceps: String(localized: "أمام الذراع")
+        case .triceps: String(localized: "خلف الذراع")
         }
     }
 

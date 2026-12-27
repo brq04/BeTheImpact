@@ -14,8 +14,8 @@ struct RestScreen: View {
             let remaining = max(0, Int((snapshot.restEndsAt ?? context.date).timeIntervalSince(context.date).rounded(.up)))
             VStack(spacing: 6) {
                 TopBar(
-                    leading: "راحة",
-                    trailing: "بعدها \(ar(min(snapshot.set + 1, snapshot.totalSets)))/\(ar(snapshot.totalSets))"
+                    leading: String(localized: "راحة"),
+                    trailing: String(localized: "بعدها \(ar(min(snapshot.set + 1, snapshot.totalSets)))/\(ar(snapshot.totalSets))")
                 )
                 ProgressRing(progress: Double(remaining) / Double(max(snapshot.restDuration, 1))) {
                     VStack(spacing: -4) {
