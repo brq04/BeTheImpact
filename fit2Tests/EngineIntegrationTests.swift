@@ -74,6 +74,15 @@ struct SetupPhraseTests {
         for text in [pushUp, squat, press] { #expect(text.contains("ضع الجوال")) }
     }
 
+    @Test func repeatedStepBackSuggestsMovingInsteadOfAWall() {
+        let first = AudioCoach.Phrase.text(for: .tooClose, attempt: 0)
+        let third = AudioCoach.Phrase.text(for: .tooClose, attempt: 2)
+        #expect(first != third)
+        #expect(third.contains("غيّر مكان"))
+        // The picture shown for it is known, so the screen does not fall back to a standing figure
+        #expect(CoachText.symbol(for: third) != "figure.stand")
+    }
+
     @Test func lastRepIsShownBeforeTheRest() {
         let workout = TrainingViewModel(progress: WorkoutProgress(repsDone: 11, correctInSet: 11), state: .counting)
         workout.countRep()

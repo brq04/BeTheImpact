@@ -1120,6 +1120,16 @@
         }
       }
     },
+    "إذا ما تقدر تبتعد، غيّر مكان الجوال أو مكانك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you can't step back, move your phone or yourself to another spot."
+          }
+        }
+      }
+    },
     "ابتعد خطوة إلى الخلف." : {
       "localizations" : {
         "en" : {

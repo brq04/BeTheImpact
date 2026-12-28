@@ -19,7 +19,7 @@ enum CoachText {
         typealias Phrase = AudioCoach.Phrase
         var list: [(text: String, symbol: String)] = []
         for issue in SetupIssue.allCases {
-            for attempt in 0...1 {
+            for attempt in 0...2 {
                 list.append((Phrase.text(for: issue, attempt: attempt), symbol(for: issue, attempt: attempt)))
             }
         }
@@ -32,7 +32,7 @@ enum CoachText {
         switch issue {
         case .noBody: attempt == 0 ? "arrow.down" : "lightbulb.fill"
         case .partlyVisible: "lightbulb.fill"
-        case .tooClose: "arrow.down"
+        case .tooClose: attempt >= 2 ? "arrow.triangle.2.circlepath" : "arrow.down"
         case .tooFar: "arrow.up"
         case .moveRight: "arrow.right"
         case .moveLeft: "arrow.left"

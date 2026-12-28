@@ -138,6 +138,7 @@ final class WorkoutDetector: ObservableObject {
 
     /// The screen opens the camera step: choose the exercise and guide from the beginning.
     private func beginGuide(_ viewModel: TrainingViewModel) {
+        lostEpisodes = 0
         guard let exercise = ExerciseCorrection.exercise(withID: viewModel.exercise.id) else { return }
         camera.setMuted(viewModel.isCoachMuted)
         ignoreEventsUntil = Date().addingTimeInterval(0.6)
@@ -176,6 +177,8 @@ final class WorkoutDetector: ObservableObject {
         viewModel.guidePosition(text)
     }
 
+    private var lostEpisodes = 0
+
     private func trackBody(_ viewModel: TrainingViewModel) {
         let visible = camera.engine.signal != nil
         let now = Date()
@@ -188,17 +191,21 @@ final class WorkoutDetector: ObservableObject {
         if !visible, stable >= lostAfter, now >= ignoreEventsUntil {
             let text = lostText()
             if viewModel.isCounting || (viewModel.state == .lostFrame && viewModel.instruction != text) {
+                if viewModel.isCounting { lostEpisodes += 1 }
                 viewModel.loseBody(text)
             }
         } else if visible, stable >= foundAfter {
             viewModel.findBody()
         }
+        // The user is back and counting again: the next time they are lost is a new problem
+        if viewModel.state == .counted { lostEpisodes = 0 }
     }
 
     /// Tells the user what to do, with the same diagnosis the position guide uses.
     private func lostText() -> String {
         if let issue = camera.setup.issue, AudioCoach.Phrase.isPositional(issue) {
-            return AudioCoach.Phrase.text(for: issue)
+            // Lost again and again with "step back": probably a wall behind the user
+            return AudioCoach.Phrase.text(for: issue, attempt: lostEpisodes)
         }
         return AudioCoach.Phrase.bodyNotVisible
     }

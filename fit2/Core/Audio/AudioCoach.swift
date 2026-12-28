@@ -74,7 +74,12 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
                     ? String(localized: "لا أراك. ابتعد خطوتين إلى الخلف.")
                     : String(localized: "ما زلت لا أراك. تأكد أن الجوال موجه نحوك وأن الإضاءة جيدة، ثم قف أمامه.")
             case .partlyVisible: return String(localized: "أراك بصعوبة. تأكد أن الإضاءة جيدة وأن لا شيء يحجبك.")
-            case .tooClose: return String(localized: "ابتعد خطوة إلى الخلف.")
+            case .tooClose:
+                // After two asks the user is probably against a wall: a wall cannot be detected,
+                // but "step back" that never gets better is the sign of it.
+                return attempt >= 2
+                    ? String(localized: "إذا ما تقدر تبتعد، غيّر مكان الجوال أو مكانك.")
+                    : String(localized: "ابتعد خطوة إلى الخلف.")
             case .tooFar: return String(localized: "اقترب خطوة إلى الأمام.")
             case .moveRight: return String(localized: "تحرك خطوة صغيرة إلى يمينك.")
             case .moveLeft: return String(localized: "تحرك خطوة صغيرة إلى يسارك.")
