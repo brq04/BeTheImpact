@@ -17,7 +17,8 @@ final class ExerciseIntroPlayer {
     ]
 
     /// ثواني هدوء بعد الشرح، عشان ما يتداخل مع صوت ضبط الوضع.
-    private let pauseAfter: TimeInterval = 6
+    // تعديل: صارت ٣ ثواني بعد الشرح (كانت ٦)، وبعدها يبدأ إرشاد ضبط الوضع.
+    private let pauseAfter: TimeInterval = 3
 
     private var player: AVAudioPlayer?
     private var busyUntil: Date?
