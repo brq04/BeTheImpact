@@ -71,8 +71,8 @@ struct TrainingViewModelTests {
     /// The sentences are the ones in the team's `AudioCoach`.
     @Test(arguments: [("تحرك خطوة صغيرة إلى يمينك.", "arrow.right"), ("تحرك خطوة صغيرة إلى يسارك.", "arrow.left"),
                       ("اقترب خطوة إلى الأمام.", "arrow.up"), ("ابتعد خطوة إلى الخلف.", "arrow.down"),
-                      ("استدر قليلًا باتجاه عقارب الساعة.", "arrow.clockwise"),
-                      ("استدر قليلًا عكس عقارب الساعة.", "arrow.counterclockwise"),
+                      ("استدر قليلًا، حتى يصبح جنبك نحو الجوال تمامًا.", "arrow.left.arrow.right"),
+                      ("ارجع قليلًا، حتى يكون جنبك نحو الجوال تمامًا.", "arrow.left.arrow.right"),
                       ("واجه الجوال بجسمك بالكامل.", "figure.stand"), ("جملة جديدة", "figure.stand")])
     func theArrowMatchesTheSentence(sentence: String, symbol: String) {
         #expect(CoachText.symbol(for: sentence) == symbol)

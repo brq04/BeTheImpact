@@ -7,34 +7,45 @@ import CoreText
 @preconcurrency import Vision
 @preconcurrency import AVFoundation
 
+/// The machines' voice: the recorded files of the team, and the same system voice as the coach for what has no recording.
+/// No VoiceOver announcements, so the user hears one voice.
 @MainActor
 final class Speaker {
     static let shared = Speaker()
     private let synthesizer = AVSpeechSynthesizer()
+    private var player: AVAudioPlayer?
 
     private init() {
-        try? AVAudioSession.sharedInstance().setCategory(.playback, options: .duckOthers)
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
     }
 
-    var isSpeaking: Bool { synthesizer.isSpeaking }
+    var isSpeaking: Bool { synthesizer.isSpeaking || (player?.isPlaying ?? false) }
+
+    /// Plays `machine_leg_press.mp3`. Returns false when there is no such recording, and then nothing plays.
+    @discardableResult
+    func play(recording name: String) -> Bool {
+        stop()
+        guard let url = Bundle.main.url(forResource: name, withExtension: "mp3"),
+              let newPlayer = try? AVAudioPlayer(contentsOf: url) else { return false }
+        newPlayer.prepareToPlay()
+        player = newPlayer
+        return newPlayer.play()
+    }
 
     func speak(_ text: String) {
-        synthesizer.stopSpeaking(at: .immediate)
+        stop()
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AVSpeechSynthesisVoice(language: "ar-SA")
-        // يمشي مع سرعة وصوت VoiceOver اللي اختاره الشخص
-        utterance.prefersAssistiveTechnologySettings = true
         synthesizer.speak(utterance)
     }
 
-    /// تنبيه قصير: عن طريق VoiceOver إذا كان شغال، عشان ما يتداخل صوتين
-    func announce(_ text: String) {
-        if UIAccessibility.isVoiceOverRunning {
-            UIAccessibility.post(notification: .announcement, argument: text)
-        } else {
-            speak(text)
-        }
-    }
+    /// A short hint. Same voice as everything else.
+    func announce(_ text: String) { speak(text) }
 
-    func stop() { synthesizer.stopSpeaking(at: .immediate) }
+    func stop() {
+        player?.stop()
+        player = nil
+        synthesizer.stopSpeaking(at: .immediate)
+    }
 }

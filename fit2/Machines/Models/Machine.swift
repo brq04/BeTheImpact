@@ -29,6 +29,12 @@ struct Machine {
         return "\(name). \(summary) يشغل \(muscles). المقعد: \(seat). الوزن: \(weight). أول مرة: \(firstTime). \(spokenSteps)"
     }
 
+    /// Recorded explanation, without extension: "machine_leg_press".
+    var voiceFile: String {
+        let key = Machine.all.first { $0.value.name == name }?.key ?? ""
+        return "machine_" + key.replacingOccurrences(of: " ", with: "_")
+    }
+
     /// اسم الصورة في Assets، مثل machine-leg-press
     var imageName: String {
         let key = Machine.all.first { $0.value.name == name }?.key ?? ""

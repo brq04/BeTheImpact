@@ -1852,32 +1852,32 @@
         }
       }
     },
-    "استدر ربع دورة باتجاه عقارب الساعة، حتى يصبح جنبك نحو الجوال." : {
+    "استدر ربع دورة، حتى يصبح جنبك نحو الجوال." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Turn a quarter turn clockwise, until your side faces the phone."
+            "value" : "Turn a quarter turn, until your side faces the phone."
           }
         }
       }
     },
-    "استدر قليلًا باتجاه عقارب الساعة." : {
+    "استدر قليلًا، حتى يصبح جنبك نحو الجوال تمامًا." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Turn a little clockwise."
+            "value" : "Turn a little, until your side faces the phone exactly."
           }
         }
       }
     },
-    "استدر قليلًا عكس عقارب الساعة." : {
+    "ارجع قليلًا، حتى يكون جنبك نحو الجوال تمامًا." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Turn a little counterclockwise."
+            "value" : "Turn back a little, until your side faces the phone exactly."
           }
         }
       }

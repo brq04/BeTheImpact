@@ -36,8 +36,7 @@ enum CoachText {
         case .tooFar: "arrow.up"
         case .moveRight: "arrow.right"
         case .moveLeft: "arrow.left"
-        case .turnToSide, .turnMoreClockwise: "arrow.clockwise"
-        case .turnBackCounterClockwise: "arrow.counterclockwise"
+        case .turnToSide, .turnMoreClockwise, .turnBackCounterClockwise: "arrow.left.arrow.right"
         case .faceCamera: "figure.stand"
         }
     }

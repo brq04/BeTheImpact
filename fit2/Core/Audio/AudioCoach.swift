@@ -83,9 +83,9 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
             case .tooFar: return String(localized: "اقترب خطوة إلى الأمام.")
             case .moveRight: return String(localized: "تحرك خطوة صغيرة إلى يمينك.")
             case .moveLeft: return String(localized: "تحرك خطوة صغيرة إلى يسارك.")
-            case .turnToSide: return String(localized: "استدر ربع دورة باتجاه عقارب الساعة، حتى يصبح جنبك نحو الجوال.")
-            case .turnMoreClockwise: return String(localized: "استدر قليلًا باتجاه عقارب الساعة.")
-            case .turnBackCounterClockwise: return String(localized: "استدر قليلًا عكس عقارب الساعة.")
+            case .turnToSide: return String(localized: "استدر ربع دورة، حتى يصبح جنبك نحو الجوال.")
+            case .turnMoreClockwise: return String(localized: "استدر قليلًا، حتى يصبح جنبك نحو الجوال تمامًا.")
+            case .turnBackCounterClockwise: return String(localized: "ارجع قليلًا، حتى يكون جنبك نحو الجوال تمامًا.")
             case .faceCamera: return String(localized: "واجه الجوال بجسمك بالكامل.")
             }
         }

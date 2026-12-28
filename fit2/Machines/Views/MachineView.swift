@@ -12,7 +12,6 @@ struct MachineView: View {
     let certainty: GymCertainty
     let back: () -> Void
     let openCamera: () -> Void
-    @AccessibilityFocusState private var isTitleFocused: Bool
     @Environment(\.dynamicTypeSize) private var typeSize
 
     init(machine: Machine, certainty: GymCertainty, back: @escaping () -> Void, openCamera: @escaping () -> Void) {
@@ -36,7 +35,6 @@ struct MachineView: View {
                         .font(.appTitle)
                         .accessibilityLabel(result)
                         .accessibilityAddTraits(.isHeader)
-                        .accessibilityFocused($isTitleFocused)
                     if certainty == .shape {
                         Label("عرفته من شكله. للتأكد صوّر لوحة الجهاز.", systemImage: "checkmark.circle")
                             .font(.appStrong)
@@ -68,12 +66,12 @@ struct MachineView: View {
         .accessibilityAction(.magicTap, toggleGuide)
         .accessibilityAction(.escape, back)
         .task {
-            if UIAccessibility.isVoiceOverRunning {
-                // ينقل VoiceOver إلى اسم الجهاز، فيقراه أول شيء
-                try? await Task.sleep(for: .milliseconds(600))
-                isTitleFocused = true
-            } else {
-                Speaker.shared.speak("\(result). \(certainty == .guess ? "تحسس الجهاز أو اسأل أحد قبل تستخدمه." : machine.summary)")
+            // The recorded explanation plays as soon as the machine is known.
+            // A machine that is only a guess gets a warning instead, and the recording waits for the button.
+            if certainty == .guess {
+                Speaker.shared.speak(result + ". تحسس الجهاز أو اسأل أحد قبل تستخدمه.")
+            } else if !Speaker.shared.play(recording: machine.voiceFile) {
+                Speaker.shared.speak("\(result). \(machine.summary)")
             }
         }
     }
@@ -90,7 +88,10 @@ struct MachineView: View {
         if Speaker.shared.isSpeaking {
             Speaker.shared.stop()
         } else {
-            Speaker.shared.speak(machine.spokenGuide)
+            // The same recording as the one that played when the machine was found
+            if !Speaker.shared.play(recording: machine.voiceFile) {
+                Speaker.shared.speak(machine.spokenGuide)
+            }
         }
     }
 
