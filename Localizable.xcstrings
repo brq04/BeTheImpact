@@ -1,6 +1,1516 @@
 {
   "sourceLanguage" : "ar",
   "strings" : {
+    "أولا" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "First"
+          }
+        }
+      }
+    },
+    "ثانيا" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Second"
+          }
+        }
+      }
+    },
+    "ثالثا" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Third"
+          }
+        }
+      }
+    },
+    "%@. %@ يشغل %@. المقعد: %@. الوزن: %@. أول مرة: %@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@. %@ Works: %@. Seat: %@. Weight: %@. First time: %@. %@"
+          }
+        }
+      }
+    },
+    "مسمار في عمود الأوزان" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A pin in the weight stack"
+          }
+        }
+      }
+    },
+    "ابدأ بأخف وزن" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Start with the lightest weight"
+          }
+        }
+      }
+    },
+    "تحسس المقبض تحته أو جنبه" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Feel for the handle under or beside the seat"
+          }
+        }
+      }
+    },
+    "دفع الرجلين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Leg press"
+          }
+        }
+      }
+    },
+    "تدفع لوح الوزن برجولك وأنت قاعد وظهرك مسنود." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You push the weight plate with your legs, seated with your back supported."
+          }
+        }
+      }
+    },
+    "الفخذ والأرداف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Thighs and glutes"
+          }
+        }
+      }
+    },
+    "مسمار أو أقراص، حسب الجهاز" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A pin or plates, depending on the machine"
+          }
+        }
+      }
+    },
+    "اقعد وظهرك على المسند" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sit with your back on the pad"
+          }
+        }
+      }
+    },
+    "عدّل المقعد لين تصير ركبك زاوية قائمة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adjust the seat until your knees are at a right angle."
+          }
+        }
+      }
+    },
+    "رجولك على اللوح" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Feet on the plate"
+          }
+        }
+      }
+    },
+    "بعرض كتوفك، ومشط رجلك كامل على اللوح." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Shoulder-width apart, with the whole foot flat on the plate."
+          }
+        }
+      }
+    },
+    "ادفع وارجع ببطء" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Push and return slowly"
+          }
+        }
+      }
+    },
+    "لا تفرد ركبك على الآخر." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Don't lock your knees out fully."
+          }
+        }
+      }
+    },
+    "الفخذ الأمامي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Leg extension"
+          }
+        }
+      }
+    },
+    "ترفع الوسادة بساقك لقدام وأنت قاعد." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You lift the pad forward with your legs, seated."
+          }
+        }
+      }
+    },
+    "ركبك عند حافة المقعد." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your knees at the edge of the seat."
+          }
+        }
+      }
+    },
+    "ساقك ورا الوسادة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Legs behind the pad"
+          }
+        }
+      }
+    },
+    "الوسادة فوق كاحلك من قدام، وامسك المقابض اللي جنبك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The pad sits over the front of your ankles. Hold the handles beside you."
+          }
+        }
+      }
+    },
+    "ارفع ونزّل ببطء" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lift and lower slowly"
+          }
+        }
+      }
+    },
+    "لا ترمي الوزن ولا تقفل ركبك بقوة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Don't throw the weight or snap your knees straight."
+          }
+        }
+      }
+    },
+    "الفخذ الخلفي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Leg curl"
+          }
+        }
+      }
+    },
+    "تثني ركبك وتسحب الوسادة بكعبك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You bend your knees and pull the pad with your heels."
+          }
+        }
+      }
+    },
+    "قاعد أو منبطح، حسب الجهاز" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seated or lying face down, depending on the machine"
+          }
+        }
+      }
+    },
+    "خذ وضعك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Get into position"
+          }
+        }
+      }
+    },
+    "ركبك على خط محور الجهاز." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your knees in line with the machine's pivot."
+          }
+        }
+      }
+    },
+    "الوسادة ورا كاحلك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pad behind your ankles"
+          }
+        }
+      }
+    },
+    "وامسك المقابض عشان تثبت جسمك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hold the handles to keep your body steady."
+          }
+        }
+      }
+    },
+    "اسحب وارجع ببطء" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pull and return slowly"
+          }
+        }
+      }
+    },
+    "حوضك ثابت على المقعد." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Keep your hips on the seat."
+          }
+        }
+      }
+    },
+    "دفع الصدر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chest press"
+          }
+        }
+      }
+    },
+    "تدفع المقابض لقدام وأنت قاعد وظهرك مسنود." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You push the handles forward, seated with your back supported."
+          }
+        }
+      }
+    },
+    "الصدر والترايسبس" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chest and triceps"
+          }
+        }
+      }
+    },
+    "المقابض على مستوى نص صدرك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Handles at mid-chest height."
+          }
+        }
+      }
+    },
+    "امسك المقابض" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Grip the handles"
+          }
+        }
+      }
+    },
+    "رسغك مستقيم، ورجولك ثابتة على الأرض." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wrists straight, feet flat on the floor."
+          }
+        }
+      }
+    },
+    "لا تقفل كوعك على الآخر." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Don't lock your elbows out fully."
+          }
+        }
+      }
+    },
+    "تفتيح الصدر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chest fly"
+          }
+        }
+      }
+    },
+    "تضم ذراعينك قدام صدرك وأنت قاعد." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You bring your arms together in front of your chest, seated."
+          }
+        }
+      }
+    },
+    "المقابض على مستوى صدرك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Handles at chest height."
+          }
+        }
+      }
+    },
+    "كوعك مثني شوي ويبقى كذا." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Elbows slightly bent, and they stay that way."
+          }
+        }
+      }
+    },
+    "ضم وافتح ببطء" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Close and open slowly"
+          }
+        }
+      }
+    },
+    "لا ترجّع يدك ورا كتفك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Don't take your hands back past your shoulders."
+          }
+        }
+      }
+    },
+    "سحب الظهر العلوي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lat pulldown"
+          }
+        }
+      }
+    },
+    "تسحب البار من فوق راسك إلى أعلى صدرك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You pull the bar from above your head down to your upper chest."
+          }
+        }
+      }
+    },
+    "الظهر والبايسبس" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Back and biceps"
+          }
+        }
+      }
+    },
+    "ثبّت فخذك تحت الوسادة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lock your thighs under the pad"
+          }
+        }
+      }
+    },
+    "تحسس البار فوقك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Feel for the bar above you"
+          }
+        }
+      }
+    },
+    "ارفع يدك ببطء عشان ما يصدم راسك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Raise your hand slowly so it doesn't hit your head."
+          }
+        }
+      }
+    },
+    "امسكه واقعد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Grip it and sit"
+          }
+        }
+      }
+    },
+    "يدينك أوسع من كتوفك شوي، وفخذك تحت الوسادة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hands a little wider than your shoulders, thighs under the pad."
+          }
+        }
+      }
+    },
+    "اسحب لأعلى صدرك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pull to your upper chest"
+          }
+        }
+      }
+    },
+    "وارجعه ببطء، ولا تسحبه ورا رقبتك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Return it slowly, and never pull it behind your neck."
+          }
+        }
+      }
+    },
+    "سحب الظهر الأرضي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seated cable row"
+          }
+        }
+      }
+    },
+    "تسحب المقبض لبطنك وأنت قاعد ورجولك قدامك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You pull the handle to your stomach, seated with your legs out in front."
+          }
+        }
+      }
+    },
+    "مقعد طويل، ورجولك على اللوحين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A long seat, with your feet on the two foot plates"
+          }
+        }
+      }
+    },
+    "اقعد ورجولك على اللوحين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sit with your feet on the plates"
+          }
+        }
+      }
+    },
+    "ركبك مثنية شوي." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Knees slightly bent."
+          }
+        }
+      }
+    },
+    "امسك المقبض" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Grip the handle"
+          }
+        }
+      }
+    },
+    "ظهرك مستقيم وصدرك مرفوع." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Back straight and chest up."
+          }
+        }
+      }
+    },
+    "اسحب لبطنك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pull to your stomach"
+          }
+        }
+      }
+    },
+    "وارجعه ببطء بدون ما تقوّس ظهرك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Return it slowly without rounding your back."
+          }
+        }
+      }
+    },
+    "دفع الأكتاف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Shoulder press"
+          }
+        }
+      }
+    },
+    "تدفع المقابض لفوق وأنت قاعد وظهرك مسنود." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You push the handles upward, seated with your back supported."
+          }
+        }
+      }
+    },
+    "الأكتاف والترايسبس" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Shoulders and triceps"
+          }
+        }
+      }
+    },
+    "المقابض على مستوى كتوفك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Handles at shoulder height."
+          }
+        }
+      }
+    },
+    "رسغك مستقيم." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wrists straight."
+          }
+        }
+      }
+    },
+    "ادفع لفوق وارجع ببطء" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Push up and return slowly"
+          }
+        }
+      }
+    },
+    "لا تقوّس ظهرك ولا تقفل كوعك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Don't arch your back or lock your elbows."
+          }
+        }
+      }
+    },
+    "الرفرفة الجانبية" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lateral raise"
+          }
+        }
+      }
+    },
+    "ترفع ذراعينك للجنب لين مستوى كتوفك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You raise your arms out to the sides up to shoulder level."
+          }
+        }
+      }
+    },
+    "جوانب الأكتاف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Side shoulders"
+          }
+        }
+      }
+    },
+    "كتوفك على خط محور الجهاز." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your shoulders in line with the machine's pivot."
+          }
+        }
+      }
+    },
+    "ذراعك على الوسادة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Arms on the pad"
+          }
+        }
+      }
+    },
+    "كوعك مثني، ورقبتك مرتاحة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Elbows bent and your neck relaxed."
+          }
+        }
+      }
+    },
+    "وقف عند مستوى كتفك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stop at shoulder level."
+          }
+        }
+      }
+    },
+    "البايسبس" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Biceps curl"
+          }
+        }
+      }
+    },
+    "تثني كوعك وترفع المقبض وذراعك مسنودة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You bend your elbow and lift the handle with your arm supported."
+          }
+        }
+      }
+    },
+    "اقعد وذراعك على المسند" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sit with your arm on the pad"
+          }
+        }
+      }
+    },
+    "كوعك على خط محور الجهاز." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your elbow in line with the machine's pivot."
+          }
+        }
+      }
+    },
+    "كفك لفوق ورسغك مستقيم." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Palms up and wrists straight."
+          }
+        }
+      }
+    },
+    "لا تفرد كوعك بقوة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Don't straighten your elbows forcefully."
+          }
+        }
+      }
+    },
+    "الترايسبس" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Triceps dip"
+          }
+        }
+      }
+    },
+    "تدفع المقابض لتحت وأنت قاعد." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You push the handles down, seated."
+          }
+        }
+      }
+    },
+    "الترايسبس والصدر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Triceps and chest"
+          }
+        }
+      }
+    },
+    "إذا فيه حزام أو وسادة للفخذ، ثبّتها." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "If there is a belt or a thigh pad, fasten it."
+          }
+        }
+      }
+    },
+    "كوعك قريب من جسمك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Elbows close to your body."
+          }
+        }
+      }
+    },
+    "ادفع لتحت وارجع ببطء" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Push down and return slowly"
+          }
+        }
+      }
+    },
+    "لا ترفع كتوفك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Don't shrug your shoulders."
+          }
+        }
+      }
+    },
+    "العقلة والمتوازي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chin-up and dip station"
+          }
+        }
+      }
+    },
+    "ترفع جسمك بذراعينك على مقابض ثابتة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You lift your body with your arms on fixed handles."
+          }
+        }
+      }
+    },
+    "الظهر والصدر والذراعين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Back, chest and arms"
+          }
+        }
+      }
+    },
+    "بدون مقعد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No seat"
+          }
+        }
+      }
+    },
+    "وزن جسمك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your body weight"
+          }
+        }
+      }
+    },
+    "خل أحد معك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Have someone with you"
+          }
+        }
+      }
+    },
+    "تحسس المقابض والدرجات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Feel the handles and the steps"
+          }
+        }
+      }
+    },
+    "اعرف مكانها قبل ما تطلع." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Know where they are before you climb up."
+          }
+        }
+      }
+    },
+    "امسك وثبّت نفسك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Grip and steady yourself"
+          }
+        }
+      }
+    },
+    "تأكد إن قبضتك قوية قبل ما ترفع رجولك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Make sure your grip is firm before you lift your feet."
+          }
+        }
+      }
+    },
+    "ارفع وانزل ببطء" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lift and lower slowly"
+          }
+        }
+      }
+    },
+    "لا تنط وأنت نازل." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Don't jump down."
+          }
+        }
+      }
+    },
+    "جهاز سميث" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Smith machine"
+          }
+        }
+      }
+    },
+    "بار يمشي على سكة ثابتة فوق وتحت." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A bar that moves up and down on a fixed track."
+          }
+        }
+      }
+    },
+    "حسب التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Depends on the exercise"
+          }
+        }
+      }
+    },
+    "بدون مقعد ثابت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No fixed seat"
+          }
+        }
+      }
+    },
+    "أقراص على طرفي البار" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Plates on both ends of the bar"
+          }
+        }
+      }
+    },
+    "البار لحاله، وأحد معك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The bar alone, with someone beside you"
+          }
+        }
+      }
+    },
+    "تحسس البار والأقراص" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Feel the bar and the plates"
+          }
+        }
+      }
+    },
+    "تأكد إن الوزن متساوي في الطرفين." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Make sure the weight is equal on both sides."
+          }
+        }
+      }
+    },
+    "تأكد من قفل الأمان" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Check the safety lock"
+          }
+        }
+      }
+    },
+    "خل أحد يضبط لك ارتفاعه قبل ما تبدأ." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ask someone to set its height for you before you start."
+          }
+        }
+      }
+    },
+    "لف البار عشان ينفك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rotate the bar to unlock it"
+          }
+        }
+      }
+    },
+    "وإذا خلصت لفه بالعكس لين يعلق بالخطاف." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "When you finish, rotate it back until it catches on the hook."
+          }
+        }
+      }
+    },
+    "صوّر جهاز ثاني" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Scan another machine"
+          }
+        }
+      }
+    },
+    "عرفته من شكله. للتأكد صوّر لوحة الجهاز." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I recognized it by its shape. To be sure, scan the machine's label."
+          }
+        }
+      }
+    },
+    "مو متأكد. تحسس الجهاز أو اسأل أحد قبل تستخدمه." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Not sure. Feel the machine or ask someone before using it."
+          }
+        }
+      }
+    },
+    "تحسس الجهاز أو اسأل أحد قبل تستخدمه." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Feel the machine or ask someone before using it."
+          }
+        }
+      }
+    },
+    "مكتوب عليه %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "It says %@ on it"
+          }
+        }
+      }
+    },
+    "%@. إذا تبي تتأكد صوّر لوحة الجهاز" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@. To be sure, scan the machine's label"
+          }
+        }
+      }
+    },
+    "أظنه %@، مو متأكد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I think it's %@, but I'm not sure"
+          }
+        }
+      }
+    },
+    "العضلات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Muscles"
+          }
+        }
+      }
+    },
+    "المقعد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seat"
+          }
+        }
+      }
+    },
+    "الوزن" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Weight"
+          }
+        }
+      }
+    },
+    "أول مرة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "First time"
+          }
+        }
+      }
+    },
+    "طريقة الاستخدام" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "How to use it"
+          }
+        }
+      }
+    },
+    "اسمع شرح الشاشة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hear this screen explained"
+          }
+        }
+      }
+    },
+    "وقف مكانك، وارفع الجوال بالطول قدام صدرك ولفّه ببطء. أول ما أقرا اسم الجهاز المكتوب عليه، أقول لك. غالبا تلقاه على عمود الأوزان. إذا ما فيه اسم، اضغط وسط الشاشة وأخمّن لك، بس ما أكون متأكد." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stand still, hold the phone upright in front of your chest and turn it slowly. As soon as I read the name written on the machine, I'll tell you. You can usually find it on the weight stack. If there is no name, tap the middle of the screen and I'll guess, but I won't be sure."
+          }
+        }
+      }
+    },
+    "خمّن الجهاز من شكله" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Guess the machine from its shape"
+          }
+        }
+      }
+    },
+    "أقرا اسم الجهاز من نفسي أول ما أشوفه" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I read the machine's name myself as soon as I see it"
+          }
+        }
+      }
+    },
+    "أقرا لك الاسم المكتوب أول ما أشوفه." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I'll read you the written name as soon as I see it."
+          }
+        }
+      }
+    },
+    "أنت في شاشة أجهزة النادي. اضغط اعرف الجهاز، ووجّه الجوال على اللوحة اللي مكتوب عليها اسم الجهاز، وغالبا تكون على عمود الأوزان. أول ما أقراها، أقول لك اسمه وطريقة استخدامه. وقف مكانك وأنت توجّه الجوال، ولا تمشي." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You're on the gym machines screen. Press Identify the machine, then point the phone at the label that has the machine's name, usually on the weight stack. As soon as I read it, I'll tell you its name and how to use it. Stand still while you aim the phone, and don't walk."
+          }
+        }
+      }
+    },
+    "وش الجهاز اللي قدامك؟" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Which machine is in front of you?"
+          }
+        }
+      }
+    },
+    "وجّه الجوال على لوحة الجهاز، وأقرا لك اسمه وطريقة استخدامه." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Point the phone at the machine's label, and I'll read you its name and how to use it."
+          }
+        }
+      }
+    },
+    "اعرف الجهاز" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Identify the machine"
+          }
+        }
+      }
+    },
+    "وجّه الجوال على لوحة الجهاز" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Point the phone at the machine's label"
+          }
+        }
+      }
+    },
+    "اسمح للتطبيق باستخدام الكاميرا من الإعدادات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Allow the app to use the camera in Settings"
+          }
+        }
+      }
+    },
+    "ما قدرت أشغل الكاميرا" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I couldn't start the camera"
+          }
+        }
+      }
+    },
+    "لحظة، أشوف الجهاز" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "One moment, let me look at the machine"
+          }
+        }
+      }
+    },
+    "مكتوب أكثر من جهاز. قرّب الجوال من لوحة وحدة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "More than one machine is written here. Move the phone closer to one label"
+          }
+        }
+      }
+    },
+    "لقيت كتابة، ثبّت الجوال" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I found writing. Hold the phone steady"
+          }
+        }
+      }
+    },
+    "ما عرفته. قرّب من لوحة الجهاز، أو اسأل أحد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I couldn't tell. Move closer to the machine's label, or ask someone"
+          }
+        }
+      }
+    },
+    "ما أشوف اسم جهاز، لفّ الجوال ببطء" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I can't see a machine name. Turn the phone slowly"
+          }
+        }
+      }
+    },
+    "يشبه %@ أو %@. قرّب من اللوحة عشان أقرا اسمه" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "It looks like %@ or %@. Move closer to the label so I can read its name"
+          }
+        }
+      }
+    },
+    "لفّ الجوال شوي لجهة يمينك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Turn the phone a little to your right"
+          }
+        }
+      }
+    },
+    "لفّ الجوال شوي لجهة يسارك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Turn the phone a little to your left"
+          }
+        }
+      }
+    },
+    "مدّ الجوال لقدام شوي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Move the phone forward a little"
+          }
+        }
+      }
+    },
+    "ما عرفته. وجّه الكاميرا على الجهاز كامل، أو قرّب من اللوحة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I couldn't tell. Aim the camera at the whole machine, or move closer to the label"
+          }
+        }
+      }
+    },
+    "ثبّت الجوال" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hold the phone steady"
+          }
+        }
+      }
+    },
     "" : {
 
     },

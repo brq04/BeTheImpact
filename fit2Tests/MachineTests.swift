@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import Testing
 @testable import fit2
 
@@ -23,9 +24,17 @@ struct MachineTests {
         #expect(MachineNames.match(["Welcome to the gym", "No phones"]).isEmpty)
     }
 
-    @Test func theSpokenGuideNamesTheMachineAndItsSteps() {
-        let guide = Machine.all["leg press"]!.spokenGuide
-        #expect(guide.contains("دفع الرجلين"))
-        #expect(guide.contains("أولا") && guide.contains("ثالثا"))
+    @Test func theSpokenGuideNamesTheMachineAndItsSteps() throws {
+        let machine = try #require(Machine.all["leg press"])
+        let guide = machine.spokenGuide
+        #expect(guide.contains(machine.name))
+        for step in machine.steps { #expect(guide.contains(step.title)) }
+    }
+
+    @Test func everyMachineHasItsRecordedVoiceAndPicture() {
+        for machine in Machine.all.values {
+            #expect(Bundle.main.url(forResource: machine.voiceFile, withExtension: "mp3") != nil, "missing \(machine.voiceFile)")
+            #expect(UIImage(named: machine.imageName) != nil, "missing \(machine.imageName)")
+        }
     }
 }

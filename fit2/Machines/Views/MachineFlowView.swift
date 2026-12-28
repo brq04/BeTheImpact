@@ -31,7 +31,6 @@ struct MachineFlowView: View {
             }
         }
         .foregroundStyle(.white)
-        .environment(\.layoutDirection, .rightToLeft)
         .preferredColorScheme(.dark)
         // The camera and the explanation use the whole screen.
         .toolbar(screen == .home ? .automatic : .hidden, for: .tabBar)

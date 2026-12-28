@@ -69,7 +69,7 @@ struct MachineView: View {
             // The recorded explanation plays as soon as the machine is known.
             // A machine that is only a guess gets a warning instead, and the recording waits for the button.
             if certainty == .guess {
-                Speaker.shared.speak(result + ". تحسس الجهاز أو اسأل أحد قبل تستخدمه.")
+                Speaker.shared.speak(result + ". " + String(localized: "تحسس الجهاز أو اسأل أحد قبل تستخدمه."))
             } else if !Speaker.shared.play(recording: machine.voiceFile) {
                 Speaker.shared.speak("\(result). \(machine.summary)")
             }
@@ -78,9 +78,9 @@ struct MachineView: View {
 
     private var result: String {
         switch certainty {
-        case .plate: "مكتوب عليه \(machine.name)"
-        case .shape: "\(machine.name). إذا تبي تتأكد صوّر لوحة الجهاز"
-        case .guess: "أظنه \(machine.name)، مو متأكد"
+        case .plate: String(localized: "مكتوب عليه \(machine.name)")
+        case .shape: String(localized: "\(machine.name). إذا تبي تتأكد صوّر لوحة الجهاز")
+        case .guess: String(localized: "أظنه \(machine.name)، مو متأكد")
         }
     }
 
@@ -111,7 +111,7 @@ struct MachineView: View {
         Rectangle().fill(Color.hairline).frame(height: 1)
     }
 
-    private func fact(_ title: String, _ value: String) -> some View {
+    private func fact(_ title: LocalizedStringKey, _ value: String) -> some View {
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 16))
@@ -135,7 +135,7 @@ struct MachineView: View {
                 .accessibilityAddTraits(.isHeader)
             ForEach(Array(machine.steps.enumerated()), id: \.offset) { index, step in
                 HStack(alignment: .firstTextBaseline, spacing: 14) {
-                    Text(["١", "٢", "٣"][min(index, 2)])
+                    Text("\(index + 1)")
                         .font(.appHeading)
                         .foregroundStyle(Color.accentOrange)
                         .frame(minWidth: 18)

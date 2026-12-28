@@ -142,7 +142,7 @@ nonisolated final class GymLocalModel: @unchecked Sendable {
 @MainActor
 final class GymDetector: NSObject, ObservableObject,
                          @preconcurrency AVCaptureVideoDataOutputSampleBufferDelegate {
-    @Published var hint = "وجّه الجوال على لوحة الجهاز"
+    @Published var hint = String(localized: "وجّه الجوال على لوحة الجهاز")
     @Published var machine: Machine?
     private(set) var certainty = GymCertainty.plate
 
@@ -208,18 +208,18 @@ final class GymDetector: NSObject, ObservableObject,
         guard isRunning, id == runID else { return }
         guard allowed else {
             isRunning = false
-            say("اسمح للتطبيق باستخدام الكاميرا من الإعدادات", force: true)
+            say(String(localized: "اسمح للتطبيق باستخدام الكاميرا من الإعدادات"), force: true)
             return
         }
         guard isConfigured || configureCamera() else {
             isRunning = false
-            say("ما قدرت أشغل الكاميرا", force: true)
+            say(String(localized: "ما قدرت أشغل الكاميرا"), force: true)
             return
         }
         UIApplication.shared.isIdleTimerDisabled = true
         let session = self.session
         sessionQueue.async { session.startRunning() }
-        say("وجّه الجوال على لوحة الجهاز", force: true)
+        say(String(localized: "وجّه الجوال على لوحة الجهاز"), force: true)
         startPulses()
     }
 
@@ -234,7 +234,7 @@ final class GymDetector: NSObject, ObservableObject,
 
     func captureNow() {
         manualRequested = true
-        say("لحظة، أشوف الجهاز", force: true)
+        say(String(localized: "لحظة، أشوف الجهاز"), force: true)
     }
 
     private func configureCamera() -> Bool {
@@ -315,7 +315,7 @@ final class GymDetector: NSObject, ObservableObject,
     private func handleNames(_ names: Set<String>) -> Bool {
         guard names.count <= 1 else {
             nameCount = 0
-            say("مكتوب أكثر من جهاز. قرّب الجوال من لوحة وحدة")
+            say(String(localized: "مكتوب أكثر من جهاز. قرّب الجوال من لوحة وحدة"))
             return true
         }
         guard let key = names.first, let found = Machine.all[key] else {
@@ -325,7 +325,7 @@ final class GymDetector: NSObject, ObservableObject,
         nameCount = key == lastName ? nameCount + 1 : 1
         lastName = key
         guard nameCount >= sameNameFrames else {
-            say("لقيت كتابة، ثبّت الجوال")
+            say(String(localized: "لقيت كتابة، ثبّت الجوال"))
             return true
         }
         // إذا الشكل قبل شوي كان يشبه جهاز ثاني بقوة، ما نجزم
@@ -344,7 +344,7 @@ final class GymDetector: NSObject, ObservableObject,
             closeness = nil
             previousName = nil
             sameCount = 0
-            say(isManual ? "ما عرفته. قرّب من لوحة الجهاز، أو اسأل أحد" : "ما أشوف اسم جهاز، لفّ الجوال ببطء",
+            say(isManual ? String(localized: "ما عرفته. قرّب من لوحة الجهاز، أو اسأل أحد") : String(localized: "ما أشوف اسم جهاز، لفّ الجوال ببطء"),
                 force: isManual)
             return
         }
@@ -381,17 +381,17 @@ final class GymDetector: NSObject, ObservableObject,
         } else if isCentered && sameCount >= stableFrames,
                   let partner, let other = Machine.all[partner] {
             strongLook = (key, Date())
-            say("يشبه \(found.name) أو \(other.name). قرّب من اللوحة عشان أقرا اسمه")
+            say(String(localized: "يشبه \(found.name) أو \(other.name). قرّب من اللوحة عشان أقرا اسمه"))
         } else if offset >= 0.15 {
-            say("لفّ الجوال شوي لجهة يمينك")
+            say(String(localized: "لفّ الجوال شوي لجهة يمينك"))
         } else if offset <= -0.15 {
-            say("لفّ الجوال شوي لجهة يسارك")
+            say(String(localized: "لفّ الجوال شوي لجهة يسارك"))
         } else if area <= 0.15 {
-            say("مدّ الجوال لقدام شوي")
+            say(String(localized: "مدّ الجوال لقدام شوي"))
         } else if sameCount >= stableFrames {
-            say("ما عرفته. وجّه الكاميرا على الجهاز كامل، أو قرّب من اللوحة")
+            say(String(localized: "ما عرفته. وجّه الكاميرا على الجهاز كامل، أو قرّب من اللوحة"))
         } else {
-            say("ثبّت الجوال")
+            say(String(localized: "ثبّت الجوال"))
         }
     }
 

@@ -4,9 +4,12 @@ import SwiftUI
 struct LearnView: View {
     let exercise: TrainingExercise
     var buttonTitle: String?        // nil says the exercise: "ابدأ سكوات"
+    /// The recorded explanation plays as soon as the page opens. The workout screen says it itself, so it passes `false`.
+    var playsExplanation = true
     let onStart: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var explanation = ExerciseIntroPlayer()
 
     var body: some View {
         ScrollView {
@@ -20,9 +23,17 @@ struct LearnView: View {
             .padding()
         }
         .safeAreaInset(edge: .bottom) {
-            AppButton(verbatim: buttonTitle ?? String(localized: "ابدأ \(exercise.name)"), action: onStart)
-                .padding()
+            AppButton(verbatim: buttonTitle ?? String(localized: "ابدأ \(exercise.name)")) {
+                explanation.stop()      // the workout starts with its own explanation
+                onStart()
+            }
+            .padding()
         }
+        .onAppear {
+            guard playsExplanation, let engineExercise = ExerciseCorrection.exercise(withID: exercise.id) else { return }
+            explanation.play(for: engineExercise, inAnyLanguage: true)
+        }
+        .onDisappear { explanation.stop() }
     }
 
     private var header: some View {

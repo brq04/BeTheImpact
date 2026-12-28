@@ -36,7 +36,7 @@ final class Speaker {
     func speak(_ text: String) {
         stop()
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: "ar-SA")
+        utterance.voice = AVSpeechSynthesisVoice(language: Locale.appVoiceLanguage)
         synthesizer.speak(utterance)
     }
 

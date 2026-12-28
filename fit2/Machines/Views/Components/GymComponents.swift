@@ -28,7 +28,7 @@ struct FrameCorners: Shape {
 
 struct CircleButton: View {
     let icon: String
-    let label: String
+    let label: LocalizedStringKey
     let action: () -> Void
 
     var body: some View {
@@ -44,7 +44,7 @@ struct CircleButton: View {
 }
 
 struct GymPrimaryButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let icon: String
     let action: () -> Void
 

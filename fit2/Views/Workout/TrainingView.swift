@@ -75,7 +75,7 @@ struct TrainingView: View {
     private var content: some View {
         switch viewModel.state {
         case .learning:
-            LearnView(exercise: viewModel.exercise, onStart: viewModel.startPositioning)
+            LearnView(exercise: viewModel.exercise, playsExplanation: false, onStart: viewModel.startPositioning)
                 .background(.black)
         case .positioning, .lostFrame:
             overCamera { guideSheet }

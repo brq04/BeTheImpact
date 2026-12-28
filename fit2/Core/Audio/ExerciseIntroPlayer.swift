@@ -35,10 +35,11 @@ final class ExerciseIntroPlayer {
 
     /// يرجّع false إذا التمرين ما له تسجيل، أو ما قدر يشغّله.
     @discardableResult
-    func play(for exercise: Exercise) -> Bool {
+    func play(for exercise: Exercise, inAnyLanguage: Bool = false) -> Bool {
         stop()
         // The recordings are Arabic only for now: in other languages the coach says the phone sentence instead.
-        guard Locale.appIsArabic,
+        // The guide page asks for the recording in any language, because nothing else would explain the exercise there.
+        guard inAnyLanguage || Locale.appIsArabic,
               let name = Self.files[exercise],
               let url = Bundle.main.url(forResource: name, withExtension: "mp3"),
               let newPlayer = try? AVAudioPlayer(contentsOf: url),
