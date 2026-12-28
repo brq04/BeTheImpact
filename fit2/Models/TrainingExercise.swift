@@ -89,3 +89,26 @@ extension TrainingExercise {
         reminder: String(localized: "ارفع الدمبل، ومرفقاك ملاصقان لجسمك"),
         picture: ExercisePicture(name: "Curl", shape: .tall))
 }
+
+extension TrainingExercise {
+    /// Every exercise the user can put in a plan.
+    static let all: [TrainingExercise] = [.squat, .pushUp, .lunge, .deadlift, .shoulderPress, .row, .curl]
+
+    static func with(id: String) -> TrainingExercise? { all.first { $0.id == id } }
+
+    var needsDumbbells: Bool { ["deadlift", "shoulder_press", "dumbbell_row", "bicep_curl"].contains(id) }
+
+    /// One line for the exercise list.
+    var summary: String {
+        switch id {
+        case "squat": String(localized: "تنزل كأنك تجلس على كرسي، ثم تقف")
+        case "push_up": String(localized: "تدفع الأرض بيديك وجسمك مستقيم")
+        case "lunge": String(localized: "تخطو خطوة للأمام وتثني ركبتيك")
+        case "deadlift": String(localized: "تنحني من الورك وظهرك مستقيم، ثم تقف")
+        case "shoulder_press": String(localized: "ترفع الدمبل فوق رأسك حتى تمتد ذراعاك")
+        case "dumbbell_row": String(localized: "تسحب الدمبل نحو خصرك وظهرك مستقيم")
+        case "bicep_curl": String(localized: "ترفع الدمبل نحو كتفك ومرفقك ثابت")
+        default: ""
+        }
+    }
+}

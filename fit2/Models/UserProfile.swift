@@ -10,12 +10,7 @@ final class UserProfile {
 
     init(name: String = "", plan: TrainingPlan? = nil) {
         self.name = name
-        planID = plan?.rawValue
-    }
-
-    var plan: TrainingPlan? {
-        get { planID.flatMap(TrainingPlan.init) }
-        set { planID = newValue?.rawValue }
+        planID = plan?.id
     }
 }
 

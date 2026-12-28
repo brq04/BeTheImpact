@@ -7,6 +7,7 @@ import SwiftData
 final class DataStore {
     let profile: UserProfile
     private(set) var sessions: [WorkoutSession]     // newest first
+    private(set) var customPlans: [CustomPlan]      // oldest first
     private var today = Date.now
 
     private let container: ModelContainer
@@ -18,6 +19,7 @@ final class DataStore {
 
         let saved = (try? context.fetch(FetchDescriptor<WorkoutSession>())) ?? []
         sessions = saved.sorted { $0.startedAt > $1.startedAt }
+        customPlans = (try? context.fetch(FetchDescriptor<CustomPlan>(sortBy: [SortDescriptor(\.createdAt)]))) ?? []
 
         if let saved = try? context.fetch(FetchDescriptor<UserProfile>()).first {
             profile = saved
@@ -34,14 +36,62 @@ final class DataStore {
         save()
     }
 
+    /// Looks for a plan by id: the ready ones first, then the ones the user made.
+    func plan(withID id: String) -> TrainingPlan? {
+        TrainingPlan.allCases.first { $0.id == id } ?? customPlans.first { $0.id == id }?.plan
+    }
+
+    /// The plan the user chose. `nil` until they choose one, or after they delete it.
+    var currentPlan: TrainingPlan? { profile.planID.flatMap(plan(withID:)) }
+
     /// Changing the plan drops the unfinished workout of the old one.
     func choose(_ plan: TrainingPlan) {
-        if let unfinishedSession, unfinishedSession.plan != plan {
-            sessions.removeAll { $0 === unfinishedSession }
-            context.delete(unfinishedSession)
-        }
-        profile.plan = plan
+        if let unfinishedSession, unfinishedSession.plan != plan { dropUnfinishedWorkout() }
+        profile.planID = plan.id
         save()
+    }
+
+    // MARK: - Plans the user made
+
+    /// Creates a plan, or changes the one with this id. An empty name becomes "خطتي".
+    @discardableResult
+    func saveCustomPlan(id: String?, name: String, exerciseIDs: [String]) -> TrainingPlan {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let finalName = trimmed.isEmpty ? String(localized: "خطتي") : trimmed
+        if let id, let saved = customPlans.first(where: { $0.id == id }) {
+            let exercisesChanged = saved.exerciseIDs != exerciseIDs
+            saved.name = finalName
+            saved.exerciseIDs = exerciseIDs
+            if let unfinishedSession, unfinishedSession.planID == id {
+                if exercisesChanged {
+                    dropUnfinishedWorkout()         // its exercises are not the plan's any more
+                } else {
+                    unfinishedSession.planName = finalName
+                }
+            }
+            save()
+            return saved.plan
+        }
+        let created = CustomPlan(name: finalName, exerciseIDs: exerciseIDs)
+        context.insert(created)
+        customPlans.append(created)
+        save()
+        return created.plan
+    }
+
+    func deleteCustomPlan(id: String) {
+        guard let saved = customPlans.first(where: { $0.id == id }) else { return }
+        if unfinishedSession?.planID == id { dropUnfinishedWorkout() }
+        if profile.planID == id { profile.planID = nil }
+        customPlans.removeAll { $0 === saved }
+        context.delete(saved)
+        save()
+    }
+
+    private func dropUnfinishedWorkout() {
+        guard let unfinishedSession else { return }
+        sessions.removeAll { $0 === unfinishedSession }
+        context.delete(unfinishedSession)
     }
 
     var totals: ProfileTotals {
@@ -113,7 +163,7 @@ final class DataStore {
 
     private static func makeContainer(inMemory: Bool) -> ModelContainer {
         do {
-            return try ModelContainer(for: UserProfile.self, WorkoutSession.self, SetLog.self,
+            return try ModelContainer(for: UserProfile.self, WorkoutSession.self, SetLog.self, CustomPlan.self,
                                       configurations: ModelConfiguration(isStoredInMemoryOnly: inMemory))
         } catch {
             fatalError("Could not open the saved data: \(error)")
@@ -126,7 +176,7 @@ extension DataStore {
     static func preview(plan: TrainingPlan? = .fullBody, workout: WorkoutProgress? = nil) -> DataStore {
         let store = DataStore(isPreview: true)
         store.profile.name = "نورة"
-        store.profile.plan = plan
+        store.profile.planID = plan?.id
         if let plan, let workout {
             store.save(workout, in: store.startSession(plan))
         }

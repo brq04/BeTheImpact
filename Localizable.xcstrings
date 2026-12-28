@@ -101,6 +101,22 @@
         }
       }
     },
+    "%@، %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@، %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
     "%@، %@، %@" : {
       "localizations" : {
         "ar" : {
@@ -197,6 +213,9 @@
           }
         }
       }
+    },
+    "+%lld" : {
+
     },
     "١" : {
 
@@ -821,6 +840,16 @@
         }
       }
     },
+    "أضف خطة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Add plan"
+          }
+        }
+      }
+    },
     "أعد" : {
       "localizations" : {
         "en" : {
@@ -951,6 +980,16 @@
         }
       }
     },
+    "أنشئ خطتك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Create your plan"
+          }
+        }
+      }
+    },
     "أنهِ التمرين" : {
       "localizations" : {
         "en" : {
@@ -1061,6 +1100,16 @@
         }
       }
     },
+    "إلغاء، أبقِ الخطة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cancel, keep the plan"
+          }
+        }
+      }
+    },
     "إنهاء التمرين" : {
       "localizations" : {
         "en" : {
@@ -1151,6 +1200,36 @@
         }
       }
     },
+    "احذف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Remove"
+          }
+        }
+      }
+    },
+    "احذف %@ من الخطة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Remove %@ from the plan"
+          }
+        }
+      }
+    },
+    "احذف الخطة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Delete plan"
+          }
+        }
+      }
+    },
     "احفظ اسمي" : {
       "localizations" : {
         "en" : {
@@ -1167,6 +1246,46 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Save my plan"
+          }
+        }
+      }
+    },
+    "اختر التمارين والترتيب بنفسك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Choose the exercises and their order yourself"
+          }
+        }
+      }
+    },
+    "اختر تمارينك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Choose your exercises"
+          }
+        }
+      }
+    },
+    "اختر تمرينًا واحدًا على الأقل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Choose at least one exercise"
+          }
+        }
+      }
+    },
+    "اختر خطة جاهزة أو أنشئ خطتك بنفسك." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pick a ready plan or create your own."
           }
         }
       }
@@ -1381,6 +1500,16 @@
         }
       }
     },
+    "اسم الخطة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Plan name"
+          }
+        }
+      }
+    },
     "اسمح بالكاميرا" : {
       "localizations" : {
         "en" : {
@@ -1427,6 +1556,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tap again to stop"
+          }
+        }
+      }
+    },
+    "اعتمد هذه الخطة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Use this plan"
           }
         }
       }
@@ -1517,6 +1656,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Next"
+          }
+        }
+      }
+    },
+    "التالي: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Next: %@"
           }
         }
       }
@@ -2165,6 +2314,16 @@
         }
       }
     },
+    "تحذف «%@»؟" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Delete “%@”?"
+          }
+        }
+      }
+    },
     "تحرك خطوة صغيرة إلى يسارك." : {
       "localizations" : {
         "en" : {
@@ -2225,6 +2384,16 @@
         }
       }
     },
+    "تخطو خطوة للأمام وتثني ركبتيك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Step forward and bend your knees"
+          }
+        }
+      }
+    },
     "تخطّي الشرح" : {
       "localizations" : {
         "en" : {
@@ -2251,6 +2420,56 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Skipped"
+          }
+        }
+      }
+    },
+    "تدفع الأرض بيديك وجسمك مستقيم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Push the floor away with your hands, body straight"
+          }
+        }
+      }
+    },
+    "ترتيب التمارين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Exercise order"
+          }
+        }
+      }
+    },
+    "ترفع الدمبل فوق رأسك حتى تمتد ذراعاك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Press the dumbbells overhead until your arms are straight"
+          }
+        }
+      }
+    },
+    "ترفع الدمبل نحو كتفك ومرفقك ثابت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Curl the dumbbell toward your shoulder, elbow still"
+          }
+        }
+      }
+    },
+    "تسحب الدمبل نحو خصرك وظهرك مستقيم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pull the dumbbell toward your waist, back straight"
           }
         }
       }
@@ -2385,6 +2604,26 @@
         }
       }
     },
+    "تنحني من الورك وظهرك مستقيم، ثم تقف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hinge at the hips with a straight back, then stand up"
+          }
+        }
+      }
+    },
+    "تنزل كأنك تجلس على كرسي، ثم تقف" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lower down as if sitting on a chair, then stand up"
+          }
+        }
+      }
+    },
     "توقّف التمرين مؤقتًا" : {
       "localizations" : {
         "en" : {
@@ -2426,6 +2665,7 @@
       }
     },
     "ثلاث خطط جاهزة. اختر ما يناسبك." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2515,6 +2755,26 @@
         }
       }
     },
+    "حرّك %@ للأسفل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Move %@ down"
+          }
+        }
+      }
+    },
+    "حرّك %@ للأعلى" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Move %@ up"
+          }
+        }
+      }
+    },
     "حسابي" : {
       "localizations" : {
         "en" : {
@@ -2537,6 +2797,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "About %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "خطتي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "My plan"
           }
         }
       }
@@ -2631,12 +2901,38 @@
         }
       }
     },
+    "رتّب خطتك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Arrange your plan"
+          }
+        }
+      }
+    },
     "رجوع" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Back"
+          }
+        }
+      }
+    },
+    "رقم %lld من %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "رقم %1$lld من %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No. %1$lld of %2$lld"
           }
         }
       }
@@ -2921,6 +3217,16 @@
         }
       }
     },
+    "عدّل «%@»" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Edit “%@”"
+          }
+        }
+      }
+    },
     "على حسبه أقرّر كم أشرح لك. تقدر تغيّره بأي وقت." : {
       "localizations" : {
         "en" : {
@@ -3131,6 +3437,26 @@
         }
       }
     },
+    "للأسفل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Move down"
+          }
+        }
+      }
+    },
+    "للأعلى" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Move up"
+          }
+        }
+      }
+    },
     "لم أتمكن من رؤية جسمك بالكامل" : {
       "localizations" : {
         "en" : {
@@ -3217,6 +3543,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Not chosen yet"
+          }
+        }
+      }
+    },
+    "لن تقدر على استرجاعها. التمارين نفسها تبقى في التطبيق." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "You can't get it back. The exercises themselves stay in the app."
           }
         }
       }
@@ -3497,6 +3833,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Follows your phone's font size"
+          }
+        }
+      }
+    },
+    "يحتاج دمبل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Needs dumbbells"
           }
         }
       }

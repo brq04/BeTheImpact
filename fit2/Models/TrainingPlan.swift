@@ -1,61 +1,52 @@
 import Foundation
 
-/// The three ready plans.
-enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
-    case fullBody
-    case lowerBody
-    case upperBody
+/// A plan: one of the ready ones, the first try in the onboarding, or one the user made.
+struct TrainingPlan: Identifiable, Hashable {
+    /// "fullBody", "lowerBody", "upperBody", "trial", or the id of a plan the user made.
+    let id: String
+    let title: String
+    /// Only exercises the team's detection code can count.
+    let exercises: [TrainingExercise]
+    let muscles: [Muscle]
+    let equipment: String
+    let minutes: Int            // an estimate, not a goal
+    let isCustom: Bool
+
+    static let fullBody = TrainingPlan(
+        id: "fullBody", title: String(localized: "الجسم كامل"), exercises: [.squat, .pushUp, .lunge],
+        muscles: [.quads, .glutes, .chest], equipment: String(localized: "بدون أدوات"), minutes: 15, isCustom: false)
+
+    static let lowerBody = TrainingPlan(
+        id: "lowerBody", title: String(localized: "الجزء السفلي"), exercises: [.squat, .lunge, .deadlift],
+        muscles: [.quads, .glutes, .hamstrings], equipment: String(localized: "تحتاج دمبل"), minutes: 15, isCustom: false)
+
+    static let upperBody = TrainingPlan(
+        id: "upperBody", title: String(localized: "الجزء العلوي"), exercises: [.shoulderPress, .row, .curl],
+        muscles: [.shoulders, .upperBack, .biceps], equipment: String(localized: "تحتاج دمبل"), minutes: 15, isCustom: false)
+
     /// The first try in the onboarding: three squats. Not offered in the plan list.
-    case trial
+    static let trial: TrainingPlan = {
+        var squat = TrainingExercise.squat
+        squat.sets = 1
+        squat.target = 3
+        return TrainingPlan(id: "trial", title: String(localized: "تجربة"), exercises: [squat],
+                            muscles: [.quads, .glutes], equipment: String(localized: "بدون أدوات"), minutes: 15, isCustom: false)
+    }()
 
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .fullBody: String(localized: "الجسم كامل")
-        case .lowerBody: String(localized: "الجزء السفلي")
-        case .upperBody: String(localized: "الجزء العلوي")
-        case .trial: String(localized: "تجربة")
-        }
-    }
+    static var allCases: [TrainingPlan] { [fullBody, lowerBody, upperBody, trial] }
 
     /// The plans the user can choose from.
-    static var choices: [TrainingPlan] { allCases.filter { $0 != .trial } }
+    static var choices: [TrainingPlan] { [fullBody, lowerBody, upperBody] }
 
-    /// Only exercises the team's detection code can count.
-    var exercises: [TrainingExercise] {
-        switch self {
-        case .fullBody: [.squat, .pushUp, .lunge]
-        case .lowerBody: [.squat, .lunge, .deadlift]
-        case .upperBody: [.shoulderPress, .row, .curl]
-        case .trial:
-            {
-                var squat = TrainingExercise.squat
-                squat.sets = 1
-                squat.target = 3
-                return [squat]
-            }()
-        }
+    /// A plan the user made. The equipment, the muscles and the time come from its exercises.
+    static func custom(id: String, name: String, exercises: [TrainingExercise]) -> TrainingPlan {
+        var muscles: [Muscle] = []
+        for muscle in exercises.flatMap(\.muscles) where !muscles.contains(muscle) { muscles.append(muscle) }
+        let needsDumbbells = exercises.contains(where: \.needsDumbbells)
+        return TrainingPlan(id: id, title: name, exercises: exercises, muscles: Array(muscles.prefix(3)),
+                            equipment: needsDumbbells ? String(localized: "تحتاج دمبل") : String(localized: "بدون أدوات"),
+                            minutes: max(exercises.count * 5, 5), isCustom: true)
     }
-
-    var muscles: [Muscle] {
-        switch self {
-        case .fullBody: [.quads, .glutes, .chest]
-        case .lowerBody: [.quads, .glutes, .hamstrings]
-        case .upperBody: [.shoulders, .upperBack, .biceps]
-        case .trial: [.quads, .glutes]
-        }
-    }
-
-    var equipment: String {
-        switch self {
-        case .fullBody: String(localized: "بدون أدوات")
-        case .trial: String(localized: "بدون أدوات")
-        case .lowerBody, .upperBody: String(localized: "تحتاج دمبل")
-        }
-    }
-
-    var minutes: Int { 15 }     // an estimate, not a goal
 
     var sets: Int { exercises.reduce(0) { $0 + $1.sets } }
 

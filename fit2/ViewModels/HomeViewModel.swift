@@ -38,20 +38,20 @@ final class HomeViewModel {
     /// The workout on the screen.
     private(set) var workout: TrainingViewModel?
 
-    private let store: DataStore
+    let store: DataStore
 
     init(store: DataStore) {
         self.store = store
     }
 
     var state: HomeState {
-        if store.profile.plan == nil { return .noPlan }
+        if store.currentPlan == nil { return .noPlan }
         if store.unfinishedSession != nil { return .inProgress }
         if store.sessionFinishedToday != nil { return .done }
         return .ready
     }
 
-    var plan: TrainingPlan { store.profile.plan ?? .fullBody }
+    var plan: TrainingPlan { store.currentPlan ?? .fullBody }
 
     /// The user has not trained any of its exercises yet, so today's list opens before the workout.
     private var isPlanNew: Bool { store.knownExerciseIDs.isDisjoint(with: plan.exercises.map(\.id)) }
@@ -61,9 +61,9 @@ final class HomeViewModel {
     var card: HomeCardContent {
         switch state {
         case .noPlan:
-            HomeCardContent(eyebrow: String(localized: "لا خطة لديك بعد"), isSuccess: false, title: String(localized: "اختر خطتك"),
-                            detail: String(localized: "ثلاث خطط جاهزة. اختر ما يناسبك."),
-                            buttonTitle: String(localized: "اختر خطتك"), buttonSymbol: "plus",
+            HomeCardContent(eyebrow: String(localized: "لا خطة لديك بعد"), isSuccess: false, title: String(localized: "أضف خطة"),
+                            detail: String(localized: "اختر خطة جاهزة أو أنشئ خطتك بنفسك."),
+                            buttonTitle: String(localized: "أضف خطة"), buttonSymbol: "plus",
                             isPrimaryButton: true, exercisesDone: 0, exercisesTotal: 0)
         case .ready:
             HomeCardContent(eyebrow: String(localized: "تمرين اليوم"), isSuccess: false, title: plan.title, detail: plan.detail,

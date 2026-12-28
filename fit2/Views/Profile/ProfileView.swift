@@ -77,7 +77,7 @@ struct ProfileView: View {
         .accessibilityLabel("الخطة: \(planTitle). غيّر خطتك")
     }
 
-    private var planTitle: String { profile.plan?.title ?? String(localized: "لم تختر بعد") }
+    private var planTitle: String { store.currentPlan?.title ?? String(localized: "لم تختر بعد") }
 }
 
 /// Two totals in one card.
@@ -116,7 +116,7 @@ private struct PlanEditor: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        PlanPickerView(current: store.profile.plan, hasUnfinishedWorkout: store.unfinishedSession != nil) { plan in
+        PlanPickerView(store: store) { plan in
             store.choose(plan)
             dismiss()
         }
