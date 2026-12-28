@@ -3,7 +3,8 @@ import SwiftUI
 /// How to do the exercise: the start and the end of the movement, then the steps.
 struct LearnView: View {
     let exercise: TrainingExercise
-    var onStart: (() -> Void)?      // nil when opened only to read
+    var buttonTitle: String?        // nil says the exercise: "ابدأ سكوات"
+    let onStart: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -19,10 +20,8 @@ struct LearnView: View {
             .padding()
         }
         .safeAreaInset(edge: .bottom) {
-            if let onStart {
-                AppButton(title: "ابدأ \(exercise.name)", action: onStart)
-                    .padding()
-            }
+            AppButton(verbatim: buttonTitle ?? String(localized: "ابدأ \(exercise.name)"), action: onStart)
+                .padding()
         }
     }
 
@@ -44,8 +43,8 @@ struct LearnView: View {
         .appEnvironment()
 }
 
-#Preview("للقراءة فقط") {
-    NavigationStack { LearnView(exercise: .deadlift) }
+#Preview("من تمريني") {
+    NavigationStack { LearnView(exercise: .deadlift, buttonTitle: "ابدأ التمرين", onStart: {}) }
         .appEnvironment()
 }
 

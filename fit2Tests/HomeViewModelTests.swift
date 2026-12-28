@@ -40,6 +40,23 @@ struct HomeViewModelTests {
         #expect(home.workout?.state == .positioning)
     }
 
+    @Test func theExplanationJustReadDoesNotOpenAgain() throws {
+        let home = HomeViewModel(store: .preview())
+        home.explain(exerciseID: "squat")
+        #expect(home.path == [.explanation(.squat)])
+
+        home.startWorkout(afterReading: .squat)
+        #expect(home.isWorkoutPresented)
+        #expect(home.workout?.state == .positioning)
+    }
+
+    @Test func readingALaterExerciseStillExplainsTheFirst() {
+        let home = HomeViewModel(store: .preview())
+        home.startWorkout(afterReading: .lunge)
+        #expect(home.workout?.exercise == .squat)
+        #expect(home.workout?.state == .learning)
+    }
+
     // MARK: - Leaving
 
     @Test func openingAWorkoutSavesNothing() {

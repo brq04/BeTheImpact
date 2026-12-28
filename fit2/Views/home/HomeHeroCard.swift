@@ -104,8 +104,7 @@ struct HomeHeroCard: View {
     @ViewBuilder
     private var picture: some View {
         if let name = content.picture {
-            Image(name)
-                .resizable()
+            ExerciseImage(name: name)
                 .scaledToFit()
                 .frame(maxWidth: 190, maxHeight: content.state == .inProgress ? 140 : 186, alignment: .bottom)
                 .padding(.trailing, 24)
