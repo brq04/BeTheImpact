@@ -7,15 +7,17 @@ struct HomeView: View {
     var body: some View {
         NavigationStack(path: $viewModel.path) {
             ScrollView {
-                VStack(spacing: 12) {
-                    HomeHeroCard(content: viewModel.card,
-                                 progressText: viewModel.progressText,
-                                 onButtonTap: viewModel.cardButtonTapped,
-                                 onSecondButtonTap: viewModel.openPlan)
+                VStack(spacing: 8) {
+                    HomeHeroCard(content: viewModel.card, onButtonTap: viewModel.cardButtonTapped)
 
-                    ActivityCard(activity: viewModel.activity,
-                                 accuracyText: viewModel.accuracyText,
-                                 summary: viewModel.activitySummary)
+                    VStack(spacing: 0) {
+                        ForEach(Array(viewModel.rows.enumerated()), id: \.element.id) { index, row in
+                            if index > 0 {
+                                Divider()
+                            }
+                            HomeRowView(row: row) { viewModel.rowTapped(row) }
+                        }
+                    }
                 }
                 .padding(.horizontal)
             }
@@ -38,14 +40,16 @@ struct HomeView: View {
     @ViewBuilder
     private func screen(for route: HomeRoute) -> some View {
         switch route {
-        case .planPicker:
-            PlanPickerView(onSave: viewModel.choosePlan)
+        case .planPicker(let plan):
+            PlanPickerView(selection: plan ?? .fullBody, onSave: viewModel.choosePlan)
         case .plan:
-            PlanView(today: viewModel.todayPlan, buttonTitle: viewModel.planButtonTitle, buttonSymbol: "arrow.forward",
+            PlanView(today: viewModel.todayPlan, buttonTitle: viewModel.planButtonTitle,
                      onExplain: { viewModel.explain(exerciseID: $0) },
                      onStart: viewModel.startWorkout)
         case .explanation(let exercise):
             LearnView(exercise: exercise)
+                .navigationTitle("الشرح")
+                .navigationBarTitleDisplayMode(.inline)
         }
     }
 }

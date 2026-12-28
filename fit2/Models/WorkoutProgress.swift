@@ -27,6 +27,15 @@ struct WorkoutProgress: Equatable {
         exerciseIndex > 0 || setNumber > 1 || repsDone > 0 || !sets.isEmpty || !skippedIDs.isEmpty || isFinished
     }
 
+    /// "أنهيت مجموعة", "أنهيت مجموعتين". `nil` in the first set.
+    var finishedSetsText: String? {
+        switch setNumber {
+        case ...1: nil
+        case 2: String(localized: "أنهيت مجموعة")
+        default: String(localized: "أنهيت مجموعتين")
+        }
+    }
+
     // MARK: - Changes
 
     mutating func countRep(isFirstTry: Bool) {

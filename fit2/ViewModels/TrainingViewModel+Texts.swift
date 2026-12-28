@@ -6,17 +6,16 @@ extension TrainingViewModel {
 
     var screenTitle: String {
         switch state {
-        case .learning: exercise.name
         case .resting: String(localized: "راحة")
         case .skipped: String(localized: "تمرين اليوم")
         case .summary: ""
-        default: positionText
+        default: isEndedEarly ? "" : positionText
         }
     }
 
-    var showsCloseButton: Bool { state != .summary }
+    var showsCloseButton: Bool { state != .summary && !isEndedEarly }
 
-    var closeTitle: String { hasProgress ? String(localized: "إنهاء التمرين") : String(localized: "إغلاق") }
+    var closeTitle: String { hasProgress ? String(localized: "أنهِ التمرين") : String(localized: "إغلاق") }
 
     var showsMuteButton: Bool { isVoiceAvailable && isWatching }
 
@@ -63,10 +62,10 @@ extension TrainingViewModel {
         TodayPlan(plan: plan, exercises: exercises.enumerated().map { index, item in
             let isCurrent = index == record.exerciseIndex
             let status = status(of: item, at: index)
-            let detail = isCurrent && setNumber > 1
-                ? String(localized: "\(finishedSetsText) من \(item.sets.arabic)")
-                : item.detail
-            return PlanExercise(id: item.id, name: item.name, detail: detail, picture: item.picture, status: status,
+            let finishedSets = isCurrent ? record.finishedSetsText : nil
+            return PlanExercise(id: item.id, name: item.name, sets: item.sets, reps: item.target,
+                                progress: finishedSets.map { String(localized: "\($0) من \(item.sets.arabic)") },
+                                picture: item.picture, status: status,
                                 canReturn: isCurrent && status == .skipped)
         })
     }
@@ -79,15 +78,13 @@ extension TrainingViewModel {
 
     // MARK: - Paused texts
 
-    /// "سكوات · المجموعة 2 من 3"
+    /// "سكوات، المجموعة 2 من 3"
     var positionText: String { plan.positionText(exerciseIndex: record.exerciseIndex, setNumber: setNumber) }
 
     // MARK: - Rest texts
 
     /// The word under the number: "ثانية" under 42, "ثوانٍ" under 5.
-    var restUnitText: String {
-        (3...10).contains(rest.secondsLeft % 100) ? CountedNoun.second.few : CountedNoun.second.many
-    }
+    var restUnitText: String { rest.secondsLeft.word(.second) }
 
     var restTimerLabel: String { String(localized: "باقي \(rest.secondsLeft.counted(.second)) من الراحة") }
 
@@ -115,11 +112,8 @@ extension TrainingViewModel {
 
     var endConfirmMessage: String {
         let saved = String(localized: "سأحفظ ما أنجزته، وتتابع الباقي لاحقًا من «تمريني».")
-        return setNumber == 1 ? saved : String(localized: "\(finishedSetsText) من \(exercise.name). \(saved)")
-    }
-
-    private var finishedSetsText: String {
-        setNumber == 2 ? String(localized: "أنهيت مجموعة") : String(localized: "أنهيت مجموعتين")
+        guard let finishedSets = record.finishedSetsText else { return saved }
+        return String(localized: "\(finishedSets) من \(exercise.name). \(saved)")
     }
 
     var skipOnlyTitle: String { String(localized: "تخطَّ \(exercise.name) فقط") }
@@ -130,19 +124,11 @@ extension TrainingViewModel {
 
     // MARK: - Summary
 
-    var summaryHeadline: String { String(localized: "أنهيت تمرين اليوم · \(summary.workoutName)") }
-
-    var summaryTitle: String {
-        summary.totalReps > 0 ? String(localized: "\(summary.accuracy.arabic)% عدّات صحيحة") : String(localized: "انتهى التمرين")
-    }
-
-    var summaryDetail: String {
-        String(localized: "\(summary.correctReps.arabic) من \(summary.totalReps.arabic)، والتصحيحات \(summary.corrections.arabic)")
-    }
-
-    /// "14 دقيقة", and the calories once Health is connected.
-    var summaryFootnote: String {
-        [summary.minutes.counted(.minute), summary.calories?.counted(.calorie)].compactMap { $0 }.joined(separator: " · ")
+    /// "أنهيت تمرين اليوم في 14 دقيقة", or that everything is saved when the user left early.
+    var summaryHeadline: String {
+        if isEndedEarly { return String(localized: "ما أنجزته محفوظ") }
+        if plan == .trial { return String(localized: "انتهت التجربة") }
+        return String(localized: "أنهيت تمرين اليوم في \(summary.minutes.counted(.minuteAfterIn))")
     }
 
     // MARK: - VoiceOver
@@ -150,6 +136,7 @@ extension TrainingViewModel {
     /// What VoiceOver says now. `nil` means stay quiet, so it never talks over the voice coach.
     var announcement: String? {
         if isVoiceAvailable && !isMuted && isSaidByCoach { return nil }
+        if !isVoiceOverOn && isOnlyForVoiceOver { return nil }
         return switch state {
         case .learning: String(localized: "شرح \(exercise.name). ابدأ حين تستعد")
         case .positioning: instruction
@@ -158,13 +145,14 @@ extension TrainingViewModel {
         case .wrong: String(localized: "لم تُحتسب. \(fix.isEmpty ? String(localized: "أعد العدّة.") : fix)")
         case .unsure: String(localized: "لم أرَ الحركة جيدًا، فلم أحتسبها")
         case .lostFrame: String(localized: "توقّف العدّ. \(instruction)")
+        case .paused where isEndedEarly: "\(summaryHeadline). \(summary.spokenScore)"
         case .paused: String(localized: "توقّف التمرين مؤقتًا")
         case .cameraDenied: String(localized: "الكاميرا غير مفعّلة. فعّلها من الإعدادات لأعدّ معك")
         case .resting where rest.secondsLeft == 0: String(localized: "انتهت الراحة. ابدأ حين تستعد")
         case .resting where previousState == .resting: restTimerLabel
         case .resting: String(localized: "\(restFinishedText). راحة \(rest.total.counted(.second))")
         case .skipped: String(localized: "تخطّيت \(exercise.name)")
-        case .summary: "\(summaryHeadline). \(summaryTitle)"
+        case .summary: "\(summaryHeadline). \(summary.spokenScore)"
         }
     }
 
@@ -177,6 +165,15 @@ extension TrainingViewModel {
         case .lostFrame: "\(CoachText.visibleAgain). \(remainingText)"
         case .paused, .resting: String(localized: "نعدّ الآن. \(positionText)")
         default: nil        // quiet between reps
+        }
+    }
+
+    /// The user is next to the phone and reads these screens, or VoiceOver reads them.
+    /// The coach's voice speaks only while they train away from it: the count, the corrections and the rest.
+    private var isOnlyForVoiceOver: Bool {
+        switch state {
+        case .learning, .paused, .skipped, .summary: true
+        default: false
         }
     }
 

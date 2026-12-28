@@ -20,6 +20,7 @@ extension TrainingViewModel {
         let progress = WorkoutProgress(setNumber: 3, repsDone: 11, correctInSet: 11)
         let viewModel = TrainingViewModel(progress: progress, state: .counting)
         viewModel.countRep()
+        viewModel.completeFeedback()        // the last rep shows as counted first, then the rest starts
         return viewModel
     }
 
@@ -44,6 +45,7 @@ extension TrainingViewModel {
     private static var restingPreview: TrainingViewModel {
         let viewModel = sample(.counting, repsDone: 11)
         viewModel.countRep()
+        viewModel.completeFeedback()
         return viewModel
     }
 
@@ -64,6 +66,7 @@ extension TrainingViewModel {
             default:
                 if viewModel.repsDone == 0 { viewModel.rejectRep(fix: "") }
                 viewModel.countRep()
+                viewModel.completeFeedback()
             }
         }
         return viewModel

@@ -223,8 +223,74 @@ struct TrainingViewModelTests {
             }
         }
         #expect(workout.state == .summary)
-        #expect(workout.summary.accuracy == 100)
+        #expect(workout.summary.correctReps == workout.summary.totalReps)
         #expect(workout.progress.isFinished)
+    }
+
+    // MARK: - Ending early
+
+    @Test func endingEarlyShowsWhatIsSaved() {
+        let workout = countingWorkout(reps: 5)
+        workout.close()
+        workout.endEarly()
+        #expect(workout.isEndedEarly)
+        #expect(!workout.isEndConfirmPresented)
+        #expect(!workout.isWatching)                        // the camera does not count any more
+        #expect(workout.summary.correctReps == 5)           // the set in the middle counts too
+        #expect(workout.progress.repsDone == 5)             // and it can be continued later
+        #expect(!workout.progress.isFinished)
+
+        workout.resume()                                    // from the watch, or VoiceOver's double tap
+        workout.close()
+        #expect(workout.state == .paused)
+        #expect(!workout.isEndConfirmPresented)
+    }
+
+    @Test func thereIsNothingToShowBeforeTheFirstRep() {
+        #expect(!countingWorkout().hasResults)
+        #expect(countingWorkout(reps: 1).hasResults)
+        let trial = TrainingViewModel(plan: .trial, progress: WorkoutProgress(repsDone: 2, correctInSet: 2), state: .counting)
+        #expect(!trial.hasResults)                          // the onboarding has its own ending
+    }
+
+    // MARK: - Summary
+
+    @Test func theSummarySaysWhatToWorkOn() {
+        let sets = [SetResult(exerciseID: "squat", setNumber: 1, counted: 36, correct: 30),
+                    SetResult(exerciseID: "push_up", setNumber: 1, counted: 8, correct: 4),
+                    SetResult(exerciseID: "lunge", setNumber: 1, counted: 12, correct: 6)]
+        let summary = WorkoutSummary(plan: .fullBody, progress: WorkoutProgress(sets: sets))
+        #expect(summary.best?.id == "squat")
+        #expect(summary.focus?.id == "lunge")               // never the best one, even with as many mistakes
+        #expect(summary.scoreCaption == "عدّة صحيحة من 56")
+        #expect(summary.spokenScore == "40 عدّة صحيحة من 56")
+    }
+
+    @Test func aPerfectWorkoutHasNothingToFix() {
+        let sets = [SetResult(exerciseID: "lunge", setNumber: 1, counted: 12, correct: 12)]
+        let summary = WorkoutSummary(plan: .fullBody, progress: WorkoutProgress(sets: sets, skippedIDs: ["squat"]))
+        #expect(summary.isPerfect)
+        #expect(summary.focus == nil)
+        #expect(summary.best == nil)                        // one exercise has nothing to be better than
+        #expect(summary.orderedResults.map(\.id) == ["lunge", "squat", "push_up"])
+    }
+
+    // MARK: - VoiceOver follows the phone
+
+    /// The coach's voice reads the same texts when VoiceOver is off, so these four stay quiet.
+    @Test(arguments: [WorkoutState.learning, .paused, .skipped, .summary])
+    func theScreensNextToThePhoneAreQuietWithoutVoiceOver(state: WorkoutState) {
+        let workout = TrainingViewModel.preview(state)
+        #expect(workout.announcement == nil)
+
+        workout.isVoiceOverOn = true
+        #expect(workout.announcement != nil)
+    }
+
+    @Test func theCountIsSpokenEvenWithoutVoiceOver() {
+        #expect(TrainingViewModel.preview(.counted).announcement == 9.arabicWord)
+        #expect(TrainingViewModel.preview(.wrong).announcement == "لم تُحتسب. انزل أكثر")
+        #expect(TrainingViewModel.preview(.resting).announcement != nil)
     }
 
     #if canImport(UIKit)

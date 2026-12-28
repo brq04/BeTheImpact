@@ -15,6 +15,15 @@ struct ArabicCountTests {
         #expect(60.counted(.second) == "60 ثانية")
     }
 
+    @Test func resultsAreReadCorrectly() {
+        #expect(87.counted(.correctRep) == "87 عدّة صحيحة")
+        #expect(5.word(.correctRep) == "عدّات صحيحة")
+        #expect(1.counted(.fixedRep) == "عدّة واحدة احتاجت تصحيحًا")
+        #expect(6.counted(.fixedRep) == "6 عدّات احتاجت تصحيحًا")
+        #expect(2.counted(.minuteAfterIn) == "دقيقتين")
+        #expect(148.word(.workout) == "تمرين")
+    }
+
     @Test func numbersMatchTheVoiceCoach() {
         #expect(2.arabicWord == "اثنان")
         #expect(12.arabicWord == "اثنا عشر")

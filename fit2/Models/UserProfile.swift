@@ -20,13 +20,8 @@ final class UserProfile {
 }
 
 /// Totals of all finished workouts.
-struct ProfileTotals {
+struct ProfileTotals: Equatable {
     var workouts = 0
     var correctReps = 0
-    var totalReps = 0
-
-    /// 0–100. `nil` before the first workout.
-    var accuracy: Int? {
-        totalReps > 0 ? Int((Double(correctReps) / Double(totalReps) * 100).rounded()) : nil
-    }
+    var minutes = 0
 }

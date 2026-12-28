@@ -9,10 +9,12 @@ final class DataStore {
     private(set) var sessions: [WorkoutSession]     // newest first
     private var today = Date.now
 
+    let isPreview: Bool             // in memory only: previews and tests
     private let container: ModelContainer
     private var context: ModelContext { container.mainContext }
 
     init(isPreview: Bool = false) {
+        self.isPreview = isPreview
         container = Self.makeContainer(inMemory: isPreview)
         let context = container.mainContext
 
@@ -37,8 +39,7 @@ final class DataStore {
     /// Changing the plan drops the unfinished workout of the old one.
     func choose(_ plan: TrainingPlan) {
         if let unfinishedSession, unfinishedSession.plan != plan {
-            sessions.removeAll { $0 === unfinishedSession }
-            context.delete(unfinishedSession)
+            delete(unfinishedSession)
         }
         profile.plan = plan
         save()
@@ -48,7 +49,7 @@ final class DataStore {
         sessions.filter { $0.finishedAt != nil }.map(\.summary).reduce(into: ProfileTotals()) { totals, summary in
             totals.workouts += 1
             totals.correctReps += summary.correctReps
-            totals.totalReps += summary.totalReps
+            totals.minutes += summary.minutes
         }
     }
 
@@ -67,7 +68,10 @@ final class DataStore {
     var knownExerciseIDs: Set<String> { Set(sessions.flatMap(\.sets).map(\.exerciseID)) }
 
     /// The app can stay open for days, so it checks the date every time it comes back.
-    func refreshToday(_ date: Date = .now) { today = date }
+    func refreshToday(_ date: Date = .now) {
+        today = date
+        updateWidget()
+    }
 
     private func isToday(_ date: Date) -> Bool { Calendar.current.isDate(date, inSameDayAs: today) }
 
@@ -77,6 +81,13 @@ final class DataStore {
         sessions.insert(session, at: 0)
         save()
         return session
+    }
+
+    /// Forgets a workout, as if it never started.
+    func delete(_ session: WorkoutSession) {
+        sessions.removeAll { $0 === session }
+        context.delete(session)
+        save()
     }
 
     func save(_ progress: WorkoutProgress, in session: WorkoutSession) {
@@ -109,6 +120,7 @@ final class DataStore {
         } catch {
             assertionFailure("Could not save: \(error)")
         }
+        updateWidget()
     }
 
     private static func makeContainer(inMemory: Bool) -> ModelContainer {

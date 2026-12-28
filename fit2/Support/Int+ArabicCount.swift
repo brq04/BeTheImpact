@@ -33,11 +33,29 @@ struct CountedNoun {
         two: String(localized: "count.exercise.two", defaultValue: "تمرينان"),
         few: String(localized: "count.exercise.few", defaultValue: "تمارين"),
         many: String(localized: "count.exercise.many", defaultValue: "تمرينًا"))
-    static let calorie = CountedNoun(
-        one: String(localized: "count.calorie.one", defaultValue: "سعرة واحدة"),
-        two: String(localized: "count.calorie.two", defaultValue: "سعرتان"),
-        few: String(localized: "count.calorie.few", defaultValue: "سعرات"),
-        many: String(localized: "count.calorie.many", defaultValue: "سعرة"))
+    static let correctRep = CountedNoun(
+        one: String(localized: "count.correctRep.one", defaultValue: "عدّة واحدة صحيحة"),
+        two: String(localized: "count.correctRep.two", defaultValue: "عدّتان صحيحتان"),
+        few: String(localized: "count.correctRep.few", defaultValue: "عدّات صحيحة"),
+        many: String(localized: "count.correctRep.many", defaultValue: "عدّة صحيحة"))
+    /// Reps that were counted only after a correction.
+    static let fixedRep = CountedNoun(
+        one: String(localized: "count.fixedRep.one", defaultValue: "عدّة واحدة احتاجت تصحيحًا"),
+        two: String(localized: "count.fixedRep.two", defaultValue: "عدّتان احتاجتا تصحيحًا"),
+        few: String(localized: "count.fixedRep.few", defaultValue: "عدّات احتاجت تصحيحًا"),
+        many: String(localized: "count.fixedRep.many", defaultValue: "عدّة احتاجت تصحيحًا"))
+    /// The word under a number on the profile card.
+    static let workout = CountedNoun(
+        one: String(localized: "count.workout.one", defaultValue: "تمرين واحد"),
+        two: String(localized: "count.workout.two", defaultValue: "تمرينان"),
+        few: String(localized: "count.workout.few", defaultValue: "تمارين"),
+        many: String(localized: "count.workout.many", defaultValue: "تمرين"))
+    /// After "في", where Arabic says "دقيقتين" and not "دقيقتان".
+    static let minuteAfterIn = CountedNoun(
+        one: minute.one,
+        two: String(localized: "count.minute.two.afterIn", defaultValue: "دقيقتين"),
+        few: minute.few,
+        many: minute.many)
 }
 
 extension Int {
@@ -46,7 +64,10 @@ extension Int {
         switch self {
         case 1: noun.one
         case 2: noun.two
-        default: "\(arabic) \((3...10).contains(self % 100) ? noun.few : noun.many)"
+        default: "\(arabic) \(word(noun))"
         }
     }
+
+    /// Only the word, for a number that is drawn on its own: 5 → "عدّات صحيحة", 87 → "عدّة صحيحة".
+    func word(_ noun: CountedNoun) -> String { (3...10).contains(self % 100) ? noun.few : noun.many }
 }

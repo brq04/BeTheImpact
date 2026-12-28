@@ -1,135 +1,148 @@
 import SwiftUI
 
-/// Name, totals and plan.
+/// The user's card, then their name, their plan and the accessibility settings.
 struct ProfileView: View {
-    let store: DataStore
+    @State private var viewModel: ProfileViewModel
+    @State private var cardPicture: Image?      // the card, ready to share
 
-    private var profile: UserProfile { store.profile }
+    init(store: DataStore) {
+        _viewModel = State(initialValue: ProfileViewModel(store: store))
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
-                    avatar
-                    name
-                    ProfileStats(totals: store.totals)
-                    plan
+                    card
+                    lines
                 }
                 .padding()
             }
             .navigationTitle("حسابي")
             .navigationBarTitleDisplayMode(.inline)
-        }
-    }
-
-    private var avatar: some View {
-        Image(systemName: "person.crop.circle.fill")
-            .resizable()
-            .scaledToFit()
-            .foregroundStyle(.secondary)
-            .frame(width: 104, height: 104)
-            .accessibilityHidden(true)
-    }
-
-    private var name: some View {
-        NavigationLink {
-            NameView(store: store)
-        } label: {
-            if profile.name.isEmpty {
-                Label("أضف اسمك", systemImage: "plus")
-                    .foregroundStyle(Color.brand)
-            } else {
-                HStack(spacing: 8) {
-                    Text(profile.name)
-                    Image(systemName: "pencil")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
+            .toolbar {
+                if let cardPicture {
+                    ToolbarItem(placement: .primaryAction) {
+                        ShareLink(item: cardPicture,
+                                  preview: SharePreview("بطاقتي في «مدربي»", image: cardPicture)) {
+                            Label("شارك بطاقتك", systemImage: "square.and.arrow.up")
+                        }
+                    }
                 }
             }
-        }
-        .font(.title2.weight(.bold))
-        .buttonStyle(.plain)
-        .accessibilityLabel(profile.name.isEmpty ? "أضف اسمك" : "\(profile.name). عدّل اسمك")
-    }
-
-    private var plan: some View {
-        NavigationLink {
-            PlanEditor(store: store)
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "list.bullet.clipboard")
-                    .foregroundStyle(Color.brand)
-                    .accessibilityHidden(true)
-                Text("الخطة")
-                Spacer()
-                Text(planTitle)
-                    .foregroundStyle(.secondary)
-                Image(systemName: "chevron.forward")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
+            .onChange(of: viewModel.totals, initial: true, drawCard)
+            .onChange(of: viewModel.name, drawCard)
+            .alert("اسمك", isPresented: $viewModel.isNamePresented) {
+                TextField("اسمك", text: $viewModel.newName)
+                    .textContentType(.givenName)
+                Button("إلغاء", role: .cancel) {}
+                Button("حفظ", action: viewModel.saveName)
+            } message: {
+                Text("يظهر في بطاقتك.")
             }
-            .font(.body)
-            .padding()
-            .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("الخطة: \(planTitle). غيّر خطتك")
     }
 
-    private var planTitle: String { profile.plan?.title ?? String(localized: "لم تختر بعد") }
+    private var card: ProfileCard { ProfileCard(name: viewModel.name, totals: viewModel.totals) }
+
+    private var lines: some View {
+        VStack(spacing: 0) {
+            Button(action: viewModel.editName) {
+                SettingLine(title: "الاسم", value: viewModel.nameText, symbol: "pencil")
+            }
+            .accessibilityLabel("الاسم: \(viewModel.nameText)")
+            .accessibilityHint("غيّر اسمك")
+            Divider()
+            NavigationLink { PlanEditor(viewModel: viewModel) } label: {
+                SettingLine(title: "الخطة", value: viewModel.planText)
+            }
+            .accessibilityLabel("الخطة: \(viewModel.planText)")
+            .accessibilityHint("غيّر خطتك")
+            Divider()
+            NavigationLink { AccessibilityEditor() } label: {
+                SettingLine(title: "إعدادات الوصول")
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// Draws the card as a picture, always at the normal text size.
+    private func drawCard() {
+        guard viewModel.hasCardToShare else {
+            cardPicture = nil
+            return
+        }
+        let picture = card
+            .frame(width: 290)
+            .padding(24)
+            .background(.black)
+            .appEnvironment()
+            .environment(\.layoutDirection, Locale.appIsArabic ? .rightToLeft : .leftToRight)
+            .dynamicTypeSize(.large)
+        let renderer = ImageRenderer(content: picture)
+        renderer.scale = 3
+        cardPicture = renderer.uiImage.map(Image.init(uiImage:))
+    }
 }
 
-/// Two totals in one card.
-struct ProfileStats: View {
-    let totals: ProfileTotals
+/// One line of the profile: what it is, and its value now.
+private struct SettingLine: View {
+    let title: LocalizedStringKey
+    var value: String?
+    var symbol = "chevron.forward"
 
     var body: some View {
         AdaptiveStack {
-            stat(totals.workouts.arabic, "تمارين", spoken: totals.workouts.counted(.exercise))
-            Divider()
-            stat(totals.accuracy.map { "\($0.arabic)%" } ?? "—", "عدّات صحيحة",
-                 spoken: totals.accuracy.map { String(localized: "العدّات الصحيحة \($0.arabic) بالمئة") } ?? String(localized: "لا عدّات بعد"))
+            Text(title)
+                .font(.headline)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: 8) {
+                if let value {
+                    Text(value)
+                        .lineLimit(1)
+                }
+                Image(systemName: symbol)
+                    .font(.footnote.weight(.semibold))
+            }
+            .font(.body)
+            .foregroundStyle(.secondary)
         }
-        .padding()
-        .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
-    }
-
-    private func stat(_ value: String, _ label: LocalizedStringKey, spoken: String) -> some View {
-        VStack(spacing: 2) {
-            Text(value)
-                .font(.title3.weight(.bold))
-                .monospacedDigit()
-            Text(label)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(spoken)
+        .padding(.vertical, 16)
+        .contentShape(.rect)
     }
 }
 
 /// The plan screen opened from the profile. Saving goes back.
 private struct PlanEditor: View {
-    let store: DataStore
+    let viewModel: ProfileViewModel
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        PlanPickerView(current: store.profile.plan, hasUnfinishedWorkout: store.unfinishedSession != nil) { plan in
-            store.choose(plan)
+        PlanPickerView(current: viewModel.plan, hasUnfinishedWorkout: viewModel.hasUnfinishedWorkout) { plan in
+            viewModel.choosePlan(plan)
             dismiss()
         }
     }
 }
 
-#Preview("له اسم") {
+/// The same accessibility screen as in the first launch. It has its own back button.
+private struct AccessibilityEditor: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        AccessibilityView(viewModel: AccessibilityViewModel(onDone: { dismiss() }, onBack: { dismiss() }))
+            .toolbar(.hidden, for: .navigationBar, .tabBar)
+            .accessibilityAction(.escape) { dismiss() }
+    }
+}
+
+#Preview("لديه تمارين") {
     ProfileView(store: .preview(workout: TrainingViewModel.preview(.summary).progress)).appEnvironment()
 }
-#Preview("بدون اسم") { ProfileView(store: .emptyPreview).appEnvironment() }
-#Preview("الإحصائيات") {
-    ProfileStats(totals: ProfileTotals(workouts: 9, correctReps: 85, totalReps: 100)).padding().appEnvironment()
-}
+#Preview("قبل أول تمرين") { ProfileView(store: .preview()).appEnvironment() }
+#Preview("بلا اسم وبلا خطة") { ProfileView(store: .emptyPreview).appEnvironment() }
 #Preview("خط كبير جدًا") {
-    ProfileView(store: .preview()).appEnvironment().dynamicTypeSize(.accessibility3)
+    ProfileView(store: .preview(workout: TrainingViewModel.preview(.summary).progress))
+        .appEnvironment()
+        .dynamicTypeSize(.accessibility3)
 }

@@ -37,7 +37,7 @@ struct PausedView: View {
                 AppButton(title: "تابع التمرين", symbol: "play.fill", action: onResume)
                     .accessibilityHint("أو انقر نقرتين بإصبعين في أي مكان")
                 AppButton(title: "أعد المجموعة", symbol: "arrow.counterclockwise", kind: .secondary, action: onRestart)
-                Button("إنهاء التمرين", role: .destructive, action: onEnd)
+                Button("أنهِ التمرين", role: .destructive, action: onEnd)
                     .font(.headline)
                     .foregroundStyle(.red)
                     .padding(.vertical, 12)

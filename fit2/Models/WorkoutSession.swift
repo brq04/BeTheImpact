@@ -29,8 +29,6 @@ final class WorkoutSession {
 
     var plan: TrainingPlan { TrainingPlan(rawValue: planID) ?? .fullBody }
 
-    var positionText: String { plan.positionText(exerciseIndex: exerciseIndex, setNumber: setNumber) }
-
     var progress: WorkoutProgress {
         WorkoutProgress(exerciseIndex: exerciseIndex, setNumber: setNumber,
                         repsDone: repsDone, correctInSet: correctInSet,

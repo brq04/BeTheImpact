@@ -12,7 +12,7 @@ struct EndConfirmView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("هل تريد إيقاف التمرين الآن؟")
+                    Text("هل تريد إنهاء التمرين؟")
                         .font(.title2.weight(.bold))
                         .accessibilityAddTraits(.isHeader)
                     Text(message)

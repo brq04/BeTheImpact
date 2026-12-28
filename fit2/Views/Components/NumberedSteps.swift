@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// A short numbered list inside a card. VoiceOver reads each step in one stop.
+/// A short numbered list. Every step is white, and ends with a full stop so VoiceOver pauses after it.
 struct NumberedSteps: View {
     let steps: [String]
 
-    @ScaledMetric(relativeTo: .headline) private var circleSize: CGFloat = 30
+    @ScaledMetric(relativeTo: .title) private var numberWidth: CGFloat = 26
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -12,21 +12,19 @@ struct NumberedSteps: View {
                 if index > 0 {
                     Divider()
                 }
-                HStack(spacing: 14) {
+                HStack(alignment: .firstTextBaseline, spacing: 16) {
                     Text((index + 1).arabic)
-                        .font(.headline)
-                        .foregroundStyle(Color.brand)
-                        .frame(width: circleSize, height: circleSize)
-                        .background(Color.brand.opacity(0.18), in: .circle)
-                    Text(step)
-                        .font(.body)
+                        .font(.title.weight(.heavy))
+                        .frame(minWidth: numberWidth)
+                    Text(verbatim: step + ".")
+                        .font(.title3.weight(.semibold))
                     Spacer(minLength: 0)
                 }
-                .padding()
-                .accessibilityElement(children: .combine)
+                .padding(.vertical, 12)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("الخطوة \((index + 1).arabic): \(step).")
             }
         }
-        .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
     }
 }
 
@@ -34,4 +32,11 @@ struct NumberedSteps: View {
     NumberedSteps(steps: TrainingExercise.squat.steps)
         .padding()
         .appEnvironment()
+}
+
+#Preview("خط كبير جدًا") {
+    ScrollView { NumberedSteps(steps: TrainingExercise.squat.steps) }
+        .padding()
+        .appEnvironment()
+        .dynamicTypeSize(.accessibility3)
 }

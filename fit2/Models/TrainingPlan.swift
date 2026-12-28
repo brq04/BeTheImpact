@@ -12,7 +12,7 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .fullBody: String(localized: "الجسم كامل")
+        case .fullBody: String(localized: "كامل الجسم")
         case .lowerBody: String(localized: "الجزء السفلي")
         case .upperBody: String(localized: "الجزء العلوي")
         case .trial: String(localized: "تجربة")
@@ -38,12 +38,12 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
         }
     }
 
-    var muscles: [Muscle] {
+    /// The exercise whose picture stands for the whole plan.
+    var cover: TrainingExercise {
         switch self {
-        case .fullBody: [.quads, .glutes, .chest]
-        case .lowerBody: [.quads, .glutes, .hamstrings]
-        case .upperBody: [.shoulders, .upperBack, .biceps]
-        case .trial: [.quads, .glutes]
+        case .fullBody, .trial: .squat
+        case .lowerBody: .deadlift
+        case .upperBody: .row
         }
     }
 
@@ -57,17 +57,15 @@ enum TrainingPlan: String, CaseIterable, Codable, Identifiable {
 
     var minutes: Int { 15 }     // an estimate, not a goal
 
-    var sets: Int { exercises.reduce(0) { $0 + $1.sets } }
+    /// "نحو 15 دقيقة"
+    var durationText: String { String(localized: "نحو \(minutes.counted(.minute))") }
 
-    /// "حوالي 15 دقيقة · 3 تمارين"
-    var detail: String { String(localized: "حوالي \(minutes.counted(.minute)) · \(exercises.count.counted(.exercise))") }
+    /// "سكوات، تمرين الضغط، لانجز"
+    var exercisesText: String { exercises.map(\.name).joined(separator: Locale.appIsArabic ? "، " : ", ") }
 
-    /// "سكوات · تمرين الضغط · لانجز"
-    var exercisesText: String { exercises.map(\.name).joined(separator: " · ") }
-
-    /// "سكوات · المجموعة 2 من 3"
+    /// "سكوات، المجموعة 2 من 3"
     func positionText(exerciseIndex: Int, setNumber: Int) -> String {
         let exercise = exercises[min(exerciseIndex, exercises.count - 1)]
-        return String(localized: "\(exercise.name) · المجموعة \(setNumber.arabic) من \(exercise.sets.arabic)")
+        return String(localized: "\(exercise.name)، المجموعة \(setNumber.arabic) من \(exercise.sets.arabic)")
     }
 }

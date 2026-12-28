@@ -10,23 +10,38 @@ enum HomeState: CaseIterable {
 
 /// The screens Home can open.
 enum HomeRoute: Hashable {
-    case planPicker
+    case planPicker(TrainingPlan?)          // the plan the user tapped, already marked
     case plan
     case explanation(TrainingExercise)      // reading only
 }
 
 /// Everything the top card needs to draw itself.
 struct HomeCardContent {
-    let eyebrow: String
-    let isSuccess: Bool
+    let state: HomeState
+    var eyebrow: String?
+    let title: String
+    var shortTitle: String?         // without the name, when the name is too long for the card
+    var lines: [String] = []
+    var summary: WorkoutSummary?    // the big number
+    let buttonTitle: String
+    var picture: String?            // without one, the card shows the app's kettlebell
+}
+
+/// One line under the card: an exercise, or a plan when the user has none yet.
+struct HomeRow: Identifiable {
+    enum Status {
+        case upcoming
+        case here       // the user stopped in the middle of it
+        case done
+        case skipped
+    }
+
+    let id: String
     let title: String
     let detail: String
-    let buttonTitle: String
-    let buttonSymbol: String
-    let isPrimaryButton: Bool
-    var secondButtonTitle: String?
-    let exercisesDone: Int
-    let exercisesTotal: Int      // 0 hides the progress bar
+    let spokenDetail: String
+    let picture: ExercisePicture
+    var status: Status = .upcoming
 }
 
 @Observable
@@ -61,87 +76,130 @@ final class HomeViewModel {
     var card: HomeCardContent {
         switch state {
         case .noPlan:
-            HomeCardContent(eyebrow: String(localized: "لا خطة لديك بعد"), isSuccess: false, title: String(localized: "اختر خطتك"),
-                            detail: String(localized: "ثلاث خطط جاهزة. اختر ما يناسبك."),
-                            buttonTitle: String(localized: "اختر خطتك"), buttonSymbol: "plus",
-                            isPrimaryButton: true, exercisesDone: 0, exercisesTotal: 0)
+            HomeCardContent(state: state, title: String(localized: "اختر خطتك"),
+                            lines: [String(localized: "3 خطط جاهزة")],
+                            buttonTitle: String(localized: "اختر خطتك"),
+                            picture: TrainingExercise.shoulderPress.picture.end)
         case .ready:
-            HomeCardContent(eyebrow: String(localized: "تمرين اليوم"), isSuccess: false, title: plan.title, detail: plan.detail,
-                            buttonTitle: String(localized: "ابدأ التمرين"), buttonSymbol: "bolt.fill",
-                            isPrimaryButton: true, secondButtonTitle: isPlanNew ? nil : String(localized: "تمارين اليوم"),
-                            exercisesDone: 0, exercisesTotal: plan.exercises.count)
+            HomeCardContent(state: state, eyebrow: String(localized: "تمرين اليوم"), title: plan.title,
+                            lines: [plan.durationText, plan.equipment],
+                            buttonTitle: String(localized: "ابدأ التمرين"), picture: plan.exercises[0].picture.thumbnail)
         case .inProgress:
-            HomeCardContent(eyebrow: String(localized: "توقّفت في المنتصف"), isSuccess: false, title: plan.title,
-                            detail: store.unfinishedSession?.positionText ?? "",
-                            buttonTitle: String(localized: "استأنف التمرين"), buttonSymbol: "play.fill",
-                            isPrimaryButton: true, exercisesDone: store.unfinishedSession?.exerciseIndex ?? 0,
-                            exercisesTotal: plan.exercises.count)
+            HomeCardContent(state: state, eyebrow: String(localized: "توقّفت هنا"), title: currentExercise.name,
+                            lines: [String(localized: "المجموعة \(currentSet.arabic) من \(currentExercise.sets.arabic)")],
+                            buttonTitle: String(localized: "تابع التمرين"), picture: currentExercise.picture.thumbnail)
         case .done:
-            HomeCardContent(eyebrow: String(localized: "أنهيت تمرين اليوم"), isSuccess: true, title: String(localized: "أحسنت"),
-                            detail: String(localized: "استرح اليوم، أو كرّره إن أردت."),
-                            buttonTitle: String(localized: "كرّر التمرين"), buttonSymbol: "arrow.counterclockwise",
-                            isPrimaryButton: false, exercisesDone: plan.exercises.count,
-                            exercisesTotal: plan.exercises.count)
+            HomeCardContent(state: state, eyebrow: String(localized: "أنهيت تمرين اليوم"),
+                            title: wellDone, shortTitle: String(localized: "أحسنت"),
+                            lines: isPlanChangedToday ? [String(localized: "خطتك الآن:"), plan.title] : [],
+                            summary: isPlanChangedToday ? nil : store.sessionFinishedToday?.summary,
+                            buttonTitle: isPlanChangedToday
+                                ? String(localized: "ابدأ \(plan.title)")
+                                : String(localized: "كرّر التمرين"))
         }
     }
 
-    /// "3 تمارين" before starting, "1 من 3 تمارين" after.
-    var progressText: String {
-        let content = card
-        return content.exercisesDone == 0
-            ? content.exercisesTotal.counted(.exercise)
-            : String(localized: "\(content.exercisesDone.arabic) من \(content.exercisesTotal.counted(.exercise))")
+    private var wellDone: String {
+        let name = store.profile.name
+        return name.isEmpty ? String(localized: "أحسنت") : String(localized: "أحسنت، \(name)")
     }
 
-    // MARK: - Activity
-
-    var activity: TodayActivity {
-        let today = switch state {
-        case .inProgress: store.unfinishedSession?.summary
-        case .done: store.sessionFinishedToday?.summary
-        default: nil as WorkoutSummary?
-        }
-        return TodayActivity(sets: today?.setsDone ?? 0, setsGoal: plan.sets,
-                             calories: nil, caloriesGoal: 300,
-                             accuracy: today.flatMap { $0.totalReps > 0 ? $0.accuracy : nil })
+    /// The user finished today, then chose another plan. The button starts the new one, so the card says which.
+    private var isPlanChangedToday: Bool {
+        store.sessionFinishedToday.map { $0.plan != plan } ?? false
     }
 
-    var accuracyText: String { activity.accuracy.map { "\($0.arabic)%" } ?? "—" }
+    private var currentExercise: TrainingExercise {
+        plan.exercises[min(store.unfinishedSession?.exerciseIndex ?? 0, plan.exercises.count - 1)]
+    }
 
-    /// One sentence for VoiceOver.
-    var activitySummary: String {
-        var parts = [String(localized: "نشاطك اليوم"),
-                     String(localized: "المجموعات \(activity.sets.arabic) من \(activity.setsGoal.arabic)")]
-        if let calories = activity.calories {
-            parts.append(String(localized: "السعرات \(calories.arabic) من \(activity.caloriesGoal.arabic)"))
+    private var currentSet: Int { store.unfinishedSession?.setNumber ?? 1 }
+
+    // MARK: - Lines under the card
+
+    var rows: [HomeRow] {
+        switch state {
+        case .noPlan:
+            TrainingPlan.choices.map {
+                HomeRow(id: $0.id, title: $0.title, detail: $0.equipment, spokenDetail: $0.equipment, picture: $0.cover.picture)
+            }
+        case .ready:
+            plan.exercises.map(upcomingRow)
+        case .inProgress:
+            plan.exercises.enumerated().map { index, exercise in
+                guard let progress = store.unfinishedSession?.progress, index <= progress.exerciseIndex else {
+                    return upcomingRow(exercise)
+                }
+                return index < progress.exerciseIndex
+                    ? resultRow(exercise, of: WorkoutSummary(plan: plan, progress: progress))
+                    : hereRow(exercise, finishedSets: progress.finishedSetsText)
+            }
+        case .done:
+            if let summary = store.sessionFinishedToday?.summary, !isPlanChangedToday {
+                plan.exercises.map { resultRow($0, of: summary) }
+            } else {
+                plan.exercises.map(upcomingRow)
+            }
         }
-        if let accuracy = activity.accuracy {
-            parts.append(String(localized: "العدّات الصحيحة \(accuracy.arabic) بالمئة"))
+    }
+
+    private func upcomingRow(_ exercise: TrainingExercise) -> HomeRow {
+        HomeRow(id: exercise.id, title: exercise.name, detail: exercise.detail, spokenDetail: exercise.spokenDetail,
+                picture: exercise.picture)
+    }
+
+    private func hereRow(_ exercise: TrainingExercise, finishedSets: String?) -> HomeRow {
+        var row = upcomingRow(exercise)
+        if let finishedSets {
+            let text = String(localized: "\(finishedSets) من \(exercise.sets.arabic)")
+            row = HomeRow(id: exercise.id, title: exercise.name, detail: text, spokenDetail: text, picture: exercise.picture)
         }
-        return parts.joined(separator: Locale.appIsArabic ? "، " : ", ")
+        row.status = .here
+        return row
+    }
+
+    private func resultRow(_ exercise: TrainingExercise, of summary: WorkoutSummary) -> HomeRow {
+        guard let result = summary.results.first(where: { $0.id == exercise.id }), result.counted > 0 else {
+            var row = upcomingRow(exercise)
+            row.status = .skipped
+            return row
+        }
+        return HomeRow(id: exercise.id, title: exercise.name, detail: result.spokenScore, spokenDetail: result.spokenScore,
+                       picture: exercise.picture, status: .done)
     }
 
     // MARK: - Plan
 
     var todayPlan: TodayPlan {
         TodayPlan(plan: plan, exercises: plan.exercises.map {
-            PlanExercise(id: $0.id, name: $0.name, detail: $0.detail, picture: $0.picture, status: .upcoming)
+            PlanExercise(id: $0.id, name: $0.name, sets: $0.sets, reps: $0.target, picture: $0.picture, status: .upcoming)
         })
     }
 
     /// The first button of the plan: "التالي: شرح سكوات", or "ابدأ التمرين" when the user knows the exercise.
     var planButtonTitle: String {
         let first = plan.exercises[0]
-        return store.knownExerciseIDs.contains(first.id) ? String(localized: "ابدأ التمرين") : String(localized: "التالي: شرح \(first.name)")
+        return store.knownExerciseIDs.contains(first.id)
+            ? String(localized: "ابدأ التمرين")
+            : String(localized: "التالي: شرح \(first.name)")
     }
 
     // MARK: - Actions
 
     func cardButtonTapped() {
         switch state {
-        case .noPlan: path = [.planPicker]
+        case .noPlan: path = [.planPicker(nil)]
         case .ready, .done: if isPlanNew { openPlan() } else { startWorkout() }
         case .inProgress: startWorkout()
+        }
+    }
+
+    /// A line under the card: the explanation of that exercise, or that plan already marked.
+    func rowTapped(_ row: HomeRow) {
+        if state == .noPlan {
+            path = [.planPicker(TrainingPlan(rawValue: row.id))]
+        } else {
+            explain(exerciseID: row.id)
         }
     }
 
@@ -167,11 +225,18 @@ final class HomeViewModel {
         let workout = TrainingViewModel(plan: session?.plan ?? plan, progress: session?.progress ?? WorkoutProgress(),
                                         knownExerciseIDs: store.knownExerciseIDs)
         workout.onChange = { [store, unowned workout] in
+            let progress = workout.progress
+            // Skipping every exercise is not a workout: today starts again as if nothing happened.
+            if progress.isFinished && progress.sets.isEmpty {
+                if let started = session { store.delete(started) }
+                session = nil
+                return
+            }
             // Nothing is saved until the user has done something.
-            guard session != nil || workout.hasProgress else { return }
+            guard session != nil || progress.hasStarted else { return }
             let current = session ?? store.startSession(workout.plan)
             session = current
-            store.save(workout.progress, in: current)
+            store.save(progress, in: current)
         }
         self.workout = workout
         isWorkoutPresented = true

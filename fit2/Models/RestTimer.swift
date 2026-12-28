@@ -3,11 +3,13 @@ import Foundation
 /// The break between two sets.
 /// It follows the real time, so it stays right after a call or another app.
 struct RestTimer {
+    static let standard = 60        // seconds
+
     private(set) var total: Int
     private(set) var secondsLeft: Int
     private var endsAt: Date
 
-    init(total: Int = 60, now: Date = .now) {
+    init(total: Int = standard, now: Date = .now) {
         self.total = total
         secondsLeft = total
         endsAt = now.addingTimeInterval(Double(total))

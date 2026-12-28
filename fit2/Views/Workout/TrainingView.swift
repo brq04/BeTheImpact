@@ -10,6 +10,7 @@ struct TrainingView: View {
 
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
+    @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
 
     var body: some View {
         NavigationStack {
@@ -24,10 +25,12 @@ struct TrainingView: View {
             // The two VoiceOver gestures: a two-finger double tap pauses, and a two-finger "Z" goes back.
             .accessibilityAction(.magicTap, viewModel.togglePause)
             .accessibilityAction(.escape, goBack)
+            .onChange(of: isVoiceOverOn, initial: true) { viewModel.isVoiceOverOn = isVoiceOverOn }
             .onChange(of: viewModel.eventCount, initial: true, announce)
             .task(id: viewModel.eventCount) { await viewModel.clearFeedback() }
             .onChange(of: scenePhase, phaseChanged)
             .onChange(of: viewModel.state, initial: true, checkCamera)
+            .onChange(of: viewModel.state, closeIfNothingWasDone)
             .onChange(of: viewModel.keepsScreenOn, initial: true) {
                 UIApplication.shared.isIdleTimerDisabled = viewModel.keepsScreenOn
             }
@@ -87,6 +90,9 @@ struct TrainingView: View {
                 overCamera { countingSheet }
             }
             .overlay { ToneFrame(tone: viewModel.feedback.tone) }
+        case .paused where viewModel.isEndedEarly:
+            SummaryView(summary: viewModel.summary, headline: viewModel.summaryHeadline, isEndedEarly: true, onDone: onLeave)
+                .background(.black)
         case .paused:
             PausedView(detail: viewModel.positionText, repsDone: viewModel.repsDone, repsTarget: viewModel.repsTarget,
                        repsLabel: viewModel.repsLabel,
@@ -103,16 +109,11 @@ struct TrainingView: View {
                 .background(.black)
                 .task { await viewModel.runRestTimer() }
         case .skipped:
-            PlanView(today: viewModel.todayPlan, buttonTitle: viewModel.continueTitle, buttonSymbol: "play.fill",
+            PlanView(today: viewModel.todayPlan, buttonTitle: viewModel.continueTitle,
                      onReturn: viewModel.returnToSkipped, onStart: viewModel.continueAfterSkip)
                 .background(.black)
         case .summary:
-            SummaryView(summary: viewModel.summary, headline: viewModel.summaryHeadline,
-                        title: viewModel.summaryTitle, detail: viewModel.summaryDetail,
-                        footnote: viewModel.summaryFootnote,
-                        selectedFeeling: viewModel.feeling,
-                        onSelectFeeling: { viewModel.feeling = $0 },
-                        onDone: onFinish)
+            SummaryView(summary: viewModel.summary, headline: viewModel.summaryHeadline, onDone: onFinish)
                 .background(.black)
         }
     }
@@ -176,14 +177,29 @@ struct TrainingView: View {
         }
     }
 
-    /// VoiceOver's "Z". The finished workout has nothing to ask about.
+    /// VoiceOver's "Z". A result on the screen has nothing to ask about.
     private func goBack() {
-        if viewModel.state == .summary { onFinish() } else { closeTapped() }
+        if viewModel.state == .summary {
+            onFinish()
+        } else if viewModel.isEndedEarly {
+            onLeave()
+        } else {
+            closeTapped()
+        }
     }
 
+    /// Shows what is saved first. With no rep counted there is nothing to show, so it goes straight to Home.
     private func endWorkout() {
-        viewModel.dismissEndConfirm()
-        onLeave()
+        if viewModel.hasResults {
+            viewModel.endEarly()
+        } else {
+            viewModel.dismissEndConfirm()
+            onLeave()
+        }
+    }
+
+    private func closeIfNothingWasDone() {
+        if viewModel.isFinishedWithoutReps { onFinish() }
     }
 }
 

@@ -13,6 +13,7 @@ final class TrainingViewModel {
     private(set) var rest = RestTimer()
     private var clock: WorkoutClock
     private(set) var isRepeating = false    // the last rep was wrong
+    private(set) var isEndedEarly = false   // the user left, and sees what is saved
     private let knownExerciseIDs: Set<String>
     var isEndConfirmPresented = false
 
@@ -24,6 +25,7 @@ final class TrainingViewModel {
     var isWatchConnected = false
     var isVoiceAvailable = false
     var isMuted = false
+    var isVoiceOverOn = false       // follows the phone, see `announcement`
 
     /// Called whenever there is something new to save.
     var onChange: () -> Void = {}
@@ -85,15 +87,20 @@ final class TrainingViewModel {
     /// `false` when there is nothing to save, so the workout closes without a question.
     var hasProgress: Bool { progress.hasStarted }
 
-    var summary: WorkoutSummary { WorkoutSummary(plan: plan, progress: progress) }
-
-    var feeling: Feeling? {
-        get { record.feeling }
-        set {
-            record.feeling = newValue
-            onChange()
+    /// The results until now. A set the user stopped in the middle counts too.
+    var summary: WorkoutSummary {
+        var progress = progress
+        if progress.exerciseIndex < exercises.count, !progress.isFinished {
+            progress.saveSet(of: exercises[progress.exerciseIndex])
         }
+        return WorkoutSummary(plan: plan, progress: progress)
     }
+
+    /// Something was counted, so there is a result to show. The first try in the onboarding has its own ending.
+    var hasResults: Bool { plan != .trial && summary.totalReps > 0 }
+
+    /// The user skipped every exercise, so the workout closes without a summary.
+    var isFinishedWithoutReps: Bool { state == .summary && summary.totalReps == 0 }
 
     // MARK: - What the camera and the screen need to know
 
@@ -182,6 +189,7 @@ final class TrainingViewModel {
     }
 
     func resume() {
+        guard !isEndedEarly else { return }
         if isSetComplete { finishSet() } else { show(.counting) }
     }
 
@@ -254,9 +262,18 @@ final class TrainingViewModel {
 
     // MARK: - Skip and end
 
-    func close() { isEndConfirmPresented = true }
+    func close() {
+        if !isEndedEarly { isEndConfirmPresented = true }
+    }
 
     func dismissEndConfirm() { isEndConfirmPresented = false }
+
+    /// Stops the camera and the counting, saves, and shows what the user did.
+    func endEarly() {
+        isEndConfirmPresented = false
+        isEndedEarly = true
+        pause()
+    }
 
     func skipExercise() {
         isEndConfirmPresented = false

@@ -1,6 +1,7 @@
 import SwiftUI
 
 /// A round workout control with a short caption under it.
+/// The main one is white: orange would sit next to the green of a correct rep.
 struct ControlButton: View {
     let title: LocalizedStringKey        // read by VoiceOver
     let caption: LocalizedStringKey      // short visible word
@@ -22,11 +23,10 @@ struct ControlButton: View {
                     .font(isPrimary ? .title : .title3)
                     .foregroundStyle(isPrimary ? Color.black : Color.white)
                     .frame(width: size, height: size)
-                    .background(isPrimary ? AnyShapeStyle(Color.brand) : AnyShapeStyle(.ultraThinMaterial),
+                    .background(isPrimary ? AnyShapeStyle(Color.white) : AnyShapeStyle(.ultraThinMaterial),
                                 in: .circle)
                 Text(caption)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .font(.callout.weight(.semibold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
             }

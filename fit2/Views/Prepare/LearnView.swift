@@ -5,47 +5,37 @@ struct LearnView: View {
     let exercise: TrainingExercise
     var onStart: (() -> Void)?      // nil when opened only to read
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         ScrollView {
-            VStack(spacing: 16) {
-                muscleNames
-                ExercisePoses(picture: exercise.picture)
+            VStack(alignment: .leading, spacing: 16) {
+                if !dynamicTypeSize.isAccessibilitySize {
+                    ExercisePoses(picture: exercise.picture)
+                }
+                header
                 NumberedSteps(steps: exercise.steps)
             }
             .padding()
         }
-        .navigationTitle(exercise.name)
-        .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
             if let onStart {
-                AppButton(title: "فهمت، ابدأ التمرين", action: onStart)
+                AppButton(title: "ابدأ \(exercise.name)", action: onStart)
                     .padding()
             }
         }
     }
 
-    private var muscleNames: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) { chips }
-            VStack(alignment: .leading, spacing: 8) { chips }
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(exercise.name)
+                .font(.title.weight(.heavy))
+                .accessibilityAddTraits(.isHeader)
+            Text(exercise.musclesText)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .accessibilityLabel("العضلات: \(exercise.musclesText).")
         }
-        .font(.footnote.weight(.semibold))
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("العضلات العاملة: \(exercise.musclesText)، و\(exercise.supportText)")
-    }
-
-    @ViewBuilder
-    private var chips: some View {
-        Text(exercise.musclesText)
-            .foregroundStyle(.black)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(Color.brand, in: .capsule)
-        Text(exercise.supportText)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(Color(.secondaryFill), in: .capsule)
     }
 }
 
@@ -55,7 +45,7 @@ struct LearnView: View {
 }
 
 #Preview("للقراءة فقط") {
-    NavigationStack { LearnView(exercise: .shoulderPress) }
+    NavigationStack { LearnView(exercise: .deadlift) }
         .appEnvironment()
 }
 
