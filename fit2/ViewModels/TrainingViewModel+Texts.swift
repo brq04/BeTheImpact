@@ -180,7 +180,9 @@ extension TrainingViewModel {
     /// The team's coach speaks the position, the numbers and "I see you again".
     private var isSaidByCoach: Bool {
         switch state {
-        case .positioning, .counted, .lostFrame: true
+        // تعديل: شلنا .counted من هنا، عشان رقم التكرار ينقال من رقم الشاشة (repsDone)
+        // مو من عدّاد المحرك. كذا الصوت والشاشة والساعة دايماً نفس الرقم.
+        case .positioning, .lostFrame: true
         case .counting: previousState == .positioning || previousState == .lostFrame
         default: false
         }

@@ -261,9 +261,10 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
             }
         }
 
-        if state.reps > lastReps, visible {
-            speak(numberPhrase(state.reps), priority: 1)
-        }
+        // تعديل: الصوت ما يقول رقم المحرك هنا، لأن عدّاد المحرك ما يرجع صفر بين المجموعات
+        // (كان يقول "ثلاثة عشر" في أول تكرار من المجموعة الثانية).
+        // الرقم صار ينقال من رقم الشاشة (repsDone) في TrainingViewModel+Texts،
+        // فالصوت والشاشة والساعة كلهم يقولون نفس الرقم.
         lastReps = state.reps
     }
 
