@@ -45,6 +45,9 @@ final class WorkoutDetector: ObservableObject {
     private func attach(_ viewModel: TrainingViewModel) {
         self.viewModel = viewModel
         viewModel.isVoiceAvailable = camera.voiceAvailable
+        // "Restart the guide": say the explanation again at once
+        viewModel.onGuideRestart = { [weak self] in self?.replayGuide() }
+        viewModel.onSkipExplanation = { [weak self] in self?.camera.skipIntro() }
         cancellables.removeAll()
 
         // Every frame
@@ -88,6 +91,13 @@ final class WorkoutDetector: ObservableObject {
         wasPositioning = isPositioning
 
         trackBody(viewModel)
+        syncExplanation(viewModel)
+    }
+
+    /// The skip button shows only while the recorded explanation plays.
+    private func syncExplanation(_ viewModel: TrainingViewModel) {
+        let isBusy = viewModel.state == .positioning && camera.isIntroBusy
+        if viewModel.isExplaining != isBusy { viewModel.isExplaining = isBusy }
     }
 
     /// Without VoiceOver nobody reads the screen changes, so the coach's voice says them.
@@ -116,6 +126,14 @@ final class WorkoutDetector: ObservableObject {
             muteAfter = nil
             camera.setMuted(true, stopSpeech: false)     // a line of the rest screen may be speaking now
         }
+    }
+
+    /// The user pressed "Restart the guide". The explanation plays again, then the position guide starts from the beginning.
+    private func replayGuide() {
+        guard viewModel?.state == .positioning else { return }
+        ignoreEventsUntil = Date().addingTimeInterval(0.6)
+        wasPositioning = true       // the screen is already on the guide, so `tick` must not start it a second time
+        camera.replayIntro()
     }
 
     /// The screen opens the camera step: choose the exercise and guide from the beginning.

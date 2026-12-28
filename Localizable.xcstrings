@@ -2225,6 +2225,16 @@
         }
       }
     },
+    "تخطّي الشرح" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skip explanation"
+          }
+        }
+      }
+    },
     "تخطّيت %@" : {
       "localizations" : {
         "en" : {

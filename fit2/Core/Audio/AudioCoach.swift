@@ -126,6 +126,12 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
 
     // MARK: شرح التمرين (الصوت المسجّل)
 
+    /// True while the recorded explanation plays, and during the quiet moment after it.
+    var isIntroBusy: Bool { introPlayer.isBusy }
+
+    /// The user skips the explanation: the position guide starts at once.
+    func skipIntro() { introPlayer.stop() }
+
     /// زر الإعادة: يشغّل الشرح مرة ثانية، وبعدها يبدأ ضبط الوضع من جديد.
     func replayIntro() {
         guard let exercise = currentExercise else { return }
