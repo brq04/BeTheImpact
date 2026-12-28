@@ -1,26 +1,18 @@
-import AVFoundation
+import SwiftUI
+import Combine
 import UIKit
+import CoreImage
+import CoreText
+@preconcurrency import CoreML
+@preconcurrency import Vision
+@preconcurrency import AVFoundation
 
-/// Speaks short instructions with the system voice.
-protocol MachineSpeaking {
-    var isSpeaking: Bool { get }
-    func speak(_ text: String)
-    /// A short alert: through VoiceOver when it is on, so two voices never talk over each other.
-    func announce(_ text: String)
-    func stop()
-}
-
-final class MachineSpeaker: MachineSpeaking {
-    static let shared = MachineSpeaker()
-
+@MainActor
+final class Speaker {
+    static let shared = Speaker()
     private let synthesizer = AVSpeechSynthesizer()
 
     private init() {
-        Self.configureAudioSession()
-    }
-
-    /// Plays over silent mode and lowers other apps' audio. Shared with the recorded voices.
-    static func configureAudioSession() {
         try? AVAudioSession.sharedInstance().setCategory(.playback, options: .duckOthers)
     }
 
@@ -30,9 +22,12 @@ final class MachineSpeaker: MachineSpeaking {
         synthesizer.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AVSpeechSynthesisVoice(language: "ar-SA")
+        // يمشي مع سرعة وصوت VoiceOver اللي اختاره الشخص
+        utterance.prefersAssistiveTechnologySettings = true
         synthesizer.speak(utterance)
     }
 
+    /// تنبيه قصير: عن طريق VoiceOver إذا كان شغال، عشان ما يتداخل صوتين
     func announce(_ text: String) {
         if UIAccessibility.isVoiceOverRunning {
             UIAccessibility.post(notification: .announcement, argument: text)
@@ -41,7 +36,5 @@ final class MachineSpeaker: MachineSpeaking {
         }
     }
 
-    func stop() {
-        synthesizer.stopSpeaking(at: .immediate)
-    }
+    func stop() { synthesizer.stopSpeaking(at: .immediate) }
 }

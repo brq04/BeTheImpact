@@ -1,36 +1,48 @@
 import SwiftUI
 
 /// Entry point of the gym machines feature. Put it inside a tab.
+/// Works offline: the model is inside the app, and no picture leaves the phone.
 struct MachineFlowView: View {
-    @State private var viewModel: MachineFlowViewModel
+    private enum Screen { case home, camera, machine }
 
-    init(viewModel: MachineFlowViewModel = MachineFlowViewModel()) {
-        _viewModel = State(initialValue: viewModel)
-    }
+    @State private var screen = Screen.home
+    @State private var machine: Machine?
+    @State private var certainty = GymCertainty.plate
+
+    init() { _ = GymAppFont.register }
 
     var body: some View {
         ZStack {
-            MachineTheme.ink.ignoresSafeArea()
-            switch viewModel.screen {
+            Color.ink.ignoresSafeArea()
+            switch screen {
             case .home:
-                MachineHomeView(viewModel: viewModel.home)
+                GymHomeView(openCamera: { open(.camera) })
             case .camera:
-                if let capture = viewModel.capture {
-                    MachineCaptureView(viewModel: capture)
-                }
-            case .detail:
-                if let detail = viewModel.detail {
-                    MachineDetailView(viewModel: detail)
+                CaptureView(close: { open(.home) }, found: { result, sure in
+                    machine = result
+                    certainty = sure
+                    open(.machine)
+                })
+            case .machine:
+                if let machine {
+                    MachineView(machine: machine, certainty: certainty,
+                                back: { open(.home) }, openCamera: { open(.camera) })
                 }
             }
         }
         .foregroundStyle(.white)
+        .environment(\.layoutDirection, .rightToLeft)
+        .preferredColorScheme(.dark)
         // The camera and the explanation use the whole screen.
-        .toolbar(viewModel.isHome ? .automatic : .hidden, for: .tabBar)
+        .toolbar(screen == .home ? .automatic : .hidden, for: .tabBar)
+    }
+
+    private func open(_ next: Screen) {
+        Speaker.shared.stop()
+        screen = next
     }
 }
 
 #Preview {
     MachineFlowView()
-        .appEnvironment()
 }
