@@ -25,10 +25,9 @@ struct ExercisePoses: View {
 
     /// Both pictures of an exercise have the same scale in Assets, so the person keeps the same size.
     private func pose(_ name: String) -> some View {
-        Image(name)
-            .resizable()
+        ExerciseImage(name: name)
             .scaledToFit()
-            .frame(maxHeight: isWide ? 110 : 210)
+            .frame(height: isWide ? 110 : 210, alignment: .bottom)
     }
 }
 

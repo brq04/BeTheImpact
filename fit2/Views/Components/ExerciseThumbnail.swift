@@ -10,8 +10,7 @@ struct ExerciseThumbnail: View {
     var body: some View {
         StudioBackground()
             .overlay(alignment: isTall ? .top : .center) {
-                Image(picture.thumbnail)
-                    .resizable()
+                ExerciseImage(name: picture.thumbnail)
                     .aspectRatio(contentMode: isTall ? .fill : .fit)
                     .padding(.horizontal, isTall ? 22 : 4)
                     .padding(.top, 6)

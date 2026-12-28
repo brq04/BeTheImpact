@@ -12,7 +12,7 @@ enum HomeState: CaseIterable {
 enum HomeRoute: Hashable {
     case planPicker(TrainingPlan?)          // the plan the user tapped, already marked
     case plan
-    case explanation(TrainingExercise)      // reading only
+    case explanation(TrainingExercise)
 }
 
 /// Everything the top card needs to draw itself.
@@ -220,10 +220,12 @@ final class HomeViewModel {
     }
 
     /// Starts a new workout, or continues the unfinished one.
-    func startWorkout() {
+    /// The explanation the user has just read does not open again.
+    func startWorkout(afterReading exercise: TrainingExercise? = nil) {
         var session = store.unfinishedSession
+        let known = store.knownExerciseIDs.union([exercise?.id].compactMap { $0 })
         let workout = TrainingViewModel(plan: session?.plan ?? plan, progress: session?.progress ?? WorkoutProgress(),
-                                        knownExerciseIDs: store.knownExerciseIDs)
+                                        knownExerciseIDs: known)
         workout.onChange = { [store, unowned workout] in
             let progress = workout.progress
             // Skipping every exercise is not a workout: today starts again as if nothing happened.
