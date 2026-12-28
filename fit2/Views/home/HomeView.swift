@@ -41,7 +41,7 @@ struct HomeView: View {
     private func screen(for route: HomeRoute) -> some View {
         switch route {
         case .planPicker(let plan):
-            PlanPickerView(selection: plan ?? .fullBody, onSave: viewModel.choosePlan)
+            PlanPickerView(store: viewModel.store, selection: plan, onSave: viewModel.choosePlan)
         case .plan:
             PlanView(today: viewModel.todayPlan, buttonTitle: viewModel.planButtonTitle,
                      onExplain: { viewModel.explain(exerciseID: $0) },

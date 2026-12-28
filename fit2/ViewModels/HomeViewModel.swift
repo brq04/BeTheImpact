@@ -53,20 +53,20 @@ final class HomeViewModel {
     /// The workout on the screen.
     private(set) var workout: TrainingViewModel?
 
-    private let store: DataStore
+    let store: DataStore
 
     init(store: DataStore) {
         self.store = store
     }
 
     var state: HomeState {
-        if store.profile.plan == nil { return .noPlan }
+        if store.currentPlan == nil { return .noPlan }
         if store.unfinishedSession != nil { return .inProgress }
         if store.sessionFinishedToday != nil { return .done }
         return .ready
     }
 
-    var plan: TrainingPlan { store.profile.plan ?? .fullBody }
+    var plan: TrainingPlan { store.currentPlan ?? .fullBody }
 
     /// The user has not trained any of its exercises yet, so today's list opens before the workout.
     private var isPlanNew: Bool { store.knownExerciseIDs.isDisjoint(with: plan.exercises.map(\.id)) }
@@ -77,7 +77,7 @@ final class HomeViewModel {
         switch state {
         case .noPlan:
             HomeCardContent(state: state, title: String(localized: "اختر خطتك"),
-                            lines: [String(localized: "3 خطط جاهزة")],
+                            lines: [String(localized: "3 خطط جاهزة"), String(localized: "أو أنشئ خطتك")],
                             buttonTitle: String(localized: "اختر خطتك"),
                             picture: TrainingExercise.shoulderPress.picture.end)
         case .ready:
@@ -106,7 +106,7 @@ final class HomeViewModel {
 
     /// The user finished today, then chose another plan. The button starts the new one, so the card says which.
     private var isPlanChangedToday: Bool {
-        store.sessionFinishedToday.map { $0.plan != plan } ?? false
+        store.sessionFinishedToday.map { $0.plan.id != plan.id || $0.plan.exercises != plan.exercises } ?? false
     }
 
     private var currentExercise: TrainingExercise {
@@ -120,7 +120,7 @@ final class HomeViewModel {
     var rows: [HomeRow] {
         switch state {
         case .noPlan:
-            TrainingPlan.choices.map {
+            store.plans.map {
                 HomeRow(id: $0.id, title: $0.title, detail: $0.equipment, spokenDetail: $0.equipment, picture: $0.cover.picture)
             }
         case .ready:
@@ -197,7 +197,7 @@ final class HomeViewModel {
     /// A line under the card: the explanation of that exercise, or that plan already marked.
     func rowTapped(_ row: HomeRow) {
         if state == .noPlan {
-            path = [.planPicker(TrainingPlan(rawValue: row.id))]
+            path = [.planPicker(store.plan(withID: row.id))]
         } else {
             explain(exerciseID: row.id)
         }

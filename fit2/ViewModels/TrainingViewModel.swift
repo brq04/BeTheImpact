@@ -33,6 +33,9 @@ final class TrainingViewModel {
     /// Called when the camera should guide the user from the beginning.
     /// A workout that opens in `.positioning` does not call it: the camera guides as soon as it appears.
     var onGuideStart: () -> Void = {}
+    var onGuideRestart: () -> Void = {}     // the camera says the explanation again
+    var isExplaining = false                // the recorded explanation is playing
+    var onSkipExplanation: () -> Void = {}
 
     /// Starts from `progress`: a new workout, or one the user left earlier.
     /// The exercises in `knownExerciseIDs` go straight to the camera, without their explanation.
@@ -181,6 +184,19 @@ final class TrainingViewModel {
         instruction = CoachText.intro
         show(.positioning)
         onGuideStart()
+    }
+
+    /// "Restart the guide": the sentence and the voice begin again, and the camera guides from the start.
+    func restartGuide() {
+        instruction = CoachText.intro
+        show(.positioning)
+        onGuideRestart()
+    }
+
+    /// "Skip explanation": the voice stops and the position guide starts at once.
+    func skipExplanation() {
+        isExplaining = false
+        onSkipExplanation()
     }
 
     func pause() {

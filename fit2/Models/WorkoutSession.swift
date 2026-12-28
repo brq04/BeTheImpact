@@ -5,6 +5,8 @@ import SwiftData
 @Model
 final class WorkoutSession {
     var planID: String
+    var planName: String?                // only for a plan the user made
+    var planExerciseIDs: [String]?       // ...so the workout survives if the plan is deleted
     var startedAt: Date = Date.now
     var updatedAt: Date = Date.now
     var finishedAt: Date?       // nil while the user can still continue it
@@ -24,10 +26,20 @@ final class WorkoutSession {
     var sets: [SetLog] = []
 
     init(plan: TrainingPlan) {
-        planID = plan.rawValue
+        planID = plan.id
+        if plan.isCustom {
+            planName = plan.title
+            planExerciseIDs = plan.exercises.map(\.id)
+        }
     }
 
-    var plan: TrainingPlan { TrainingPlan(rawValue: planID) ?? .fullBody }
+    var plan: TrainingPlan {
+        if let ready = TrainingPlan.allCases.first(where: { $0.id == planID }) { return ready }
+        if let planName, let planExerciseIDs {
+            return .custom(id: planID, name: planName, exercises: planExerciseIDs.compactMap(TrainingExercise.with(id:)))
+        }
+        return .fullBody
+    }
 
     var progress: WorkoutProgress {
         WorkoutProgress(exerciseIndex: exerciseIndex, setNumber: setNumber,

@@ -8,7 +8,7 @@ final class ProfileViewModel {
     var isNamePresented = false
     var newName = ""
 
-    private let store: DataStore
+    let store: DataStore       // the plan screen needs it for the plans the user made
 
     init(store: DataStore) {
         self.store = store
@@ -35,11 +35,8 @@ final class ProfileViewModel {
 
     // MARK: - Plan
 
-    var plan: TrainingPlan? { store.profile.plan }
+    var plan: TrainingPlan? { store.currentPlan }
     var planText: String { plan?.title ?? String(localized: "اختر خطتك") }
-
-    /// Changing the plan drops it, so the screen asks first.
-    var hasUnfinishedWorkout: Bool { store.unfinishedSession != nil }
 
     func choosePlan(_ plan: TrainingPlan) { store.choose(plan) }
 }

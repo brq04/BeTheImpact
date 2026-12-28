@@ -30,10 +30,10 @@ struct ProfileViewModelTests {
 
     @Test func changingThePlanAsksOnlyWhenAWorkoutIsUnfinished() {
         let profile = ProfileViewModel(store: .preview(workout: TrainingViewModel.preview(.paused).progress))
-        #expect(profile.hasUnfinishedWorkout)
+        #expect(profile.store.unfinishedSession != nil)
 
         profile.choosePlan(.upperBody)
         #expect(profile.plan == .upperBody)
-        #expect(!profile.hasUnfinishedWorkout)
+        #expect(profile.store.unfinishedSession == nil)
     }
 }

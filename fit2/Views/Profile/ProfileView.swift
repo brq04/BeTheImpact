@@ -118,7 +118,7 @@ private struct PlanEditor: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        PlanPickerView(current: viewModel.plan, hasUnfinishedWorkout: viewModel.hasUnfinishedWorkout) { plan in
+        PlanPickerView(store: viewModel.store) { plan in
             viewModel.choosePlan(plan)
             dismiss()
         }

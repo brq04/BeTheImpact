@@ -9,6 +9,8 @@ struct GuideSheet: View {
     let isLost: Bool
     let onRestartGuide: () -> Void
     let onPause: () -> Void
+    var isExplaining = false
+    var onSkipExplanation: () -> Void = {}
 
     @ScaledMetric(relativeTo: .largeTitle) private var scaledSize: CGFloat = 132
     private var symbolSize: CGFloat { min(scaledSize, 180) }
@@ -53,6 +55,9 @@ struct GuideSheet: View {
             if isLost {
                 AppButton(title: "أوقف مؤقتًا", symbol: "pause.fill", kind: .secondary, action: onPause)
             } else {
+                if isExplaining {
+                    AppButton(title: "تخطّي الشرح", symbol: "forward.fill", action: onSkipExplanation)
+                }
                 AppButton(title: "أعد التوجيه", symbol: "arrow.counterclockwise", kind: .secondary, action: onRestartGuide)
             }
         }
@@ -63,16 +68,18 @@ struct GuideSheet: View {
 
 #Preview("التوجيه") { GuideSheet.preview("تحرك خطوة صغيرة إلى يمينك.") }
 #Preview("أول جملة") { GuideSheet.preview(CoachText.intro) }
+#Preview("الشرح شغّال") { GuideSheet.preview(CoachText.intro, isExplaining: true) }
 #Preview("خارج الإطار") { GuideSheet.preview("ابتعد خطوة إلى الخلف.", isLost: true) }
 #Preview("خط كبير جدًا") {
     ScrollView { GuideSheet.preview("اقترب خطوة إلى الأمام.") }.dynamicTypeSize(.accessibility3)
 }
 
 private extension GuideSheet {
-    static func preview(_ instruction: String, isLost: Bool = false) -> some View {
+    static func preview(_ instruction: String, isLost: Bool = false, isExplaining: Bool = false) -> some View {
         let viewModel = TrainingViewModel.preview(isLost ? .lostFrame : .positioning)
         return GuideSheet(instruction: instruction, symbol: CoachText.symbol(for: instruction),
-                          note: viewModel.guideNote, isLost: isLost, onRestartGuide: {}, onPause: {})
+                          note: viewModel.guideNote, isLost: isLost, onRestartGuide: {}, onPause: {},
+                          isExplaining: isExplaining)
             .padding(8)
             .appEnvironment()
     }

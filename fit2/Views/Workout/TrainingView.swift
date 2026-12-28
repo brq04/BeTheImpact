@@ -121,7 +121,8 @@ struct TrainingView: View {
     private var guideSheet: some View {
         GuideSheet(instruction: viewModel.instruction, symbol: viewModel.guideSymbol,
                    note: viewModel.guideNote, isLost: viewModel.isLost,
-                   onRestartGuide: viewModel.startPositioning, onPause: viewModel.pause)
+                   onRestartGuide: viewModel.restartGuide, onPause: viewModel.pause,
+                   isExplaining: viewModel.isExplaining, onSkipExplanation: viewModel.skipExplanation)
     }
 
     private var countingSheet: some View {

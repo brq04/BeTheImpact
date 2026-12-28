@@ -74,6 +74,10 @@ final class PoseCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
 
     func say(_ text: String, priority: Int = 2) { coach.say(text, priority: priority) }
 
+    var isIntroBusy: Bool { coach.isIntroBusy }
+
+    func skipIntro() { coach.skipIntro() }
+
     /// زر الإعادة: يشغّل الشرح مرة ثانية، وبعدها يبدأ ضبط الوضع من جديد.
     func replayIntro() {
         coach.replayIntro()

@@ -3,7 +3,7 @@ import WidgetKit
 extension DataStore {
     var todaySnapshot: TodaySnapshot {
         let finished = sessionFinishedToday
-        return TodaySnapshot(duration: profile.plan.map { $0.minutes.counted(.minute) },
+        return TodaySnapshot(duration: currentPlan.map { $0.minutes.counted(.minute) },
                              finishedAt: finished?.finishedAt,
                              result: finished.map { $0.summary.correctReps.counted(.correctRep) })
     }
