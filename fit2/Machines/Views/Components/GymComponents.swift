@@ -73,7 +73,8 @@ struct MachineImage: View {
 
     var body: some View {
         ZStack {
-            Color.studio
+            RadialGradient(colors: [Color(white: 0.96), Color.studio, Color(white: 0.84)],
+                           center: .center, startRadius: 10, endRadius: 260)
             Image(name)
                 .resizable()
                 .scaledToFit()

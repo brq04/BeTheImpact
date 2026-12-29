@@ -18,9 +18,6 @@ struct GymHomeView: View {
                         .font(.appTitle)
                         .accessibilityAddTraits(.isHeader)
                     Spacer()
-                    CircleButton(icon: "speaker.wave.2.fill", label: "اسمع شرح الشاشة") {
-                        Speaker.shared.speak(String(localized: "أنت في شاشة أجهزة النادي. اضغط اعرف الجهاز، ووجّه الجوال على اللوحة اللي مكتوب عليها اسم الجهاز، وغالبا تكون على عمود الأوزان. أول ما أقراها، أقول لك اسمه وطريقة استخدامه. وقف مكانك وأنت توجّه الجوال، ولا تمشي."))
-                    }
                 }
                 MachineSketch()
                     .frame(maxWidth: .infinity)

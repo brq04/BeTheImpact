@@ -43,9 +43,8 @@ struct CaptureView: View {
             HStack {
                 CircleButton(icon: "xmark", label: "إغلاق", action: close)
                 Spacer()
-                CircleButton(icon: "speaker.wave.2.fill", label: "اسمع شرح الشاشة") {
-                    Speaker.shared.speak(String(localized: "وقف مكانك، وارفع الجوال بالطول قدام صدرك ولفّه ببطء. أول ما أقرا اسم الجهاز المكتوب عليه، أقول لك. غالبا تلقاه على عمود الأوزان. إذا ما فيه اسم، اضغط وسط الشاشة وأخمّن لك، بس ما أكون متأكد."))
-                }
+                Color.clear.frame(width: 56, height: 56)   // يخلي العنوان في النص
+                    .accessibilityHidden(true)
             }
 
             Text(detector.hint)
