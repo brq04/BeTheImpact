@@ -57,14 +57,13 @@ struct MachineDetailView: View {
             HStack(spacing: 10) {
                 MachineCircleButton(icon: "chevron.backward", label: "رجوع", action: viewModel.backTapped)
                 Spacer()
-                MachineCircleButton(icon: "figure.arms.open", label: "اسمع شرح الشاشة",
-                                    action: viewModel.screenHelpTapped)
                 MachineCircleButton(icon: "camera.fill", label: "صوّر جهاز ثاني",
                                     action: viewModel.openCameraTapped)
             }
-            MachineSilhouetteView()
+            machinePhoto
                 .frame(maxWidth: .infinity)
-                .frame(height: 130)
+                .frame(height: 240)
+                .accessibilityHidden(true)
             Label("تعرّفت عليه", systemImage: "checkmark")
                 .font(.footnote.bold())
                 .padding(.horizontal, 14)
@@ -75,6 +74,22 @@ struct MachineDetailView: View {
         .padding(.top, 12)
         .padding(.bottom, 20)
         .background(MachineHeroBackground())
+    }
+
+    /// صورة الجهاز في بطاقة رمادية ناعمة، والأبيض يذوب فيها
+    private var machinePhoto: some View {
+        let name = "machine-" + machine.key.replacingOccurrences(of: " ", with: "-")
+        return ZStack {
+            RadialGradient(colors: [Color(white: 0.97), Color(white: 0.86)],
+                           center: .center, startRadius: 10, endRadius: 260)
+            Image(name)
+                .resizable()
+                .scaledToFit()
+                .blendMode(.multiply)
+                .padding(16)
+        }
+        .compositingGroup()
+        .clipShape(RoundedRectangle(cornerRadius: 24))
     }
 
     private var facts: some View {

@@ -18,8 +18,8 @@ struct MachineCaptureView: View {
                     .foregroundStyle(MachineTheme.softText)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
-                MachineCircleButton(icon: "figure.arms.open", label: "اسمع شرح الشاشة",
-                                    action: viewModel.screenHelpTapped)
+                Color.clear.frame(width: 48, height: 48)   // يخلي العنوان في النص
+                    .accessibilityHidden(true)
             }
 
             Label(viewModel.hint, systemImage: "speaker.wave.2.fill")

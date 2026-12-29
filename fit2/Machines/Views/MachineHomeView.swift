@@ -13,8 +13,6 @@ struct MachineHomeView: View {
                             .font(.largeTitle.bold())
                             .accessibilityAddTraits(.isHeader)
                         Spacer()
-                        MachineCircleButton(icon: "figure.arms.open", label: "اسمع شرح الشاشة",
-                                            action: viewModel.screenHelpTapped)
                     }
                     MachineSilhouetteView()
                         .frame(height: 170)
