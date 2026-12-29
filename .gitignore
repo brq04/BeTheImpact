@@ -1,0 +1,8 @@
+# Xcode — إعدادات شخصية لكل مستخدم (ما ترتفع)
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+# macOS
+.DS_Store

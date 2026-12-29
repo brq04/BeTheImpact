@@ -1,0 +1,22 @@
+import Foundation
+import SwiftData
+
+/// The user. There is only one, and it stays on the device.
+@Model
+final class UserProfile {
+    var name: String = ""
+    var planID: String?         // nil until the user picks a plan
+    var joinedAt: Date = Date.now
+
+    init(name: String = "", plan: TrainingPlan? = nil) {
+        self.name = name
+        planID = plan?.id
+    }
+}
+
+/// Totals of all finished workouts.
+struct ProfileTotals: Equatable {
+    var workouts = 0
+    var correctReps = 0
+    var minutes = 0
+}
