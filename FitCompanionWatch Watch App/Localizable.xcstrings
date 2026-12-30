@@ -1,6 +1,26 @@
 {
   "sourceLanguage" : "ar",
   "strings" : {
+    "تخطَّ التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skip exercise"
+          }
+        }
+      }
+    },
+    "ينتقل إلى تمرين ثاني من خطتك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Moves to another exercise in your plan"
+          }
+        }
+      }
+    },
     "%@ تصحيح" : {
       "localizations" : {
         "en" : {

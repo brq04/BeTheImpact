@@ -26,6 +26,23 @@ struct WatchCommandTests {
         #expect(model.state == .counting)
     }
 
+    @Test func skipFromTheWatchSkipsTheExerciseAndShowsThePlan() {
+        for state in [WorkoutState.learning, .positioning, .paused, .counting] {
+            let model = workout(state)
+            let id = model.exercise.id
+            WatchMirror().apply(.skipExercise, to: model)
+            #expect(model.state == .skipped)
+            #expect(model.record.skippedIDs.contains(id))
+        }
+    }
+
+    @Test func skipDoesNothingAfterTheWorkoutEnded() {
+        let model = workout(.paused, reps: 4)
+        WatchMirror().apply(.end, to: model)
+        WatchMirror().apply(.skipExercise, to: model)
+        #expect(model.state != .skipped)
+    }
+
     @Test func endFromTheWatchEndsTheWorkoutWithoutAskingOnThePhone() {
         let model = workout(.paused, reps: 4)
         WatchMirror().apply(.end, to: model)

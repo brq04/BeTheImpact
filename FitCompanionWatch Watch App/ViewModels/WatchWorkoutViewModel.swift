@@ -91,6 +91,7 @@ final class WatchWorkoutViewModel: ObservableObject {
     func end() { link.send(.end) }
     func skipRest() { link.send(.skipRest) }
     func finish() { link.send(.finish) }
+    func skipExercise() { link.send(.skipExercise) }
     func dismissPhoneFar() { link.dismissPhoneFar() }
 
     // MARK: - HealthKit session

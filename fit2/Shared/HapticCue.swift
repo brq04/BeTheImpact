@@ -98,6 +98,7 @@ nonisolated enum WatchCommand: String, Sendable {
     case end        // إنهاء
     case skipRest   // تخطّي الراحة
     case finish     // تم (يرجع لشاشة جاهز)
+    case skipExercise   // تخطّي التمرين
 }
 
 // MARK: - مفاتيح الرسائل بين الجوال والساعة

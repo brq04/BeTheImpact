@@ -30,13 +30,14 @@ struct WatchContentView: View {
         case .correction(let correction):
             CorrectionScreen(correction: correction, snapshot: snapshot)
         case .ready:
-            ReadyScreen(snapshot: snapshot, onStart: viewModel.start)
+            ReadyScreen(snapshot: snapshot, onStart: viewModel.start, onSkip: viewModel.skipExercise)
         case .counting:
             CountingScreen(snapshot: snapshot, heartRate: viewModel.heartRate, onPause: viewModel.pause)
         case .rest:
             RestScreen(snapshot: snapshot, onSkip: viewModel.skipRest)
         case .paused:
-            PausedScreen(snapshot: snapshot, onResume: viewModel.resume, onEnd: viewModel.end)
+            PausedScreen(snapshot: snapshot, onResume: viewModel.resume, onSkip: viewModel.skipExercise,
+                         onEnd: viewModel.end)
         case .done:
             DoneScreen(snapshot: snapshot, onFinish: viewModel.finish)
         }

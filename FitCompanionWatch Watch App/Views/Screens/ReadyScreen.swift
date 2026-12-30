@@ -8,6 +8,7 @@ import SwiftUI
 struct ReadyScreen: View {
     let snapshot: SessionSnapshot
     let onStart: () -> Void
+    let onSkip: () -> Void
 
     var body: some View {
         VStack(spacing: 6) {
@@ -26,12 +27,15 @@ struct ReadyScreen: View {
                 .buttonStyle(PillButtonStyle(primary: true))
                 .handGestureShortcut(.primaryAction)
                 .accessibilityHint("يبدأ التمرين. الساعة بتهتز مع كل تكرار")
+            Button("تخطَّ التمرين", action: onSkip)
+                .buttonStyle(PillButtonStyle(primary: false))
+                .accessibilityHint("ينتقل إلى تمرين ثاني من خطتك")
         }
         .accessibilityElement(children: .contain)
     }
 }
 
 #Preview {
-    ReadyScreen(snapshot: .preview(.ready), onStart: {})
+    ReadyScreen(snapshot: .preview(.ready), onStart: {}, onSkip: {})
         .environment(\.layoutDirection, .rightToLeft)
 }

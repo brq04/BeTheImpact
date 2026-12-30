@@ -8,6 +8,7 @@ import SwiftUI
 struct PausedScreen: View {
     let snapshot: SessionSnapshot
     let onResume: () -> Void
+    let onSkip: () -> Void
     let onEnd: () -> Void
 
     var body: some View {
@@ -28,6 +29,8 @@ struct PausedScreen: View {
             Button("كمّل", systemImage: "play.fill", action: onResume)
             .buttonStyle(PillButtonStyle(primary: true))
             .handGestureShortcut(.primaryAction)
+            Button("تخطَّ التمرين", action: onSkip)
+                .buttonStyle(PillButtonStyle(primary: false))
             Button("إنهاء", action: onEnd)
                 .buttonStyle(PillButtonStyle(primary: false))
         }
@@ -37,6 +40,6 @@ struct PausedScreen: View {
 }
 
 #Preview {
-    PausedScreen(snapshot: .preview(.paused), onResume: {}, onEnd: {})
+    PausedScreen(snapshot: .preview(.paused), onResume: {}, onSkip: {}, onEnd: {})
         .environment(\.layoutDirection, .rightToLeft)
 }

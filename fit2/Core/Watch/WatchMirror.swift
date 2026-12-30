@@ -159,6 +159,11 @@ final class WatchMirror: ObservableObject {
             }
         case .skipRest:
             viewModel.startNextSet()    // does nothing outside the rest
+        case .skipExercise:
+            // Before the exercise, or in the middle of it: the phone then shows the plan to choose from
+            let canSkip = viewModel.state == .learning || viewModel.state == .positioning || viewModel.state == .paused
+                || viewModel.isCounting
+            if canSkip, !viewModel.isEndedEarly { viewModel.skipExercise() }
         case .finish:
             if viewModel.state == .summary {
                 viewModel.requestExit(.finish)
