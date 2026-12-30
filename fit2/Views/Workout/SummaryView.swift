@@ -88,6 +88,7 @@ struct SummaryView: View {
                 .foregroundStyle(Color(.softCream))
             Text(text)
                 .font(.title3.weight(.bold))
+                .spokenLabel(text)  // تعديل: أسماء التمارين تنقال بالإنقليزي
         }
         .accessibilityElement(children: .combine)
     }
@@ -131,7 +132,7 @@ private struct ResultRow: View {
         }
         .padding(.vertical, 12)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(result.name): \(isTrained && !isEndedEarly ? result.spokenScore : result.statusText)")
+        .spokenLabel(String(localized: "\(result.name): \(isTrained && !isEndedEarly ? result.spokenScore : result.statusText)"))  // تعديل: أسماء التمارين تنقال بالإنقليزي
     }
 }
 

@@ -22,6 +22,7 @@ struct PausedView: View {
                         .font(.largeTitle.weight(.bold))
                     Text(detail)
                         .font(.body)
+                        .spokenLabel(detail)  // تعديل: أسماء التمارين تنقال بالإنقليزي
                         .foregroundStyle(.secondary)
                 }
                 .multilineTextAlignment(.center)

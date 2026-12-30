@@ -149,7 +149,7 @@ struct TrainingView: View {
     /// Tells VoiceOver users what changed, because the screen changes on its own.
     private func announce() {
         guard let text = viewModel.announcement else { return }
-        var message = AttributedString(text)
+        var message = AttributedString(text.spokenNames)     // تعديل: أسماء التمارين تنقال بالإنقليزي
         message.accessibilitySpeechAnnouncementPriority = viewModel.isAnnouncementUrgent ? .high : .low
         AccessibilityNotification.Announcement(message).post()
     }

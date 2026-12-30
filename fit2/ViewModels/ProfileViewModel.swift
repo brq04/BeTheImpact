@@ -39,4 +39,29 @@ final class ProfileViewModel {
     var planText: String { plan?.title ?? String(localized: "اختر خطتك") }
 
     func choosePlan(_ plan: TrainingPlan) { store.choose(plan) }
+
+    // MARK: - Language
+
+    // تعديل: اختيار لغة التطبيق من داخل التطبيق، بدل إعدادات الآيفون.
+    // نحفظ اللغة في نفس المكان اللي يحفظ فيه iOS لغة التطبيق (AppleLanguages)،
+    // فتتغير كل النصوص والاتجاه وصوت المدرب لما ينفتح التطبيق مرة ثانية.
+    var isLanguagePresented = false
+    var isLanguageNoticePresented = false
+
+    /// The two languages, each written in its own language so anyone can find theirs.
+    let languages: [(code: String, name: String)] = [("ar", "العربية"), ("en", "English")]
+
+    var languageText: String { Locale.appIsArabic ? "العربية" : "English" }
+
+    /// Said in both languages, because the app still shows the old one until it opens again.
+    let languageNotice = "ستتغير اللغة عند فتح التطبيق مرة أخرى.\nThe language will change when you reopen the app."
+
+    func editLanguage() { isLanguagePresented = true }
+
+    func chooseLanguage(_ code: String) {
+        let current = Locale.appIsArabic ? "ar" : "en"
+        guard code != current else { return }
+        UserDefaults.standard.set([code], forKey: "AppleLanguages")
+        isLanguageNoticePresented = true
+    }
 }

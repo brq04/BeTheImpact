@@ -4,9 +4,7 @@ import Foundation
 @MainActor
 @Observable
 final class OnboardingViewModel {
-    // حالة الصفحات
-    let pageCount = 3
-    private(set) var currentPage = 2
+    // تعديل: شلنا حالة الصفحات (pageCount و currentPage)، لأن نقاط الصفحات انشالت من الشاشة.
 
     private let sound: SoundPlaying
     private let onStart: () -> Void

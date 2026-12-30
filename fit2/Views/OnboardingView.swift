@@ -39,9 +39,7 @@ struct OnboardingView: View {
 
                 Spacer()
 
-                pageDots
-                    .frame(maxWidth: .infinity)
-                    .padding(.bottom, 20)
+                // تعديل: شلنا نقاط الصفحات (كانت ثابتة على الصفحة ٣ وما تتحرك).
 
                 PrimaryButton(title: "يلّا نبدأ", action: viewModel.startTapped)
 
@@ -70,21 +68,6 @@ struct OnboardingView: View {
                 .background(Color.white.opacity(0.08), in: Circle())
         }
         .accessibilityLabel("إعدادات الوصول")
-    }
-
-    private var pageDots: some View {
-        HStack(spacing: 6) {
-            ForEach(0..<viewModel.pageCount, id: \.self) { index in
-                if index == viewModel.currentPage {
-                    Capsule().fill(Color.flameOrange).frame(width: 28, height: 8)
-                } else {
-                    Circle().fill(.white.opacity(0.25)).frame(width: 8, height: 8)
-                }
-            }
-        }
-        .environment(\.layoutDirection, .leftToRight)
-        .accessibilityElement()
-        .accessibilityLabel("الصفحة \(viewModel.currentPage + 1) من \(viewModel.pageCount)")
     }
 }
 

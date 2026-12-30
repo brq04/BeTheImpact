@@ -40,6 +40,18 @@ struct ProfileView: View {
             } message: {
                 Text("يظهر في بطاقتك.")
             }
+            // تعديل: اختيار اللغة، وبعده تنبيه إن اللغة تتغير لما ينفتح التطبيق مرة ثانية.
+            .confirmationDialog("لغة التطبيق", isPresented: $viewModel.isLanguagePresented, titleVisibility: .visible) {
+                ForEach(viewModel.languages, id: \.code) { language in
+                    Button(language.name) { viewModel.chooseLanguage(language.code) }
+                }
+                Button("إلغاء", role: .cancel) {}
+            }
+            .alert("لغة التطبيق", isPresented: $viewModel.isLanguageNoticePresented) {
+                Button("حسنًا", role: .cancel) {}
+            } message: {
+                Text(verbatim: viewModel.languageNotice)
+            }
         }
     }
 
@@ -62,6 +74,13 @@ struct ProfileView: View {
             NavigationLink { AccessibilityEditor() } label: {
                 SettingLine(title: "إعدادات الوصول")
             }
+            Divider()
+            // تعديل: سطر اللغة، يفتح اختيار العربية أو English.
+            Button(action: viewModel.editLanguage) {
+                SettingLine(title: "اللغة", value: viewModel.languageText, symbol: "globe")
+            }
+            .accessibilityLabel("اللغة: \(viewModel.languageText)")
+            .accessibilityHint("غيّر لغة التطبيق")
         }
         .buttonStyle(.plain)
     }

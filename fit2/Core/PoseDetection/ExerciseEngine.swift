@@ -267,7 +267,7 @@ enum ExerciseLibrary {
     )
 
     static let row = ExerciseDefinition(
-        id: "dumbbell_row", name: "Dumbbell row", nameAr: "تجديف بالدمبل", view: .side, pattern: .dips,
+        id: "dumbbell_row", name: "Dumbbell row", nameAr: "تجديف بالوزن", view: .side, pattern: .dips,
         signal: AngleRoles(a: .shoulder, b: .elbow, c: .wrist),
         startAngle: 150, targetAngle: 100, restAngle: 160, hysteresis: 15,
         measurements: [Measurement(label: "Torso lean", kind: .tilt(.hip, .shoulder))],

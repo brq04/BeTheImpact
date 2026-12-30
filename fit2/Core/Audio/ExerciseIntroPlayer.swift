@@ -20,6 +20,9 @@ final class ExerciseIntroPlayer {
     // تعديل: صارت ٣ ثواني بعد الشرح (كانت ٦)، وبعدها يبدأ إرشاد ضبط الوضع.
     private let pauseAfter: TimeInterval = 3
 
+    // تعديل: الشرح يبدأ بعد ثانيتين من فتح الكاميرا، على بال ما VoiceOver يقرأ زر الرجوع.
+    private let delayBefore: TimeInterval = 2
+
     private var player: AVAudioPlayer?
     private var busyUntil: Date?
 
@@ -43,10 +46,10 @@ final class ExerciseIntroPlayer {
               let name = Self.files[exercise],
               let url = Bundle.main.url(forResource: name, withExtension: "mp3"),
               let newPlayer = try? AVAudioPlayer(contentsOf: url),
-              newPlayer.play() else { return false }
+              newPlayer.play(atTime: newPlayer.deviceCurrentTime + delayBefore) else { return false }
 
         player = newPlayer
-        busyUntil = Date().addingTimeInterval(newPlayer.duration + pauseAfter)
+        busyUntil = Date().addingTimeInterval(delayBefore + newPlayer.duration + pauseAfter)
         return true
     }
 

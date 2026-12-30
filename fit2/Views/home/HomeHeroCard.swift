@@ -71,7 +71,7 @@ struct HomeHeroCard: View {
         }
         .font(.largeTitle.weight(.heavy))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(content.title)
+        .spokenLabel(content.title)  // تعديل: أسماء التمارين تنقال بالإنقليزي
     }
 
     private var symbol: String? {

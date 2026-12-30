@@ -61,7 +61,7 @@ extension TrainingExercise {
     static let deadlift = TrainingExercise(
         id: "deadlift", name: String(localized: "ديدلفت"),
         muscles: [.hamstrings, .glutes], support: [.lowerBack],
-        steps: [String(localized: "قف والدمبل في يديك أمام فخذيك"),
+        steps: [String(localized: "قف والوزن في يديك أمام فخذيك"),
                 String(localized: "ادفع وركيك إلى الخلف، وانزل بظهر مستقيم"),
                 String(localized: "ارجع واقفًا")],
         reminder: String(localized: "ادفع وركيك إلى الخلف، وظهرك مستقيم"),
@@ -70,28 +70,28 @@ extension TrainingExercise {
     static let shoulderPress = TrainingExercise(
         id: "shoulder_press", name: String(localized: "ضغط الأكتاف"),
         muscles: [.shoulders, .triceps], support: [.abs],
-        steps: [String(localized: "أمسك الدمبل عند كتفيك"),
+        steps: [String(localized: "أمسك الوزن عند كتفيك"),
                 String(localized: "ادفعه فوق رأسك حتى تمتد ذراعاك"),
                 String(localized: "أنزله ببطء إلى كتفيك")],
-        reminder: String(localized: "ادفع الدمبل حتى تمتد ذراعاك"),
+        reminder: String(localized: "ادفع الوزن حتى تمتد ذراعاك"),
         picture: ExercisePicture(name: "ShoulderPress", shape: .tall, thumbnailIsStart: true))
 
     static let row = TrainingExercise(
-        id: "dumbbell_row", name: String(localized: "تجديف بالدمبل"),
+        id: "dumbbell_row", name: String(localized: "تجديف بالوزن"),
         muscles: [.upperBack], support: [.biceps],
-        steps: [String(localized: "انحنِ إلى الأمام بظهر مستقيم، والدمبل في يدك"),
+        steps: [String(localized: "انحنِ إلى الأمام بظهر مستقيم، والوزن في يدك"),
                 String(localized: "اسحبه نحو خصرك"),
                 String(localized: "أنزله ببطء")],
-        reminder: String(localized: "اسحب الدمبل نحو خصرك"),
+        reminder: String(localized: "اسحب الوزن نحو خصرك"),
         picture: ExercisePicture(name: "Row"))
 
     static let curl = TrainingExercise(
         id: "bicep_curl", name: String(localized: "تمرين البايسبس"),
         muscles: [.biceps], support: [.abs],
         steps: [String(localized: "قف ومرفقاك ملاصقان لجسمك"),
-                String(localized: "ارفع الدمبل نحو كتفك"),
+                String(localized: "ارفع الوزن نحو كتفك"),
                 String(localized: "أنزله ببطء")],
-        reminder: String(localized: "ارفع الدمبل، ومرفقاك ملاصقان لجسمك"),
+        reminder: String(localized: "ارفع الوزن، ومرفقاك ملاصقان لجسمك"),
         picture: ExercisePicture(name: "Curl", shape: .tall))
 }
 
@@ -110,9 +110,9 @@ extension TrainingExercise {
         case "push_up": String(localized: "تدفع الأرض بيديك وجسمك مستقيم")
         case "lunge": String(localized: "تخطو خطوة للأمام وتثني ركبتيك")
         case "deadlift": String(localized: "تنحني من الورك وظهرك مستقيم، ثم تقف")
-        case "shoulder_press": String(localized: "ترفع الدمبل فوق رأسك حتى تمتد ذراعاك")
-        case "dumbbell_row": String(localized: "تسحب الدمبل نحو خصرك وظهرك مستقيم")
-        case "bicep_curl": String(localized: "ترفع الدمبل نحو كتفك ومرفقك ثابت")
+        case "shoulder_press": String(localized: "ترفع الوزن فوق رأسك حتى تمتد ذراعاك")
+        case "dumbbell_row": String(localized: "تسحب الوزن نحو خصرك وظهرك مستقيم")
+        case "bicep_curl": String(localized: "ترفع الوزن نحو كتفك ومرفقك ثابت")
         default: ""
         }
     }
