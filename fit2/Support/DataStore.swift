@@ -43,22 +43,7 @@ final class DataStore {
 
     /// Looks for a plan by id: the ready ones first, then the ones the user made.
     func plan(withID id: String) -> TrainingPlan? {
-        _ = volumeRevision      // the screens that show the numbers redraw when the user changes them
-        let found = TrainingPlan.allCases.first { $0.id == id } ?? customPlans.first { $0.id == id }?.plan
-        return found.map(ExerciseVolume.apply(to:))
-    }
-
-    /// Goes up each time the user changes the sets or reps of an exercise.
-    private(set) var volumeRevision = 0
-
-    func setVolume(exerciseID: String, sets: Int, reps: Int) {
-        ExerciseVolume.save(exerciseID: exerciseID, sets: sets, reps: reps)
-        volumeRevision += 1
-    }
-
-    func resetVolume(exerciseID: String) {
-        ExerciseVolume.reset(exerciseID: exerciseID)
-        volumeRevision += 1
+        TrainingPlan.allCases.first { $0.id == id } ?? customPlans.first { $0.id == id }?.plan
     }
 
     /// The plan the user chose. `nil` until they choose one, or after they delete it.

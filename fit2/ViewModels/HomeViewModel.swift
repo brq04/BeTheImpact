@@ -205,17 +205,6 @@ final class HomeViewModel {
 
     func openPlan() { path = [.plan] }
 
-    /// The exercises whose sets and reps can still change: all of them, or in the middle of a workout only the ones
-    /// after the exercise the user is on (that one, and the ones before it, already have their numbers).
-    var volumeEditableIDs: Set<String> {
-        guard let started = store.unfinishedSession else { return Set(plan.exercises.map(\.id)) }
-        return Set(plan.exercises.enumerated().filter { $0.offset > started.exerciseIndex }.map(\.element.id))
-    }
-
-    func changeVolume(exerciseID: String, sets: Int, reps: Int) { store.setVolume(exerciseID: exerciseID, sets: sets, reps: reps) }
-
-    func resetVolume(exerciseID: String) { store.resetVolume(exerciseID: exerciseID) }
-
     /// Today's list opens right away, so the user does not go back to Home first.
     func choosePlan(_ plan: TrainingPlan) {
         store.choose(plan)
