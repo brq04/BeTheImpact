@@ -38,6 +38,16 @@ struct Measurement {
 }
 
 // Everything exercise-specific lives here. Adding an exercise = adding one of these.
+/// A body-position rule checked during the rep (not only how far the movement went).
+/// A rep that reaches the target with this fault is not counted, and the user hears what to fix.
+struct FormRule {
+    let measurement: String        // label of one of the definition's measurements
+    let limit: Double              // degrees
+    let isMaximum: Bool            // true: the value must stay under the limit. false: it must stay above.
+
+    func isBroken(by worst: Double) -> Bool { isMaximum ? worst > limit : worst < limit }
+}
+
 struct ExerciseDefinition {
     let id: String
     let name: String
@@ -51,7 +61,10 @@ struct ExerciseDefinition {
     let hysteresis: Double
     let measurements: [Measurement]   // shown only, no judgement
     let incompleteMessage: String
-    let validated: Bool               // form rules validated by an expert? (none yet)
+    /// true: a rep that was not complete says what to fix. false: it only says "not counted, repeat it".
+    /// The numbers are provisional until the coach confirms them (see the comment above `ExerciseLibrary`).
+    let validated: Bool
+    var formRule: FormRule? = nil
 }
 
 enum EnginePhase: String { case rest, moving, target, returning }
@@ -61,6 +74,8 @@ struct EngineState {
     var reps = 0
     /// Reps that moved but did not reach the target (each one triggers one correction)
     var incompleteReps = 0
+    /// Reps that reached the target but broke the form rule (each one triggers one correction)
+    var formFaults = 0
     var signal: Double? = nil
     var measurements: [String: Double] = [:]
     var side = "-"
@@ -84,6 +99,7 @@ final class ExerciseEngine {
     private let minAttemptProgress = 0.5          // fraction of the way from start to target
     private let minAttemptDuration: TimeInterval = 0.4
     private var moveStartedAt = Date()
+    private var worstForm: Double?               // the worst value of the form rule's measurement in this rep
 
     init(_ definition: ExerciseDefinition) { self.definition = definition }
 
@@ -121,6 +137,7 @@ final class ExerciseEngine {
     }
 
     private func resetTracking() {
+        worstForm = nil
         smoothed = [:]
         extreme = Double.greatestFiniteMagnitude
         state.phase = .rest
@@ -175,6 +192,11 @@ final class ExerciseEngine {
         }
         state.measurements = values
 
+        // The form rule is judged over the whole rep: the worst moment counts
+        if let rule = d.formRule, state.phase != .rest, let current = values[rule.measurement] {
+            worstForm = worstForm.map { rule.isMaximum ? max($0, current) : min($0, current) } ?? current
+        }
+
         // Rep state machine. For "rises" exercises we flip the sign so the same logic applies.
         let sign: Double = d.pattern == .dips ? 1 : -1
         let u = value * sign
@@ -195,13 +217,19 @@ final class ExerciseEngine {
         case .returning:
             if u >= rest {
                 if extreme <= target {
-                    state.reps += 1
-                    flash = ("Good rep", Date().addingTimeInterval(2))
+                    if let rule = d.formRule, let worst = worstForm, rule.isBroken(by: worst) {
+                        state.formFaults += 1
+                        flash = ("Form fault, rep not counted", Date().addingTimeInterval(2))
+                    } else {
+                        state.reps += 1
+                        flash = ("Good rep", Date().addingTimeInterval(2))
+                    }
                 } else if isRealAttempt(extreme: extreme, start: start, target: target) {
                     state.incompleteReps += 1
                     flash = (d.incompleteMessage, Date().addingTimeInterval(2))
                 }
                 state.phase = .rest
+                worstForm = nil
             } else if u < extreme - d.hysteresis {
                 state.phase = .moving
                 extreme = u
@@ -214,15 +242,20 @@ final class ExerciseEngine {
 }
 
 // Exercise definitions. All thresholds are provisional until tested live.
-// Counting only: no form rules, because none are validated yet.
+// Corrections are on. The depth targets and the body-position limits below are PROVISIONAL starting values:
+// they must be checked with a coach and live testing before the app is released widely.
 enum ExerciseLibrary {
     static let squat = ExerciseDefinition(
         id: "squat", name: "Squat", nameAr: "سكوات", view: .side, pattern: .dips,
         signal: AngleRoles(a: .hip, b: .knee, c: .ankle),
         startAngle: 150, targetAngle: 100, restAngle: 160, hysteresis: 15,
-        measurements: [Measurement(label: "Hip", kind: .angle(.shoulder, .hip, .knee))],
+        measurements: [
+            Measurement(label: "Hip", kind: .angle(.shoulder, .hip, .knee)),
+            Measurement(label: "Torso lean", kind: .tilt(.hip, .shoulder))
+        ],
         incompleteMessage: "Not deep enough, rep not counted",
-        validated: false
+        validated: true,
+        formRule: FormRule(measurement: "Torso lean", limit: 65, isMaximum: true)
     )
 
     static let curl = ExerciseDefinition(
@@ -234,7 +267,8 @@ enum ExerciseLibrary {
             Measurement(label: "Torso lean", kind: .tilt(.hip, .shoulder))
         ],
         incompleteMessage: "Curl not complete, rep not counted",
-        validated: false
+        validated: true,
+        formRule: FormRule(measurement: "Torso lean", limit: 25, isMaximum: true)
     )
 
     // Elbow angle starts small at the shoulders and grows toward lockout
@@ -244,7 +278,7 @@ enum ExerciseLibrary {
         startAngle: 120, targetAngle: 160, restAngle: 110, hysteresis: 15,
         measurements: [],
         incompleteMessage: "Arm not extended, rep not counted",
-        validated: false
+        validated: true
     )
 
     static let pushUp = ExerciseDefinition(
@@ -253,7 +287,8 @@ enum ExerciseLibrary {
         startAngle: 150, targetAngle: 100, restAngle: 160, hysteresis: 15,
         measurements: [Measurement(label: "Body line", kind: .angle(.shoulder, .hip, .ankle))],
         incompleteMessage: "Not low enough, rep not counted",
-        validated: false
+        validated: true,
+        formRule: FormRule(measurement: "Body line", limit: 150, isMaximum: false)
     )
 
     // Both knees bend in a lunge, so one leg's knee angle dips on every rep
@@ -263,7 +298,8 @@ enum ExerciseLibrary {
         startAngle: 150, targetAngle: 110, restAngle: 160, hysteresis: 15,
         measurements: [Measurement(label: "Torso lean", kind: .tilt(.hip, .shoulder))],
         incompleteMessage: "Not deep enough, rep not counted",
-        validated: false
+        validated: true,
+        formRule: FormRule(measurement: "Torso lean", limit: 35, isMaximum: true)
     )
 
     static let row = ExerciseDefinition(
@@ -272,7 +308,7 @@ enum ExerciseLibrary {
         startAngle: 150, targetAngle: 100, restAngle: 160, hysteresis: 15,
         measurements: [Measurement(label: "Torso lean", kind: .tilt(.hip, .shoulder))],
         incompleteMessage: "Pull not complete, rep not counted",
-        validated: false
+        validated: true
     )
 
     // Hip angle (shoulder-hip-knee) closes during the hinge and opens at lockout
@@ -285,7 +321,7 @@ enum ExerciseLibrary {
             Measurement(label: "Torso lean", kind: .tilt(.hip, .shoulder))
         ],
         incompleteMessage: "Hinge not deep enough, rep not counted",
-        validated: false
+        validated: true
     )
 
     static func definition(for exercise: Exercise) -> ExerciseDefinition {

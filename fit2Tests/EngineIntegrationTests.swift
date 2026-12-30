@@ -21,10 +21,58 @@ struct EngineIntegrationTests {
         #expect(screenIDs == Set(engineIDs))
     }
 
-    @Test func noExerciseGivesAdviceUntilItsRulesAreValidated() {
+    @Test func everyExerciseSaysWhatToFixWhenARepIsNotDeepEnough() {
         for exercise in Exercise.allCases {
-            #expect(ExerciseLibrary.definition(for: exercise).validated == false)
+            #expect(ExerciseLibrary.definition(for: exercise).validated)
+            #expect(!ExerciseCorrection.text(for: exercise).isEmpty)
         }
+    }
+
+    // A side view of a squat, drawn from angles: knee angle and how far the torso leans from vertical.
+    private func squatFrame(kneeAngle: Double, lean: Double) -> [PoseJoint: Joint] {
+        let radians = { (degrees: Double) in degrees * .pi / 180 }
+        let ankle = CGPoint(x: 0.5, y: 0.1)
+        let knee = CGPoint(x: 0.5, y: 0.4)
+        let hip = CGPoint(x: knee.x + 0.3 * sin(radians(kneeAngle)), y: knee.y - 0.3 * cos(radians(kneeAngle)))
+        let shoulder = CGPoint(x: hip.x + 0.3 * sin(radians(lean)), y: hip.y + 0.3 * cos(radians(lean)))
+        func joint(_ point: CGPoint) -> Joint { Joint(point: point, confidence: 1) }
+        return [.leftShoulder: joint(shoulder), .leftHip: joint(hip), .leftKnee: joint(knee), .leftAnkle: joint(ankle)]
+    }
+
+    private func squatRep(lean: Double, bottom: Double) -> EngineState {
+        let engine = ExerciseEngine(ExerciseLibrary.squat)
+        var state = EngineState()
+        for angle in [170.0, bottom, 170.0] {
+            for _ in 0..<40 { state = engine.update(joints: squatFrame(kneeAngle: angle, lean: lean), aspect: 1) }
+        }
+        return state
+    }
+
+    @Test func deepUprightSquatCounts() {
+        let state = squatRep(lean: 20, bottom: 90)
+        #expect(state.reps == 1)
+        #expect(state.formFaults == 0)
+        #expect(state.incompleteReps == 0)
+    }
+
+    @Test func deepSquatLeaningTooFarForwardIsAFormFaultNotARep() {
+        let state = squatRep(lean: 80, bottom: 90)
+        #expect(state.reps == 0)
+        #expect(state.formFaults == 1)
+    }
+
+    @Test func shallowSquatIsIncompleteNotAFormFault() {
+        let state = squatRep(lean: 20, bottom: 120)
+        #expect(state.reps == 0)
+        #expect(state.incompleteReps == 1)
+        #expect(state.formFaults == 0)
+    }
+
+    @Test func aFormFaultVibratesAsWrongFormAndADepthFaultAsGoLower() {
+        let form = ExerciseCorrection.formText(for: .squat) ?? ""
+        #expect(!form.isEmpty)
+        #expect(ExerciseCorrection.cue(for: .squat, fix: form) == .wrongForm)
+        #expect(ExerciseCorrection.cue(for: .squat, fix: ExerciseCorrection.text(for: .squat)) == .goLower)
     }
 
     @Test func watchSeesTheSetAndTheRest() {

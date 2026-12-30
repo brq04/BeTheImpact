@@ -21,6 +21,7 @@ final class WorkoutDetector: ObservableObject {
     // Rep counters of the engine. Only the growth is used, so a rep is never counted twice.
     private var lastReps = 0
     private var lastIncomplete = 0
+    private var lastFormFaults = 0
     /// Right after the exercise changes the engine may still send one old frame, so events wait a moment.
     private var ignoreEventsUntil = Date.distantPast
 
@@ -156,6 +157,7 @@ final class WorkoutDetector: ObservableObject {
         defer {
             lastReps = state.reps
             lastIncomplete = state.incompleteReps
+            lastFormFaults = state.formFaults
         }
         guard let viewModel, Date() >= ignoreEventsUntil else { return }
 
@@ -167,6 +169,13 @@ final class WorkoutDetector: ObservableObject {
             let definition = ExerciseLibrary.definition(for: camera.exercise)
             // Validated exercises say what to fix. The others only say "not counted, repeat it": no advice yet.
             let fix = definition.validated ? ExerciseCorrection.text(for: camera.exercise) : ""
+            viewModel.rejectRep(fix: fix)
+        }
+
+        if state.formFaults > lastFormFaults {
+            // The movement was deep enough but the body was in the wrong position
+            let definition = ExerciseLibrary.definition(for: camera.exercise)
+            let fix = definition.validated ? (ExerciseCorrection.formText(for: camera.exercise) ?? "") : ""
             viewModel.rejectRep(fix: fix)
         }
     }

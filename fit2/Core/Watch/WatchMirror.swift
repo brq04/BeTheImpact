@@ -107,7 +107,7 @@ final class WatchMirror: ObservableObject {
         case .wrong:
             if viewModel.fix.isEmpty { return .notCounted }     // no advice: only "not counted"
             let exercise = ExerciseCorrection.exercise(withID: viewModel.exercise.id)
-            return exercise.map(ExerciseCorrection.cue(for:)) ?? .wrongForm
+            return exercise.map { ExerciseCorrection.cue(for: $0, fix: viewModel.fix) } ?? .wrongForm
         case .unsure: return .notCounted
         case .lostFrame: return .lost
         case .counting:
