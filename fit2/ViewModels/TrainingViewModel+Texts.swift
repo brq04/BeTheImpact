@@ -108,6 +108,23 @@ extension TrainingViewModel {
 
     var nextButtonSymbol: String { !isNextSetSameExercise && isNextExerciseNew ? "arrow.forward" : "play.fill" }
 
+    // MARK: - Lock screen
+
+    /// "المجموعة 2 من 3", with the exercise when it is paused. In the rest it says what comes after it.
+    var lockScreenDetail: String {
+        switch state {
+        case .paused: return positionText
+        case .resting:
+            let next = isNextSetSameExercise ? setText(setNumber + 1) : nextExercise?.name ?? ""
+            return "\(String(localized: "بعدها")): \(next)"
+        default: return setText(setNumber)
+        }
+    }
+
+    private func setText(_ number: Int) -> String {
+        String(localized: "المجموعة \(number.arabic) من \(setsTotal.arabic)")
+    }
+
     // MARK: - End confirmation texts
 
     var endConfirmMessage: String {

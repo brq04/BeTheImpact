@@ -8,6 +8,7 @@ import Foundation
 final class WatchMirror: ObservableObject {
     private let connector = PhoneWatchConnector.shared
     private var lastEvent = -1
+    private var lastRestLength = 0
     private var liveActivityExerciseID: String?
 
     /// Runs while the workout screen is open.
@@ -27,7 +28,10 @@ final class WatchMirror: ObservableObject {
             if viewModel.eventCount != lastEvent {
                 lastEvent = viewModel.eventCount
                 publish(viewModel)
+            } else if viewModel.rest.total != lastRestLength {
+                publish(viewModel, isSilent: true)      // the user asked for a longer rest
             }
+            lastRestLength = viewModel.rest.total
             try? await Task.sleep(for: .milliseconds(150))
         }
         stop()
@@ -44,26 +48,42 @@ final class WatchMirror: ObservableObject {
 
     // MARK: - Phone to watch
 
-    private func publish(_ viewModel: TrainingViewModel) {
+    private func publish(_ viewModel: TrainingViewModel, isSilent: Bool = false) {
         let snapshot = Self.snapshot(of: viewModel)
-        let cue = Self.cue(for: viewModel)
+        let cue = isSilent ? nil : Self.cue(for: viewModel)
         connector.send(snapshot, cue: cue)
         updateLiveActivity(viewModel, snapshot: snapshot, cue: cue)
     }
 
-    /// One Live Activity for each exercise. Only big events alert, so it does not nag next to the voice.
+    /// One Live Activity for each exercise. Only the end of a set alerts, so it does not nag next to the voice.
+    /// It leaves the lock screen when the workout ends.
     private func updateLiveActivity(_ viewModel: TrainingViewModel, snapshot: SessionSnapshot, cue: HapticCue?) {
-        if viewModel.state == .summary {
-            LiveActivityManager.shared.update(reps: snapshot.reps, target: snapshot.repsPerSet, cue: .workoutDone)
+        if viewModel.state == .summary || viewModel.isEndedEarly {
+            LiveActivityManager.shared.endAll()
+            liveActivityExerciseID = nil
             return
         }
-        guard viewModel.state.isInSet || viewModel.state == .resting else { return }
+        guard let state = Self.liveActivityState(of: viewModel, snapshot: snapshot) else { return }
         if liveActivityExerciseID != viewModel.exercise.id {
             liveActivityExerciseID = viewModel.exercise.id
-            LiveActivityManager.shared.start(exerciseName: viewModel.exercise.name, target: viewModel.repsTarget)
+            LiveActivityManager.shared.start(exerciseName: viewModel.exercise.name, state: state)
         }
-        let bigEvent = (cue == .setDone || cue == .workoutDone) ? cue : nil
-        LiveActivityManager.shared.update(reps: snapshot.reps, target: snapshot.repsPerSet, cue: bigEvent)
+        LiveActivityManager.shared.update(state, cue: cue == .setDone ? cue : nil)
+    }
+
+    /// What the lock screen shows. `nil` keeps what is there: the explanation and the camera guide have nothing to add.
+    static func liveActivityState(of viewModel: TrainingViewModel,
+                                  snapshot: SessionSnapshot) -> WorkoutActivityAttributes.ContentState? {
+        let phase: WorkoutActivityAttributes.ContentState.Phase? = switch viewModel.state {
+        case .counting, .counted, .wrong, .unsure, .lostFrame: .counting
+        case .paused: .paused
+        case .resting: .resting
+        default: nil
+        }
+        guard let phase else { return nil }
+        return WorkoutActivityAttributes.ContentState(phase: phase, detail: viewModel.lockScreenDetail,
+                                                      reps: snapshot.reps, target: snapshot.repsPerSet,
+                                                      restEndsAt: phase == .resting ? snapshot.restEndsAt : nil)
     }
 
     /// What the watch shows.
@@ -103,7 +123,7 @@ final class WatchMirror: ObservableObject {
     static func cue(for viewModel: TrainingViewModel) -> HapticCue? {
         let previous = viewModel.previousState
         switch viewModel.state {
-        case .counted: return .good
+        case .counted: return viewModel.settings.hapticPerRep ? .good : nil     // corrections always vibrate
         case .wrong:
             if viewModel.fix.isEmpty { return .notCounted }     // no advice: only "not counted"
             let exercise = ExerciseCorrection.exercise(withID: viewModel.exercise.id)

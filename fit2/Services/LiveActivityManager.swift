@@ -12,56 +12,39 @@ final class LiveActivityManager {
 
     static let shared = LiveActivityManager()
 
-    private var activity: Activity<WorkoutActivityAttributes>?
-    private var lastAlert = Date.distantPast
+    typealias State = WorkoutActivityAttributes.ContentState
 
-    /// أقل وقت بين تنبيهين، عشان ما تتكدس الاهتزازات على الساعة
-    private let minAlertGap: TimeInterval = 1.0
+    private var activity: Activity<WorkoutActivityAttributes>?
+    private var lastState: State?
 
     /// يبدأ Live Activity جديد للتمرين (وينهي أي واحد قديم)
-    func start(exerciseName: String, target: Int) {
+    func start(exerciseName: String, state: State) {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else {
             print("Live Activities are disabled for this app")
             return
         }
         endAll()
 
-        let state = WorkoutActivityAttributes.ContentState(
-            reps: 0, target: target, cueText: String(localized: "بانتظار التمرين"), isError: false, setDone: false
-        )
         do {
             activity = try Activity.request(
                 attributes: WorkoutActivityAttributes(exerciseName: exerciseName),
-                content: ActivityContent(state: state, staleDate: nil)
+                content: content(state)
             )
+            lastState = state
         } catch {
             print("Could not start Live Activity: \(error.localizedDescription)")
         }
     }
 
-    /// يحدّث العداد، ولو فيه تنبيه يطلعه على الساعة مع اهتزاز
-    func update(reps: Int, target: Int, cue: HapticCue?) {
-        guard let activity else { return }
+    /// يحدّث الشاشة، ولو فيه تنبيه يطلعه على الساعة مع اهتزاز
+    func update(_ state: State, cue: HapticCue?) {
+        guard let activity, cue != nil || !isSameAsLast(state) else { return }
+        lastState = state
 
-        let state = WorkoutActivityAttributes.ContentState(
-            reps: reps,
-            target: target,
-            cueText: cue?.arabicName ?? String(localized: "تكرار \(reps)"),
-            isError: cue?.isError ?? false,
-            setDone: cue == .setDone
-        )
-
-        var alert: AlertConfiguration? = nil
-        if let cue, shouldAlert(for: cue) {
-            lastAlert = Date()
-            alert = AlertConfiguration(
-                title: "\(cue.arabicName)",
-                body: "\(reps) من \(target)",
-                sound: .default
-            )
+        let alert = cue.map {
+            AlertConfiguration(title: "\($0.arabicName)", body: "\(state.reps) من \(state.target)", sound: .default)
         }
-
-        let content = ActivityContent(state: state, staleDate: nil)
+        let content = content(state)
         Task {
             await activity.update(content, alertConfiguration: alert)
         }
@@ -70,6 +53,7 @@ final class LiveActivityManager {
     /// ينهي كل الـ Live Activities حقت التطبيق
     func endAll() {
         activity = nil
+        lastState = nil
         let running = Activity<WorkoutActivityAttributes>.activities
         Task {
             for item in running {
@@ -78,9 +62,15 @@ final class LiveActivityManager {
         }
     }
 
-    /// التنبيهات المهمة (نهاية الجولة) دايماً تطلع، والباقي فيه حد أدنى للوقت بينهم
-    private func shouldAlert(for cue: HapticCue) -> Bool {
-        if cue == .setDone { return true }
-        return Date().timeIntervalSince(lastAlert) >= minAlertGap
+    /// بعد نهاية الراحة يصير المحتوى قديمًا، فتقول شاشة القفل «انتهت الراحة» بدون تحديث من التطبيق
+    private func content(_ state: State) -> ActivityContent<State> {
+        ActivityContent(state: state, staleDate: state.restEndsAt)
+    }
+
+    /// وقت نهاية الراحة يُحسب من جديد كل مرة، فيختلف بأجزاء من الثانية
+    private func isSameAsLast(_ state: State) -> Bool {
+        guard var last = lastState else { return false }
+        if let old = last.restEndsAt, let new = state.restEndsAt, abs(old.timeIntervalSince(new)) < 2 { last.restEndsAt = new }
+        return last == state
     }
 }
