@@ -17,6 +17,10 @@ final class TrainingViewModel {
     private let knownExerciseIDs: Set<String>
     var isEndConfirmPresented = false
 
+    /// The workout asks its screen to close: the watch's "done" and "end" buttons use it.
+    enum Exit { case finish, leave }
+    var exitRequest: Exit?
+
     // Live texts. The camera sends them.
     private(set) var instruction = CoachText.intro
     private(set) var fix = ""
@@ -280,6 +284,8 @@ final class TrainingViewModel {
     func close() {
         if !isEndedEarly { isEndConfirmPresented = true }
     }
+
+    func requestExit(_ exit: Exit) { exitRequest = exit }
 
     func dismissEndConfirm() { isEndConfirmPresented = false }
 

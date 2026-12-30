@@ -31,6 +31,11 @@ struct TrainingView: View {
             .onChange(of: scenePhase, phaseChanged)
             .onChange(of: viewModel.state, initial: true, checkCamera)
             .onChange(of: viewModel.state, closeIfNothingWasDone)
+            .onChange(of: viewModel.exitRequest) { _, request in
+                guard let request else { return }
+                viewModel.exitRequest = nil
+                if request == .finish { onFinish() } else { onLeave() }
+            }
             .onChange(of: viewModel.keepsScreenOn, initial: true) {
                 UIApplication.shared.isIdleTimerDisabled = viewModel.keepsScreenOn
             }

@@ -1,0 +1,55 @@
+import Testing
+@testable import fit2
+
+/// The watch buttons, without the watch.
+@MainActor
+struct WatchCommandTests {
+    private func workout(_ state: WorkoutState, reps: Int = 0) -> TrainingViewModel {
+        TrainingViewModel(progress: WorkoutProgress(repsDone: reps, correctInSet: reps), state: state)
+    }
+
+    @Test func startOnTheExplanationOpensTheCamera() {
+        let model = workout(.learning)
+        WatchMirror().apply(.start, to: model)
+        #expect(model.state == .positioning)
+    }
+
+    @Test func startWhilePositioningStartsCounting() {
+        let model = workout(.positioning)
+        WatchMirror().apply(.start, to: model)
+        #expect(model.state == .counting)
+    }
+
+    @Test func startWhilePausedResumes() {
+        let model = workout(.paused)
+        WatchMirror().apply(.start, to: model)
+        #expect(model.state == .counting)
+    }
+
+    @Test func endFromTheWatchEndsTheWorkoutWithoutAskingOnThePhone() {
+        let model = workout(.paused, reps: 4)
+        WatchMirror().apply(.end, to: model)
+        #expect(model.isEndedEarly)
+        #expect(!model.isEndConfirmPresented)
+        #expect(WatchMirror.snapshot(of: model).phase == .done)
+    }
+
+    @Test func endWithNothingCountedLeavesTheScreen() {
+        let model = workout(.paused)
+        WatchMirror().apply(.end, to: model)
+        #expect(model.exitRequest == .leave)
+    }
+
+    @Test func doneOnTheWatchClosesTheSummary() {
+        let model = workout(.summary, reps: 3)
+        WatchMirror().apply(.finish, to: model)
+        #expect(model.exitRequest == .finish)
+    }
+
+    @Test func doneAfterEndingEarlyLeavesTheScreen() {
+        let model = workout(.paused, reps: 4)
+        WatchMirror().apply(.end, to: model)
+        WatchMirror().apply(.finish, to: model)
+        #expect(model.exitRequest == .leave)
+    }
+}

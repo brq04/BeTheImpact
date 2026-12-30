@@ -78,6 +78,12 @@ final class WatchMirror: ObservableObject {
         snapshot.corrections = viewModel.record.corrections
 
         let savedReps = viewModel.record.sets.reduce(0) { $0 + $1.counted }
+        if viewModel.isEndedEarly {
+            // The user ended it from the watch or the phone: the watch shows "done" with its button
+            snapshot.phase = .done
+            snapshot.goodReps = savedReps + viewModel.repsDone
+            return snapshot
+        }
         switch viewModel.state {
         case .learning, .positioning, .cameraDenied, .skipped:
             snapshot.phase = .ready
@@ -127,21 +133,38 @@ final class WatchMirror: ObservableObject {
 
     // MARK: - Watch to phone
 
-    private func apply(_ command: WatchCommand, to viewModel: TrainingViewModel) {
+    /// A watch button. Each one does something in every screen it can appear on.
+    func apply(_ command: WatchCommand, to viewModel: TrainingViewModel) {
         switch command {
         case .start:
-            if viewModel.state == .learning { viewModel.startPositioning() }
-            if viewModel.state == .paused { viewModel.resume() }
+            switch viewModel.state {
+            case .learning: viewModel.startPositioning()
+            case .positioning: viewModel.positionReady()        // starts counting now, without waiting for the camera
+            case .skipped: viewModel.continueAfterSkip()
+            case .paused: viewModel.resume()
+            default: break
+            }
         case .pause:
             if viewModel.isCounting { viewModel.pause() }
         case .resume:
             if viewModel.state == .paused { viewModel.resume() }
         case .end:
-            viewModel.close()           // the phone asks "end the workout?" first
+            // The watch has no dialog the user can see, so it ends right away, as the phone does after "end".
+            // It is the "end" of the paused screen: the user already stopped first.
+            guard !viewModel.isEndedEarly else { return }
+            if viewModel.hasResults {
+                viewModel.endEarly()
+            } else {
+                viewModel.requestExit(.leave)
+            }
         case .skipRest:
             viewModel.startNextSet()    // does nothing outside the rest
         case .finish:
-            break
+            if viewModel.state == .summary {
+                viewModel.requestExit(.finish)
+            } else if viewModel.isEndedEarly {
+                viewModel.requestExit(.leave)
+            }
         }
     }
 }
