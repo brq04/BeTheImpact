@@ -55,7 +55,7 @@ struct ExerciseSelectionView: View {
                 Text(exercise.summary)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                Text(exercise.needsDumbbells ? "يحتاج دمبل" : "بدون أدوات")
+                Text(exercise.needsDumbbells ? "يحتاج وزن" : "بدون أدوات")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -69,7 +69,7 @@ struct ExerciseSelectionView: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(exercise.name)، \(exercise.summary)")
+        .spokenLabel(String(localized: "\(exercise.name)، \(exercise.summary)"))  // تعديل: أسماء التمارين تنقال بالإنقليزي
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 

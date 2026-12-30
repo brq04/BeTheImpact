@@ -157,7 +157,7 @@ struct PlanOption: View {
             }
         }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("\(plan.title)، \(plan.equipment)، \(plan.exercisesText)")
+        .spokenLabel(String(localized: "\(plan.title)، \(plan.equipment)، \(plan.exercisesText)"))  // تعديل: أسماء التمارين تنقال بالإنقليزي
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
@@ -185,6 +185,7 @@ struct PlanOption: View {
         if dynamicTypeSize.isAccessibilitySize {
             Text(plan.exercisesText)
                 .font(.subheadline)
+                .spokenLabel(plan.exercisesText)  // تعديل: أسماء التمارين تنقال بالإنقليزي
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.leading)
         } else {
@@ -195,6 +196,7 @@ struct PlanOption: View {
                             .frame(height: 84)
                         Text(exercise.name)
                             .font(.footnote.weight(.semibold))
+                            .spokenLabel(exercise.name)  // تعديل: أسماء التمارين تنقال بالإنقليزي
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                     }

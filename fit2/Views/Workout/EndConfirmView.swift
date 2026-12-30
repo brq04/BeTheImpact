@@ -17,6 +17,7 @@ struct EndConfirmView: View {
                         .accessibilityAddTraits(.isHeader)
                     Text(message)
                         .font(.body)
+                        .spokenLabel(message)  // تعديل: أسماء التمارين تنقال بالإنقليزي
                         .foregroundStyle(.secondary)
                 }
 

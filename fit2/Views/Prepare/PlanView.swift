@@ -54,6 +54,7 @@ struct PlanView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(exercise.name)
                     .font(.title3.weight(.heavy))
+                    .spokenLabel(exercise.name)  // تعديل: أسماء التمارين تنقال بالإنقليزي
                 numbers(of: exercise)
                 if let tag = tag(for: exercise.status) {
                     Text(tag.text)
@@ -66,11 +67,11 @@ struct PlanView: View {
             Spacer(minLength: 0)
 
             if exercise.canReturn {
-                smallButton("عُد إليه", label: "عُد إلى \(exercise.name)", action: onReturn)
+                smallButton("عُد إليه", label: String(localized: "عُد إلى \(exercise.name)"), action: onReturn)
             } else if let onExplain {
-                smallButton("الشرح", label: "شرح \(exercise.name)") { onExplain(exercise.id) }
+                smallButton("الشرح", label: String(localized: "شرح \(exercise.name)")) { onExplain(exercise.id) }
             } else if exercise.canChoose, let onChoose {
-                smallButton("ابدأه", label: "ابدأ \(exercise.name)") { onChoose(exercise.id) }
+                smallButton("ابدأه", label: String(localized: "ابدأ \(exercise.name)")) { onChoose(exercise.id) }
             }
         }
         .padding(.vertical, 14)
@@ -102,14 +103,14 @@ struct PlanView: View {
             .accessibilityHidden(true)
     }
 
-    private func smallButton(_ title: LocalizedStringKey, label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+    private func smallButton(_ title: LocalizedStringKey, label: String, action: @escaping () -> Void) -> some View {
         Button(title, action: action)
             .font(.body.weight(.bold))
             .buttonStyle(.bordered)
             .tint(Color.white)
             .buttonBorderShape(.capsule)
             .controlSize(.large)
-            .accessibilityLabel(label)
+            .spokenLabel(label)  // تعديل: أسماء التمارين تنقال بالإنقليزي
     }
 
     private struct Tag {

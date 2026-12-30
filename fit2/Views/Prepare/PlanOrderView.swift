@@ -67,7 +67,7 @@ struct PlanOrderView: View {
 
     private var header: some View {
         let equipment = exercises.contains(where: \.needsDumbbells)
-            ? String(localized: "تحتاج دمبل") : String(localized: "بدون أدوات")
+            ? String(localized: "تحتاج وزن") : String(localized: "بدون أدوات")
         return AdaptiveStack {
             Text("ترتيب التمارين")
                 .font(.title3.weight(.bold))
@@ -86,6 +86,7 @@ struct PlanOrderView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(exercise.name)
                         .font(.headline)
+                        .spokenLabel(exercise.name)  // تعديل: أسماء التمارين تنقال بالإنقليزي
                     Text("رقم \(index + 1) من \(exercises.count)")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -96,14 +97,14 @@ struct PlanOrderView: View {
             HStack(spacing: 8) {
                 Button { move(index, by: -1) } label: { Label("للأعلى", systemImage: "arrow.up") }
                     .disabled(index == 0)
-                    .accessibilityLabel("حرّك \(exercise.name) للأعلى")
+                    .spokenLabel(String(localized: "حرّك \(exercise.name) للأعلى"))
                 Button { move(index, by: 1) } label: { Label("للأسفل", systemImage: "arrow.down") }
                     .disabled(index == exercises.count - 1)
-                    .accessibilityLabel("حرّك \(exercise.name) للأسفل")
+                    .spokenLabel(String(localized: "حرّك \(exercise.name) للأسفل"))
                 Spacer(minLength: 0)
                 Button("احذف", role: .destructive) { remove(exercise) }
                     .disabled(exercises.count == 1)     // a plan keeps at least one exercise
-                    .accessibilityLabel("احذف \(exercise.name) من الخطة")
+                    .spokenLabel(String(localized: "احذف \(exercise.name) من الخطة"))
             }
             .buttonStyle(.bordered)
             .buttonBorderShape(.capsule)

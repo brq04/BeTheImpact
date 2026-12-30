@@ -8,7 +8,7 @@ enum ExerciseCorrection {
     static func text(for exercise: Exercise) -> String {
         switch exercise {
         case .squat, .lunge, .pushUp, .deadlift: String(localized: "انزل أكثر")
-        case .curl: String(localized: "ارفع الدمبل أكثر")
+        case .curl: String(localized: "ارفع الوزن أكثر")
         case .shoulderPress: String(localized: "مدّ ذراعك لفوق")
         case .row: String(localized: "اسحب أكثر")
         }

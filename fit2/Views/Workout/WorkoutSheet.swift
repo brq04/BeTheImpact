@@ -42,6 +42,7 @@ struct WorkoutSheet: View {
                 .accessibilityHidden(true)      // the number already says it
             Text(feedback.hint)
                 .font(.headline)
+                .spokenLabel(feedback.hint)     // تعديل: التذكير ينقال مشكّل
         }
     }
 

@@ -22,9 +22,21 @@ struct NumberedSteps: View {
                 }
                 .padding(.vertical, 12)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("الخطوة \((index + 1).arabic): \(step).")
+                .spokenLabel(spokenStep(index, step))  // تعديل: الخطوة تنقال مشكّلة، ورقمها ترتيبي
             }
         }
+    }
+
+    // تعديل: VoiceOver يقول "الخطوة الأولى، الثانية، الثالثة" بدل "الخطوة واحد، اثنين، ثلاثة".
+    // الإنقليزي يبقى زي ما هو: "Step 1".
+    private static let ordinals = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة",
+                                   "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة"]
+
+    private func spokenStep(_ index: Int, _ step: String) -> String {
+        guard Locale.appIsArabic, Self.ordinals.indices.contains(index) else {
+            return String(localized: "الخطوة \((index + 1).arabic): \(step).")
+        }
+        return "الخطوة \(Self.ordinals[index]): \(step)."
     }
 }
 

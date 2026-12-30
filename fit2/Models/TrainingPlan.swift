@@ -15,13 +15,14 @@ struct TrainingPlan: Identifiable, Hashable {
         id: "fullBody", title: String(localized: "كامل الجسم"), exercises: [.squat, .pushUp, .lunge],
         equipment: String(localized: "بدون أدوات"), minutes: 15, isCustom: false)
 
+    // تعديل: كلمة "دمبل" صارت "وزن" في كل نصوص التطبيق (الخطط، والتمارين، والتصحيح)، وترجمتها صارت "weight".
     static let lowerBody = TrainingPlan(
         id: "lowerBody", title: String(localized: "الجزء السفلي"), exercises: [.squat, .lunge, .deadlift],
-        equipment: String(localized: "تحتاج دمبل"), minutes: 15, isCustom: false)
+        equipment: String(localized: "تحتاج وزن"), minutes: 15, isCustom: false)
 
     static let upperBody = TrainingPlan(
         id: "upperBody", title: String(localized: "الجزء العلوي"), exercises: [.shoulderPress, .row, .curl],
-        equipment: String(localized: "تحتاج دمبل"), minutes: 15, isCustom: false)
+        equipment: String(localized: "تحتاج وزن"), minutes: 15, isCustom: false)
 
     /// The first try in the onboarding: three squats. Not offered in the plan list.
     static let trial: TrainingPlan = {
@@ -41,7 +42,7 @@ struct TrainingPlan: Identifiable, Hashable {
     static func custom(id: String, name: String, exercises: [TrainingExercise]) -> TrainingPlan {
         let needsDumbbells = exercises.contains(where: \.needsDumbbells)
         return TrainingPlan(id: id, title: name, exercises: exercises,
-                            equipment: needsDumbbells ? String(localized: "تحتاج دمبل") : String(localized: "بدون أدوات"),
+                            equipment: needsDumbbells ? String(localized: "تحتاج وزن") : String(localized: "بدون أدوات"),
                             minutes: max(exercises.count * 5, 5), isCustom: true)
     }
 

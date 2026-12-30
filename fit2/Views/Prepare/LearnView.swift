@@ -5,7 +5,7 @@ struct LearnView: View {
     let exercise: TrainingExercise
     var buttonTitle: String?        // nil says the exercise: "ابدأ سكوات"
     /// The recorded explanation plays as soon as the page opens. The workout screen says it itself, so it passes `false`.
-    var playsExplanation = true
+    var playsExplanation = false   // تعديل: الشرح المسجّل يشتغل في الكاميرا بس، عشان ما يتداخل مع VoiceOver
     let onStart: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -40,6 +40,7 @@ struct LearnView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(exercise.name)
                 .font(.title.weight(.heavy))
+                .spokenLabel(exercise.name)  // تعديل: أسماء التمارين تنقال بالإنقليزي
                 .accessibilityAddTraits(.isHeader)
             Text(exercise.musclesText)
                 .font(.body.weight(.semibold))

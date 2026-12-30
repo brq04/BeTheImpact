@@ -292,15 +292,23 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
             guard priority >= currentPriority else { return false }
             synthesizer.stopSpeaking(at: .immediate)
         }
-        let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = voice
-        utterance.rate = AVSpeechUtteranceDefaultSpeechRate
-        currentUtterance = utterance
+        // تعديل: أسماء التمارين تنقال بالإنقليزي. الجملة تنقسم قطع، والاسم الإنقليزي
+        // ينقال بصوت إنقليزي والباقي بالصوت العربي، عشان ينطق الاسم صح.
+        let runs = Locale.appIsArabic ? text.spokenNames.languageRuns : [(text: text, isEnglish: false)]
+        for run in runs {
+            let utterance = AVSpeechUtterance(string: run.text)
+            utterance.voice = run.isEnglish ? englishVoice ?? voice : voice
+            utterance.rate = AVSpeechUtteranceDefaultSpeechRate
+            currentUtterance = utterance        // the last piece: the cue ends when it ends
+            synthesizer.speak(utterance)
+        }
         currentPriority = priority
-        synthesizer.speak(utterance)
         onSpeak?(text)
         return true
     }
+
+    /// The voice for the English exercise names inside an Arabic sentence.
+    private let englishVoice = AVSpeechSynthesisVoice(language: "en-US")
 
     private func clearIfCurrent(_ utterance: AVSpeechUtterance) {
         DispatchQueue.main.async {

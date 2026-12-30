@@ -76,6 +76,7 @@ struct RestView: View {
                     .foregroundStyle(.secondary)
                 Text(nextText)
                     .font(.headline)
+                    .spokenLabel(nextText)  // تعديل: أسماء التمارين تنقال بالإنقليزي
             }
             Spacer(minLength: 0)
         }

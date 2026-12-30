@@ -8,6 +8,7 @@ struct AppButton: View {
     }
 
     private let title: Text
+    private var spokenTitle: String?       // تعديل: نفس العنوان، بس أسماء التمارين فيه بالإنقليزي لـ VoiceOver
     private let symbol: String?
     private let kind: Kind
     private let action: () -> Void
@@ -23,6 +24,7 @@ struct AppButton: View {
     /// A button titled by a text that is already translated, for example one a view model made.
     init(verbatim title: String, symbol: String? = nil, kind: Kind = .primary, action: @escaping () -> Void) {
         self.title = Text(verbatim: title)
+        self.spokenTitle = title.spokenNames
         self.symbol = symbol
         self.kind = kind
         self.action = action
@@ -39,6 +41,7 @@ struct AppButton: View {
         .buttonBorderShape(.capsule)
         .controlSize(.large)
         .tint(kind == .primary ? Color.brand : Color(.secondaryFill))
+        .accessibilityLabel(spokenTitle.map { Text(verbatim: $0) } ?? title)
     }
 
     @ViewBuilder

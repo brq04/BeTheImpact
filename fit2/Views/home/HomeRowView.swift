@@ -43,7 +43,7 @@ struct HomeRowView: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(spokenText)
+        .spokenLabel(spokenText)  // تعديل: أسماء التمارين تنقال بالإنقليزي
     }
 
     private var spokenText: String {
