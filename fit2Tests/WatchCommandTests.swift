@@ -14,10 +14,10 @@ struct WatchCommandTests {
         #expect(model.state == .positioning)
     }
 
-    @Test func startWhilePositioningStartsCounting() {
+    @Test func startWhilePositioningWaitsForTheCamera() {
         let model = workout(.positioning)
         WatchMirror().apply(.start, to: model)
-        #expect(model.state == .counting)
+        #expect(model.state == .positioning)
     }
 
     @Test func startWhilePausedResumes() {

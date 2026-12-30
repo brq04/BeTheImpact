@@ -139,7 +139,7 @@ final class WatchMirror: ObservableObject {
         case .start:
             switch viewModel.state {
             case .learning: viewModel.startPositioning()
-            case .positioning: viewModel.positionReady()        // starts counting now, without waiting for the camera
+            case .positioning: break        // the camera starts the counting when the user stands in the right place
             case .skipped: viewModel.continueAfterSkip()
             case .paused: viewModel.resume()
             default: break
