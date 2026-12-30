@@ -327,13 +327,28 @@ struct TrainingViewModelTests {
         #expect(workout.state == .learning || workout.state == .positioning)
     }
 
-    @Test func chooseDoesNothingOutsideTheSkippedScreenOrBackwards() {
+    @Test func theUserCanGoBackToAnExerciseHeSkippedAfterMovingOn() {
+        let workout = countingWorkout()
+        let first = workout.exercises[0]
+        workout.skipExercise()                                  // skips the first
+        workout.chooseExercise(id: workout.exercises[2].id)     // goes to the third
+        #expect(workout.progress.exerciseIndex == 2)
+        workout.skipExercise()                                  // skips the third too
+
+        workout.chooseExercise(id: first.id)                    // and goes back to the first
+
+        #expect(workout.exercise.id == first.id)
+        #expect(workout.progress.exerciseIndex == 0)
+        #expect(!workout.progress.skippedIDs.contains(first.id))
+    }
+
+    @Test func chooseDoesNothingOutsideTheSkippedScreenOrOnTheSameExercise() {
         let workout = countingWorkout()
         workout.chooseExercise(id: workout.exercises[2].id)
         #expect(workout.progress.exerciseIndex == 0)
 
         workout.skipExercise()
-        workout.chooseExercise(id: workout.exercises[0].id)
+        workout.chooseExercise(id: workout.exercise.id)
         #expect(workout.progress.exerciseIndex == 0)
         #expect(workout.state == .skipped)
     }

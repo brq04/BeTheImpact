@@ -63,9 +63,8 @@ final class TrainingViewModel {
     var repsDone: Int { record.repsDone }
     var repsTarget: Int { exercise.target }
 
-    var nextExercise: TrainingExercise? {
-        record.exerciseIndex + 1 < exercises.count ? exercises[record.exerciseIndex + 1] : nil
-    }
+    /// The exercise after this one that is not skipped and not done yet.
+    var nextExercise: TrainingExercise? { record.nextPendingIndex(in: exercises).map { exercises[$0] } }
 
     var isNextSetSameExercise: Bool { setNumber < setsTotal }
 
@@ -80,7 +79,7 @@ final class TrainingViewModel {
         progress.seconds = clock.seconds
         progress.isFinished = state == .summary
         if state == .resting {
-            progress.moveToNextSet(of: exercise)        // this set is done
+            progress.moveToNextSet(of: exercise, in: exercises)        // this set is done
         } else if state == .skipped {
             progress.skippedIDs.removeAll { $0 == exercise.id }     // not decided yet
         }
@@ -307,14 +306,19 @@ final class TrainingViewModel {
         }
     }
 
-    /// After skipping: the user picks the exercise they want from the plan. The ones in between stay skipped.
+    /// After skipping: the user picks any exercise of the plan that is not done, before or after this one.
+    /// Going forward, the ones in between stay skipped, so the user can come back to them.
     func chooseExercise(id: String) {
         guard state == .skipped, let target = exercises.firstIndex(where: { $0.id == id }),
-              target > record.exerciseIndex else { return }
+              target != record.exerciseIndex, !record.isCompleted(exercises[target]) else { return }
         record.saveSet(of: exercise)
-        for item in exercises[(record.exerciseIndex + 1)..<target] where !record.skippedIDs.contains(item.id) {
-            record.skippedIDs.append(item.id)
+        if target > record.exerciseIndex {
+            for item in exercises[(record.exerciseIndex + 1)..<target]
+            where !record.skippedIDs.contains(item.id) && !record.isCompleted(item) {
+                record.skippedIDs.append(item.id)
+            }
         }
+        record.skippedIDs.removeAll { $0 == id }
         let isNew = !knownExerciseIDs.contains(id)
         record.startSet(1, exerciseIndex: target)
         isRepeating = false
@@ -357,7 +361,7 @@ final class TrainingViewModel {
 
     private func openNextExercise() {
         let isNew = isNextExerciseNew
-        record.startSet(1, exerciseIndex: record.exerciseIndex + 1)
+        record.startSet(1, exerciseIndex: record.nextPendingIndex(in: exercises) ?? record.exerciseIndex + 1)
         isRepeating = false
         if isNew { show(.learning) } else { startPositioning() }
     }

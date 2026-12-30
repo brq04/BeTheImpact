@@ -67,14 +67,14 @@ extension TrainingViewModel {
                                 progress: finishedSets.map { String(localized: "\($0) من \(item.sets.arabic)") },
                                 picture: item.picture, status: status,
                                 canReturn: isCurrent && status == .skipped,
-                                canChoose: index > record.exerciseIndex)
+                                canChoose: !isCurrent && status != .done)
         })
     }
 
     private func status(of item: TrainingExercise, at index: Int) -> PlanExercise.Status {
         if record.skippedIDs.contains(item.id) { return .skipped }
-        if index < record.exerciseIndex { return .done }
-        return index == record.exerciseIndex + 1 ? .next : .upcoming
+        if record.isCompleted(item) || index < record.exerciseIndex { return .done }
+        return index == record.nextPendingIndex(in: exercises) ? .next : .upcoming
     }
 
     // MARK: - Paused texts

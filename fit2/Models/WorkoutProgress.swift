@@ -57,11 +57,23 @@ struct WorkoutProgress: Equatable {
         correctInSet = 0
     }
 
-    mutating func moveToNextSet(of exercise: TrainingExercise) {
+    /// The user did all the sets of this exercise.
+    func isCompleted(_ exercise: TrainingExercise) -> Bool {
+        sets.contains { $0.exerciseID == exercise.id && $0.setNumber >= exercise.sets }
+    }
+
+    /// The exercise that comes after the current one: not skipped and not finished. `nil` when nothing is left.
+    func nextPendingIndex(in exercises: [TrainingExercise]) -> Int? {
+        exercises.indices.first {
+            $0 > exerciseIndex && !skippedIDs.contains(exercises[$0].id) && !isCompleted(exercises[$0])
+        }
+    }
+
+    mutating func moveToNextSet(of exercise: TrainingExercise, in exercises: [TrainingExercise]) {
         if setNumber < exercise.sets {
             startSet(setNumber + 1, exerciseIndex: exerciseIndex)
         } else {
-            startSet(1, exerciseIndex: exerciseIndex + 1)
+            startSet(1, exerciseIndex: nextPendingIndex(in: exercises) ?? exerciseIndex + 1)
         }
     }
 }
