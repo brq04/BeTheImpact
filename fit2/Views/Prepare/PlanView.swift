@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Today's exercises. Opens before the workout, and again after skipping an exercise.
+/// Today's exercises. Opens from Home, before the workout, and again after skipping an exercise.
 struct PlanView: View {
     let today: TodayPlan
     let buttonTitle: String
@@ -118,6 +118,7 @@ struct PlanView: View {
         switch status {
         case .done: Tag(text: "أنجزته", symbol: "checkmark", color: Color(.softCream))
         case .skipped: Tag(text: "تخطّيته", symbol: "forward.end.fill", color: Color(.warmAmber))
+        case .here: Tag(text: "توقّفت هنا", symbol: "pause.fill", color: .white)
         case .next: Tag(text: "التالي", symbol: "play.fill", color: .white)
         case .upcoming: nil
         }
@@ -128,6 +129,14 @@ struct PlanView: View {
     NavigationStack {
         PlanView(today: TrainingViewModel().todayPlan, buttonTitle: "التالي: شرح سكوات",
                  onExplain: { _ in }, onStart: {})
+    }
+    .appEnvironment()
+}
+
+#Preview("في المنتصف، من الرئيسية") {
+    let viewModel = HomeViewModel.preview(.inProgress)
+    return NavigationStack {
+        PlanView(today: viewModel.todayPlan, buttonTitle: viewModel.planButtonTitle, onExplain: { _ in }, onStart: {})
     }
     .appEnvironment()
 }

@@ -95,6 +95,7 @@ struct PlanExercise: Identifiable {
     enum Status {
         case done
         case skipped
+        case here       // the user stopped in the middle of it
         case next
         case upcoming
     }

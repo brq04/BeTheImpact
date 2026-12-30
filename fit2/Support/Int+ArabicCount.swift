@@ -38,6 +38,11 @@ struct CountedNoun {
         two: String(localized: "count.correctRep.two", defaultValue: "عدّتان صحيحتان"),
         few: String(localized: "count.correctRep.few", defaultValue: "عدّات صحيحة"),
         many: String(localized: "count.correctRep.many", defaultValue: "عدّة صحيحة"))
+    static let calorie = CountedNoun(
+        one: String(localized: "count.calorie.one", defaultValue: "سعرة واحدة"),
+        two: String(localized: "count.calorie.two", defaultValue: "سعرتان"),
+        few: String(localized: "count.calorie.few", defaultValue: "سعرات"),
+        many: String(localized: "count.calorie.many", defaultValue: "سعرة"))
     /// Reps that were counted only after a correction.
     static let fixedRep = CountedNoun(
         one: String(localized: "count.fixedRep.one", defaultValue: "عدّة واحدة احتاجت تصحيحًا"),

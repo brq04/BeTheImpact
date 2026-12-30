@@ -23,11 +23,6 @@ struct HomeRowView: View {
                     Text(row.detail)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    if let tag {
-                        Label(tag.text, systemImage: tag.symbol)
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(tag.color)
-                    }
                 }
                 .multilineTextAlignment(.leading)
 
@@ -43,27 +38,13 @@ struct HomeRowView: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(spokenText)
-    }
-
-    private var spokenText: String {
-        [row.title, row.spokenDetail, tag?.text].compactMap { $0 }.joined(separator: ". ")
-    }
-
-    private var tag: (text: String, symbol: String, color: Color)? {
-        switch row.status {
-        case .upcoming: nil
-        case .here: (String(localized: "توقّفت هنا"), "pause.fill", .white)
-        case .done: (String(localized: "أنجزته"), "checkmark", Color(.softCream))
-        case .skipped: (String(localized: "تخطّيته"), "forward.end.fill", .white)
-        }
     }
 }
 
 #Preview {
     VStack(spacing: 0) {
-        ForEach(HomeViewModel.preview(.inProgress).rows) { HomeRowView(row: $0, action: {}) }
-        ForEach(HomeViewModel.preview(.done).rows) { HomeRowView(row: $0, action: {}) }
+        ForEach(HomeViewModel.preview(.ready).rows) { HomeRowView(row: $0, action: {}) }
+        ForEach(HomeViewModel.preview(.noPlan).rows) { HomeRowView(row: $0, action: {}) }
     }
     .padding()
     .appEnvironment()

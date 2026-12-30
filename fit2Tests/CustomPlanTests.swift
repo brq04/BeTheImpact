@@ -14,8 +14,8 @@ struct CustomPlanTests {
         #expect(store.plans == TrainingPlan.choices + [plan])
 
         let home = HomeViewModel(store: store)
-        #expect(home.rows.map(\.title).last == "خطة الصباح")
-        home.rowTapped(home.rows[3])
+        #expect(home.rows[0].title == "خطة الصباح")         // the user's own plan before the ready ones
+        home.rowTapped(home.rows[0])
         #expect(home.path == [.planPicker(plan)])
     }
 
@@ -25,7 +25,7 @@ struct CustomPlanTests {
         home.choosePlan(makePlan(in: store))
         #expect(home.state == .ready)
         #expect(home.card.title == "خطة الصباح")
-        #expect(home.rows.map(\.title) == ["تمرين البايسبس", "سكوات"])
+        #expect(home.todayPlan.exercises.map(\.name) == ["تمرين البايسبس", "سكوات"])
         #expect(ProfileViewModel(store: store).planText == "خطة الصباح")
         #expect(store.todaySnapshot.duration == 10.counted(.minute))
     }
