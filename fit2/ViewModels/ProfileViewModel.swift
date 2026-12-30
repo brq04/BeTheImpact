@@ -64,4 +64,13 @@ final class ProfileViewModel {
         UserDefaults.standard.set([code], forKey: "AppleLanguages")
         isLanguageNoticePresented = true
     }
+
+    // MARK: - Level
+
+    private(set) var level = FitnessLevel.saved
+
+    func chooseLevel(_ level: FitnessLevel) {
+        self.level = level
+        FitnessLevel.saved = level
+    }
 }

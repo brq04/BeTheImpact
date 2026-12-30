@@ -9,6 +9,16 @@ extension HomeViewModel {
         case .inProgress: .preview(workout: TrainingViewModel.preview(.paused).progress)
         case .done: .preview(workout: TrainingViewModel.preview(.summary).progress)
         }
-        return HomeViewModel(store: store)
+        return HomeViewModel(store: store, healthReader: SampleHealth())
     }
+}
+
+/// Health without a watch, for previews and tests.
+struct SampleHealth: HealthReading {
+    var numbers = WorkoutHealth(calories: 84, heartRate: 124)
+    var isAsked = true
+
+    func canAsk() async -> Bool { !isAsked }
+    func ask() async {}
+    func follow(_ period: DateInterval, onChange: (WorkoutHealth?) -> Void) async { onChange(numbers) }
 }

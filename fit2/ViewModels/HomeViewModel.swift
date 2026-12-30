@@ -25,23 +25,22 @@ struct HomeCardContent {
     var summary: WorkoutSummary?    // the big number
     let buttonTitle: String
     var picture: String?            // without one, the card shows the app's kettlebell
+
+    /// The plan can be changed from the card once there is one.
+    var canEditPlan: Bool { state != .noPlan }
+
+    /// One sentence for VoiceOver: "تمرين اليوم. كامل الجسم. نحو 15 دقيقة. بدون أدوات"
+    var spokenText: String {
+        ([eyebrow, title] + lines + [summary?.spokenScore]).compactMap { $0 }.joined(separator: ". ")
+    }
 }
 
-/// One line under the card: an exercise, or a plan when the user has none yet.
+/// One line under the card: today's exercises, or another plan when the user has none yet.
 struct HomeRow: Identifiable {
-    enum Status {
-        case upcoming
-        case here       // the user stopped in the middle of it
-        case done
-        case skipped
-    }
-
     let id: String
     let title: String
     let detail: String
-    let spokenDetail: String
     let picture: ExercisePicture
-    var status: Status = .upcoming
 }
 
 @Observable
@@ -55,8 +54,15 @@ final class HomeViewModel {
 
     let store: DataStore
 
-    init(store: DataStore) {
+    private let healthReader: HealthReading
+    private var health: WorkoutHealth?
+    private var healthRequests = 0
+    /// The user can be asked for Health. After that the numbers show, or nothing does.
+    private(set) var canAddHealth = false
+
+    init(store: DataStore, healthReader: HealthReading = HealthReader()) {
         self.store = store
+        self.healthReader = healthReader
     }
 
     var state: HomeState {
@@ -66,7 +72,10 @@ final class HomeViewModel {
         return .ready
     }
 
-    var plan: TrainingPlan { store.currentPlan ?? .fullBody }
+    var plan: TrainingPlan { store.currentPlan ?? suggestedPlan }
+
+    /// For a user without a plan: the only ready one that needs no equipment.
+    private let suggestedPlan = TrainingPlan.fullBody
 
     /// The user has not trained any of its exercises yet, so today's list opens before the workout.
     private var isPlanNew: Bool { store.knownExerciseIDs.isDisjoint(with: plan.exercises.map(\.id)) }
@@ -76,10 +85,10 @@ final class HomeViewModel {
     var card: HomeCardContent {
         switch state {
         case .noPlan:
-            HomeCardContent(state: state, title: String(localized: "اختر خطتك"),
-                            lines: [String(localized: "3 خطط جاهزة"), String(localized: "أو أنشئ خطتك")],
-                            buttonTitle: String(localized: "اختر خطتك"),
-                            picture: TrainingExercise.shoulderPress.picture.end)
+            HomeCardContent(state: state, eyebrow: String(localized: "مقترحة للبداية"), title: suggestedPlan.title,
+                            lines: [suggestedPlan.durationText, suggestedPlan.equipment],
+                            buttonTitle: String(localized: "ابدأ بهذه الخطة"),
+                            picture: suggestedPlan.exercises[0].picture.thumbnail)
         case .ready:
             HomeCardContent(state: state, eyebrow: String(localized: "تمرين اليوم"), title: plan.title,
                             lines: [plan.durationText, plan.equipment],
@@ -115,91 +124,133 @@ final class HomeViewModel {
 
     private var currentSet: Int { store.unfinishedSession?.setNumber ?? 1 }
 
-    // MARK: - Lines under the card
+    // MARK: - Under the card
+
+    /// Today's sets and correct reps. `nil` until the user chooses a plan.
+    var activity: TodayActivity? {
+        switch state {
+        case .noPlan: nil
+        case .ready: TodayActivity(notStarted: plan)
+        case .inProgress, .done: shownSession.map {
+            var activity = TodayActivity($0.summary)
+            activity.health = health
+            return activity
+        }
+        }
+    }
+
+    /// The workout Home talks about: the one the user stopped, or the one finished today.
+    private var shownSession: WorkoutSession? { store.unfinishedSession ?? store.sessionFinishedToday }
+
+    /// The heading over the lines. Today's exercises need none.
+    var rowsTitle: String? { state == .noPlan ? String(localized: "خطط أخرى") : nil }
 
     var rows: [HomeRow] {
-        switch state {
-        case .noPlan:
-            store.plans.map {
-                HomeRow(id: $0.id, title: $0.title, detail: $0.equipment, spokenDetail: $0.equipment, picture: $0.cover.picture)
-            }
-        case .ready:
-            plan.exercises.map(upcomingRow)
-        case .inProgress:
-            plan.exercises.enumerated().map { index, exercise in
-                guard let progress = store.unfinishedSession?.progress, index <= progress.exerciseIndex else {
-                    return upcomingRow(exercise)
-                }
-                return index < progress.exerciseIndex
-                    ? resultRow(exercise, of: WorkoutSummary(plan: plan, progress: progress))
-                    : hereRow(exercise, finishedSets: progress.finishedSetsText)
-            }
-        case .done:
-            if let summary = store.sessionFinishedToday?.summary, !isPlanChangedToday {
-                plan.exercises.map { resultRow($0, of: summary) }
-            } else {
-                plan.exercises.map(upcomingRow)
-            }
+        guard state == .noPlan else {
+            return [HomeRow(id: plan.id, title: String(localized: "تمارين اليوم"), detail: plan.exercisesText,
+                            picture: plan.cover.picture)]
         }
-    }
-
-    private func upcomingRow(_ exercise: TrainingExercise) -> HomeRow {
-        HomeRow(id: exercise.id, title: exercise.name, detail: exercise.detail, spokenDetail: exercise.spokenDetail,
-                picture: exercise.picture)
-    }
-
-    private func hereRow(_ exercise: TrainingExercise, finishedSets: String?) -> HomeRow {
-        var row = upcomingRow(exercise)
-        if let finishedSets {
-            let text = String(localized: "\(finishedSets) من \(exercise.sets.arabic)")
-            row = HomeRow(id: exercise.id, title: exercise.name, detail: text, spokenDetail: text, picture: exercise.picture)
-        }
-        row.status = .here
-        return row
-    }
-
-    private func resultRow(_ exercise: TrainingExercise, of summary: WorkoutSummary) -> HomeRow {
-        guard let result = summary.results.first(where: { $0.id == exercise.id }), result.counted > 0 else {
-            var row = upcomingRow(exercise)
-            row.status = .skipped
-            return row
-        }
-        return HomeRow(id: exercise.id, title: exercise.name, detail: result.spokenScore, spokenDetail: result.spokenScore,
-                       picture: exercise.picture, status: .done)
+        let others = store.plans.filter { $0 != suggestedPlan }        // that one is on the card
+        return (others.filter(\.isCustom) + others.filter { !$0.isCustom })      // the user's own plans first
+            .map { HomeRow(id: $0.id, title: $0.title, detail: $0.equipment, picture: $0.cover.picture) }
     }
 
     // MARK: - Plan
 
+    /// Today's exercises, and where each one stands.
     var todayPlan: TodayPlan {
-        TodayPlan(plan: plan, exercises: plan.exercises.map {
-            PlanExercise(id: $0.id, name: $0.name, sets: $0.sets, reps: $0.target, picture: $0.picture, status: .upcoming)
-        })
+        let exercises = switch state {
+        case .noPlan, .ready: plan.exercises.map { planExercise($0) }
+        case .inProgress: exercisesInProgress
+        case .done: isPlanChangedToday ? plan.exercises.map { planExercise($0) } : finishedExercises
+        }
+        return TodayPlan(plan: plan, exercises: exercises)
     }
 
-    /// The first button of the plan: "التالي: شرح سكوات", or "ابدأ التمرين" when the user knows the exercise.
+    private var exercisesInProgress: [PlanExercise] {
+        guard let session = store.unfinishedSession else { return [] }
+        return plan.exercises.enumerated().map { index, exercise in
+            if index < session.exerciseIndex { return result(of: exercise, in: session.summary) }
+            if index > session.exerciseIndex { return planExercise(exercise) }
+            let finishedSets = session.progress.finishedSetsText
+            return planExercise(exercise, status: .here,
+                                progress: finishedSets.map { String(localized: "\($0) من \(exercise.sets.arabic)") })
+        }
+    }
+
+    private var finishedExercises: [PlanExercise] {
+        guard let summary = store.sessionFinishedToday?.summary else { return [] }
+        return plan.exercises.map { result(of: $0, in: summary) }
+    }
+
+    /// "33 من 36 عدّة" for an exercise the user did. Without any rep, it was skipped.
+    private func result(of exercise: TrainingExercise, in summary: WorkoutSummary) -> PlanExercise {
+        guard let result = summary.results.first(where: { $0.id == exercise.id }), result.counted > 0 else {
+            return planExercise(exercise, status: .skipped)
+        }
+        return planExercise(exercise, status: .done, progress: result.spokenScore)
+    }
+
+    private func planExercise(_ exercise: TrainingExercise, status: PlanExercise.Status = .upcoming,
+                              progress: String? = nil) -> PlanExercise {
+        PlanExercise(id: exercise.id, name: exercise.name, sets: exercise.sets, reps: exercise.target,
+                     progress: progress, picture: exercise.picture, status: status)
+    }
+
+    /// The button of the plan: "التالي: شرح سكوات", or "ابدأ التمرين" when the user knows the exercise.
+    /// In the middle of a workout, or after it, it says the same as the card.
     var planButtonTitle: String {
+        if state == .inProgress || (state == .done && !isPlanChangedToday) { return card.buttonTitle }
         let first = plan.exercises[0]
         return store.knownExerciseIDs.contains(first.id)
             ? String(localized: "ابدأ التمرين")
             : String(localized: "التالي: شرح \(first.name)")
     }
 
+    // MARK: - Health
+
+    /// Health is read again when this changes: another workout, more reps, or the user's answer.
+    struct HealthQuery: Equatable {
+        let period: DateInterval?
+        let requests: Int
+    }
+
+    var healthQuery: HealthQuery {
+        let period = state == .noPlan ? nil : shownSession.map {
+            DateInterval(start: $0.startedAt, end: max($0.startedAt, $0.finishedAt ?? $0.updatedAt))
+        }
+        return HealthQuery(period: period, requests: healthRequests)
+    }
+
+    /// Runs while Home is open, so the numbers show as soon as the watch sends them.
+    func followHealth() async {
+        health = nil
+        canAddHealth = await healthReader.canAsk()
+        guard let period = healthQuery.period else { return }
+        await healthReader.follow(period) { health = $0 }
+    }
+
+    func addHealth() async {
+        await healthReader.ask()
+        healthRequests += 1
+    }
+
     // MARK: - Actions
 
     func cardButtonTapped() {
         switch state {
-        case .noPlan: path = [.planPicker(nil)]
+        case .noPlan: choosePlan(suggestedPlan)
         case .ready, .done: if isPlanNew { openPlan() } else { startWorkout() }
         case .inProgress: startWorkout()
         }
     }
 
-    /// A line under the card: the explanation of that exercise, or that plan already marked.
+    /// A line under the card: today's exercises, or that plan already marked.
     func rowTapped(_ row: HomeRow) {
         if state == .noPlan {
             path = [.planPicker(store.plan(withID: row.id))]
         } else {
-            explain(exerciseID: row.id)
+            openPlan()
         }
     }
 
@@ -236,6 +287,9 @@ final class HomeViewModel {
         guard command == .start, state != .noPlan, !isWorkoutPresented else { return }
         startWorkout()
     }
+
+    /// The list of plans, with the current one marked.
+    func editPlan() { path = [.planPicker(store.currentPlan)] }
 
     /// Today's list opens right away, so the user does not go back to Home first.
     func choosePlan(_ plan: TrainingPlan) {

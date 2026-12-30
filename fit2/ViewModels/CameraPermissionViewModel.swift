@@ -22,7 +22,7 @@ final class CameraPermissionViewModel {
 
     init(
         currentStep: Int = 3,
-        totalSteps: Int = 4,
+        totalSteps: Int = 3,
         camera: CameraProviding = CameraService.shared,
         sound: SoundPlaying = SoundPlayer.shared,
         onContinue: @escaping () -> Void = {},

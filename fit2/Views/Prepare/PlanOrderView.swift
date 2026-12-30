@@ -6,6 +6,7 @@ struct PlanOrderView: View {
     let onSave: (PlanDraft) -> Void
     let onDelete: (() -> Void)?             // nil while the plan is new
     @State private var isDeleteConfirmPresented = false
+    @State private var editedExercise: TrainingExercise?        // the exercise whose sets and reps are being changed
 
     private var exercises: [TrainingExercise] { draft.exerciseIDs.compactMap(TrainingExercise.with(id:)) }
 
@@ -17,6 +18,8 @@ struct PlanOrderView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                Text("عدّل ترتيب التمارين، وعدد المجموعات والعدّات لكل تمرين.")
+                    .font(.subheadline)
                 nameField
                 header
                 ForEach(Array(exercises.enumerated()), id: \.element.id) { index, exercise in
@@ -40,6 +43,9 @@ struct PlanOrderView: View {
             AppButton(title: "احفظ خطتي") { onSave(draft) }
         }
         .toolbar(.hidden, for: .tabBar)
+        .sheet(item: $editedExercise) { exercise in
+            ExerciseAmountView(exercise: exercise, draft: $draft)
+        }
         .alert("تحذف «\(displayName)»؟", isPresented: $isDeleteConfirmPresented) {
             Button("إلغاء، أبقِ الخطة", role: .cancel) {}
             Button("احذف الخطة", role: .destructive) { onDelete?() }
@@ -94,6 +100,8 @@ struct PlanOrderView: View {
                 Spacer(minLength: 0)
             }
 
+            amountButton(exercise)
+
             HStack(spacing: 8) {
                 Button { move(index, by: -1) } label: { Label("للأعلى", systemImage: "arrow.up") }
                     .disabled(index == 0)
@@ -111,6 +119,29 @@ struct PlanOrderView: View {
         }
         .padding()
         .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
+    }
+
+    /// "3 مجموعات، في كل مجموعة 12 عدّة", with "غيّرها" to open the editor.
+    private func amountButton(_ exercise: TrainingExercise) -> some View {
+        let amount = draft.amount(of: exercise)
+        let text = String(localized: "\(amount.sets.counted(.set))، في كل مجموعة \(amount.reps.counted(.rep))")
+        return Button { editedExercise = exercise } label: {
+            HStack {
+                Text(text)
+                    .font(.headline)
+                    .multilineTextAlignment(.leading)
+                Spacer(minLength: 8)
+                Text("غيّرها")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.brand)
+            }
+            .padding()
+            .background(.black, in: .rect(cornerRadius: .smallCorner))
+            .overlay { RoundedRectangle(cornerRadius: .smallCorner).strokeBorder(.white.opacity(0.3)) }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(text)
+        .accessibilityHint("يفتح تغيير عدد المجموعات والعدّات")
     }
 
     private func move(_ index: Int, by offset: Int) {

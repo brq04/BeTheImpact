@@ -17,27 +17,21 @@ struct FitLiveActivity: Widget {
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Text(context.attributes.exerciseName)
-                        .font(.headline)
+                    ActivityTitle(context: context)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text(repsLabel(context.state))
-                        .font(.title2.bold())
-                        .foregroundStyle(Palette.lime)
+                    ActivityNumber(state: context.state, font: .title.weight(.heavy))
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    Text(context.state.cueText)
-                        .foregroundStyle(context.state.isError ? Palette.warn : Color.white)
+                    if context.state.phase == .paused { ContinueLabel() }
                 }
             } compactLeading: {
-                Text(repsLabel(context.state))
-                    .foregroundStyle(Palette.lime)
+                Image(systemName: context.state.phase.symbol)
+                    .foregroundStyle(context.state.phase.tint)
             } compactTrailing: {
-                Image(systemName: cueIcon(context.state))
-                    .foregroundStyle(context.state.isError ? Palette.warn : Palette.lime)
+                ShortNumber(state: context.state)
             } minimal: {
-                Text("\(context.state.reps)")
-                    .foregroundStyle(Palette.lime)
+                ShortNumber(state: context.state)
             }
         }
         // يسمح بشكل خاص للساعة (Smart Stack) بدل الشكل الافتراضي
@@ -47,6 +41,7 @@ struct FitLiveActivity: Widget {
 
 // MARK: الشكل الرئيسي (شاشة القفل + الساعة)
 
+/// الضغط في أي مكان يفتح التطبيق على التمرين نفسه
 struct WorkoutActivityView: View {
     let context: ActivityViewContext<WorkoutActivityAttributes>
     @Environment(\.activityFamily) private var family
@@ -60,73 +55,171 @@ struct WorkoutActivityView: View {
         }
     }
 
-    /// الشكل على الساعة: صغير ومركّز على العداد والتنبيه
+    /// الشكل على الساعة: صغير ومركّز على الرقم
     private var watchLayout: some View {
         HStack(spacing: 8) {
-            progressRing(size: 44, lineWidth: 5)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(context.attributes.exerciseName)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                Text(context.state.cueText)
-                    .font(.footnote.bold())
-                    .foregroundStyle(context.state.isError ? Palette.warn : Color.white)
-                    .lineLimit(2)
-            }
+            ActivityTitle(context: context, isSmall: true)
             Spacer(minLength: 0)
+            ShortNumber(state: context.state)
+                .font(.title2.weight(.heavy))
         }
+        .accessibilityElement(children: .combine)
     }
 
     /// الشكل على شاشة قفل الجوال
     private var lockScreenLayout: some View {
-        HStack(spacing: 14) {
-            progressRing(size: 56, lineWidth: 6)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(context.attributes.exerciseName)
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                Text(context.state.cueText)
-                    .font(.subheadline)
-                    .foregroundStyle(context.state.isError ? Palette.warn : Color.white)
+        VStack(spacing: 14) {
+            HStack(spacing: 12) {
+                ActivityTitle(context: context)
+                Spacer(minLength: 0)
+                ActivityNumber(state: context.state, font: .system(size: 44, weight: .heavy))
             }
-            Spacer(minLength: 0)
+            if context.state.phase == .paused { ContinueLabel() }
         }
         .padding()
+        .accessibilityElement(children: .combine)       // وقفة واحدة مع VoiceOver
     }
+}
 
-    private func progressRing(size: CGFloat, lineWidth: CGFloat) -> some View {
-        let state = context.state
-        let progress: Double = state.target > 0 ? min(Double(state.reps) / Double(state.target), 1) : 0
-        return ZStack {
-            Circle()
-                .stroke(Color.gray.opacity(0.3), lineWidth: lineWidth)
-            Circle()
-                .trim(from: 0, to: progress)
-                .stroke(Palette.lime, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            Text("\(state.reps)")
-                .font(.system(size: size * 0.4, weight: .bold, design: .rounded))
-                .foregroundStyle(.white)
+// MARK: الأجزاء
+
+/// "متوقف"، وتحتها "سكوات، المجموعة 2 من 3"
+private struct ActivityTitle: View {
+    let context: ActivityViewContext<WorkoutActivityAttributes>
+    var isSmall = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 8) {
+                if context.state.phase == .paused && !isSmall {
+                    Image(systemName: "pause.fill")
+                        .font(.footnote.weight(.black))
+                        .foregroundStyle(.black)
+                        .padding(6)
+                        .background(Palette.cream, in: .circle)
+                        .accessibilityHidden(true)
+                }
+                title
+                    .font(isSmall ? .footnote.weight(.bold) : .title3.weight(.heavy))
+                    .foregroundStyle(.white)
+            }
+            Text(verbatim: context.state.detail)
+                .font(isSmall ? .caption2 : .subheadline.weight(.medium))
+                .foregroundStyle(.secondary)
         }
-        .frame(width: size, height: size)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(repsLabel(state))
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+    }
+
+    private var title: Text {
+        switch context.state.phase {
+        case .counting: Text(verbatim: context.attributes.exerciseName)
+        case .paused: Text("متوقف")
+        case .resting: context.isStale ? Text("انتهت الراحة") : Text("راحة")
+        }
     }
 }
 
-// MARK: مساعدات
+/// "8 من 12"، أو عدّاد الراحة
+private struct ActivityNumber: View {
+    let state: WorkoutActivityAttributes.ContentState
+    let font: Font
 
+    var body: some View {
+        if let restEndsAt = state.restEndsAt {
+            Countdown(end: restEndsAt)
+                .font(font)
+                .frame(maxWidth: 120)
+        } else {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(verbatim: String(state.reps))
+                    .font(font)
+                    .monospacedDigit()
+                Text("من \(String(state.target))")
+                    .font(.subheadline.weight(.bold))
+            }
+            .foregroundStyle(.white)
+        }
+    }
+}
+
+/// الرقم وحده، للأماكن الضيقة
+private struct ShortNumber: View {
+    let state: WorkoutActivityAttributes.ContentState
+
+    var body: some View {
+        if let restEndsAt = state.restEndsAt {
+            Countdown(end: restEndsAt)
+                .frame(maxWidth: 48)
+        } else {
+            Text(verbatim: String(state.reps))
+                .monospacedDigit()
+                .foregroundStyle(state.phase.tint)
+        }
+    }
+}
+
+/// ينزل وحده حتى لو التطبيق مغلق، ويقف عند 0:00. الأرقام 1 2 3 مثل بقية التطبيق
+private struct Countdown: View {
+    let end: Date
+
+    var body: some View {
+        Text(timerInterval: min(.now, end)...end, countsDown: true, showsHours: false)
+            .monospacedDigit()
+            .multilineTextAlignment(.trailing)
+            .foregroundStyle(.white)
+            .environment(\.locale, Locale(identifier: "en_US_POSIX"))
+    }
+}
+
+/// شكل زر فقط: الضغط على شاشة القفل كلها يفتح التطبيق
+private struct ContinueLabel: View {
+    var body: some View {
+        Text("تابع التمرين")
+            .font(.headline)
+            .foregroundStyle(.black)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(Palette.orange, in: .capsule)
+    }
+}
+
+// MARK: الألوان
+
+/// ألوان التطبيق. الـ extension ما يقرأ Assets التطبيق
 private enum Palette {
-    static let lime = Color(red: 0.83, green: 1, blue: 0.23)
-    static let warn = Color(red: 1, green: 0.9, blue: 0)
+    static let orange = Color(red: 1, green: 0.416, blue: 0.122)
+    static let cream = Color(red: 1, green: 0.89, blue: 0.761)
 }
 
-private func repsLabel(_ state: WorkoutActivityAttributes.ContentState) -> String {
-    state.target > 0 ? "\(state.reps)/\(state.target)" : "\(state.reps)"
+private extension WorkoutActivityAttributes.ContentState.Phase {
+    var tint: Color { self == .paused ? Palette.cream : Palette.orange }
+
+    var symbol: String {
+        switch self {
+        case .counting: "figure.strengthtraining.traditional"
+        case .paused: "pause.fill"
+        case .resting: "timer"
+        }
+    }
 }
 
-private func cueIcon(_ state: WorkoutActivityAttributes.ContentState) -> String {
-    if state.setDone { return "checkmark.circle.fill" }
-    if state.isError { return "exclamationmark.triangle.fill" }
-    return "figure.strengthtraining.traditional"
+// MARK: Previews
+
+private extension WorkoutActivityAttributes {
+    static let sample = WorkoutActivityAttributes(exerciseName: "سكوات")
+}
+
+private extension WorkoutActivityAttributes.ContentState {
+    static let counting = Self(phase: .counting, detail: "المجموعة 2 من 3", reps: 8, target: 12)
+    static let paused = Self(phase: .paused, detail: "سكوات، المجموعة 2 من 3", reps: 8, target: 12)
+    static let resting = Self(phase: .resting, detail: "بعدها: المجموعة 3 من 3", reps: 12, target: 12,
+                              restEndsAt: .now.addingTimeInterval(42))
+}
+
+#Preview("شاشة القفل", as: .content, using: WorkoutActivityAttributes.sample) {
+    FitLiveActivity()
+} contentStates: {
+    WorkoutActivityAttributes.ContentState.counting
+    WorkoutActivityAttributes.ContentState.paused
+    WorkoutActivityAttributes.ContentState.resting
 }

@@ -15,6 +15,7 @@ final class TrainingViewModel {
     private(set) var isRepeating = false    // the last rep was wrong
     private(set) var isEndedEarly = false   // the user left, and sees what is saved
     private let knownExerciseIDs: Set<String>
+    let settings: AccessibilitySettings     // the user's choices in the accessibility settings
     var isEndConfirmPresented = false
 
     /// The workout asks its screen to close: the watch's "done" and "end" buttons use it.
@@ -28,7 +29,7 @@ final class TrainingViewModel {
     // Devices and voice
     var isWatchConnected = false
     var isVoiceAvailable = false
-    var isMuted = false
+    var isMuted: Bool               // starts from the settings, then the mute button changes it
     var isVoiceOverOn = false       // follows the phone, see `announcement`
 
     /// Called whenever there is something new to save.
@@ -44,13 +45,15 @@ final class TrainingViewModel {
     /// Starts from `progress`: a new workout, or one the user left earlier.
     /// The exercises in `knownExerciseIDs` go straight to the camera, without their explanation.
     init(plan: TrainingPlan = .fullBody, progress: WorkoutProgress = WorkoutProgress(),
-         knownExerciseIDs: Set<String> = [], state: WorkoutState? = nil) {
+         knownExerciseIDs: Set<String> = [], state: WorkoutState? = nil, settings: AccessibilitySettings = .load()) {
         var record = progress
         record.exerciseIndex = min(progress.exerciseIndex, plan.exercises.count - 1)
 
         self.plan = plan
         self.record = record
         self.knownExerciseIDs = knownExerciseIDs
+        self.settings = settings
+        isMuted = !settings.voiceGuidance
         clock = WorkoutClock(seconds: progress.seconds)
         let isKnown = knownExerciseIDs.contains(plan.exercises[record.exerciseIndex].id)
         let first = state ?? Self.openingState(for: record, isKnown: isKnown)

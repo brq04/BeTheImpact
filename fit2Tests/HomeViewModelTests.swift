@@ -7,9 +7,20 @@ import Testing
 struct HomeViewModelTests {
     private let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: .now) ?? .now
 
-    @Test func firstLaunchAsksForAPlan() {
+    @Test func firstLaunchSuggestsAPlan() {
         let home = HomeViewModel(store: .emptyPreview)
         #expect(home.state == .noPlan)
+        #expect(home.card.spokenText == "مقترحة للبداية. كامل الجسم. نحو 15 دقيقة. بدون أدوات")
+        #expect(!home.card.canEditPlan)
+
+        home.cardButtonTapped()
+        #expect(home.plan == .fullBody)
+        #expect(home.state == .ready)
+        #expect(home.path == [.plan])       // straight to today's list, not back to Home
+    }
+
+    @Test func anotherPlanCanBeChosenInstead() {
+        let home = HomeViewModel(store: .emptyPreview)
 
         home.choosePlan(.lowerBody)
         #expect(home.state == .ready)
@@ -21,7 +32,7 @@ struct HomeViewModelTests {
 
     @Test func aNewPlanOpensItsListFirst() {
         let home = HomeViewModel(store: .preview())
-        #expect(home.rows.map(\.title) == ["سكوات", "تمرين الضغط", "لانجز"])
+        #expect(home.todayPlan.exercises.map(\.name) == ["سكوات", "تمرين الضغط", "لانجز"])
 
         home.cardButtonTapped()
         #expect(home.path == [.plan])
@@ -140,17 +151,39 @@ struct HomeViewModelTests {
         home.finishWorkout()
 
         #expect(home.state == .done)
-        #expect(home.rows.map(\.status) == [.skipped, .done, .skipped])
+        #expect(home.todayPlan.exercises.map(\.status) == [.skipped, .done, .skipped])
     }
 
     // MARK: - The card and the lines under it
 
-    @Test func withoutAPlanTheLinesAreThePlans() throws {
+    @Test func withoutAPlanTheLinesAreTheOtherPlans() throws {
         let home = HomeViewModel(store: .emptyPreview)
-        #expect(home.rows.map(\.id) == ["fullBody", "lowerBody", "upperBody"])
+        #expect(home.rowsTitle == "خطط أخرى")
+        #expect(home.rows.map(\.id) == ["lowerBody", "upperBody"])      // the suggested one is on the card
 
         home.rowTapped(try #require(home.rows.last))
         #expect(home.path == [.planPicker(.upperBody)])
+    }
+
+    @Test func noTextIsSaidTwiceBeforeChoosingAPlan() {
+        let home = HomeViewModel(store: .emptyPreview)
+        let texts = [home.card.title, home.card.buttonTitle] + home.rows.map(\.title)
+        #expect(Set(texts).count == texts.count)
+    }
+
+    // MARK: - Changing the plan
+
+    @Test(arguments: [HomeState.ready, .inProgress, .done])
+    func thePlanCanBeChangedFromTheCard(state: HomeState) {
+        let home = HomeViewModel.preview(state)
+        #expect(home.card.canEditPlan)
+
+        home.editPlan()
+        #expect(home.path == [.planPicker(.fullBody)])      // the current one is already marked
+    }
+
+    @Test func theCardIsOneSentence() {
+        #expect(HomeViewModel.preview(.done).card.spokenText == "أنهيت تمرين اليوم. أحسنت، نورة. 87 عدّة صحيحة من 96")
     }
 
     @Test func finishingShowsTheScore() {
@@ -159,8 +192,9 @@ struct HomeViewModelTests {
         #expect(home.card.summary?.totalReps == 96)
         #expect(home.card.summary?.correctReps == 87)       // one mistake in every set
         #expect(home.card.buttonTitle == "كرّر التمرين")
-        #expect(home.rows[0].detail == "33 من 36 عدّة")
-        #expect(home.rows.allSatisfy { $0.status == .done })
+        #expect(home.todayPlan.exercises[0].progress == "33 من 36 عدّة")
+        #expect(home.todayPlan.exercises.allSatisfy { $0.status == .done })
+        #expect(home.planButtonTitle == "كرّر التمرين")
     }
 
     @Test func aPlanChosenAfterFinishingSaysWhatWillStart() {
@@ -170,7 +204,9 @@ struct HomeViewModelTests {
         #expect(home.card.summary == nil)
         #expect(home.card.lines == ["خطتك الآن:", "الجزء السفلي"])
         #expect(home.card.buttonTitle == "ابدأ الجزء السفلي")
-        #expect(home.rows.allSatisfy { $0.status == .upcoming })
+        #expect(home.rows.map(\.detail) == ["سكوات، لانجز، ديدلفت"])
+        #expect(home.todayPlan.exercises.allSatisfy { $0.status == .upcoming })
+        #expect(home.planButtonTitle == "ابدأ التمرين")
     }
 
     @Test func leavingEarlyShowsWhereTheUserStopped() {
@@ -179,8 +215,97 @@ struct HomeViewModelTests {
         let home = HomeViewModel(store: .preview(workout: progress))
         #expect(home.card.title == "تمرين الضغط")
         #expect(home.card.lines == ["المجموعة 2 من 3"])
-        #expect(home.rows.map(\.status) == [.done, .here, .upcoming])
-        #expect(home.rows[1].detail == "أنهيت مجموعة من 3")
+        #expect(home.todayPlan.exercises.map(\.status) == [.done, .here, .upcoming])
+        #expect(home.todayPlan.exercises[1].progress == "أنهيت مجموعة من 3")
+        #expect(home.planButtonTitle == "تابع التمرين")
+    }
+
+    @Test func withAPlanOneLineOpensTodaysExercises() throws {
+        let home = HomeViewModel(store: .preview())
+        let row = try #require(home.rows.first)
+        #expect(home.rows.count == 1)
+        #expect(row.title == "تمارين اليوم")
+        #expect(row.detail == "سكوات، تمرين الضغط، لانجز")
+
+        home.rowTapped(row)
+        #expect(home.path == [.plan])
+    }
+
+    // MARK: - Today's activity
+
+    @Test func activityStartsEmpty() {
+        #expect(HomeViewModel(store: .emptyPreview).activity == nil)
+
+        let activity = HomeViewModel(store: .preview()).activity
+        #expect(activity == TodayActivity(setsDone: 0, sets: 9, accuracy: nil))
+        #expect(activity?.accuracyText == "—")
+        #expect(activity?.spokenText == "نشاطك اليوم. المجموعات 0 من 9")
+    }
+
+    @Test func activityCountsOnlyFinishedSets() {
+        let sets = [SetResult(exerciseID: "squat", setNumber: 1, counted: 12, correct: 12),
+                    SetResult(exerciseID: "squat", setNumber: 2, counted: 12, correct: 11),
+                    SetResult(exerciseID: "squat", setNumber: 3, counted: 6, correct: 6)]     // left before the end
+        let progress = WorkoutProgress(exerciseIndex: 1, sets: sets)
+        let activity = HomeViewModel(store: .preview(workout: progress)).activity
+        #expect(activity?.setsDone == 2)
+        #expect(activity?.accuracyText == "97%")
+        #expect(activity?.spokenText == "نشاطك اليوم. المجموعات 2 من 9. العدّات الصحيحة 97 بالمئة")
+    }
+
+    @Test func activityMatchesTheSummaryAndStaysAfterChangingThePlan() {
+        let home = HomeViewModel.preview(.done)
+        #expect(home.activity?.setsProgress == 1)
+        #expect(home.activity?.accuracyText == "91%")       // 87 of 96
+
+        home.choosePlan(.lowerBody)
+        #expect(home.activity?.setsProgress == 1)           // what was done today is still done
+    }
+
+    // MARK: - Health
+
+    @Test func burnedCaloriesShowWithTheHeartRate() async {
+        let home = HomeViewModel.preview(.done)
+        #expect(home.activity?.health == nil)               // nothing until Health answers
+
+        await home.followHealth()
+        #expect(home.activity?.health == WorkoutHealth(calories: 84, heartRate: 124))
+        #expect(home.activity?.spokenText.hasSuffix("متوسط النبض 124. 84 سعرة") == true)
+    }
+
+    @Test(arguments: [0, 0.4])
+    func withoutBurnedCaloriesTheNumbersAreHidden(calories: Double) async {
+        let reader = SampleHealth(numbers: WorkoutHealth(calories: calories, heartRate: 124))
+        let home = HomeViewModel(store: .preview(workout: TrainingViewModel.preview(.summary).progress), healthReader: reader)
+        await home.followHealth()
+        #expect(home.activity?.health == nil)
+        #expect(home.activity?.spokenText == "نشاطك اليوم. المجموعات 9 من 9. العدّات الصحيحة 91 بالمئة")
+    }
+
+    @Test func aHeartRateOfZeroIsNotShown() {
+        #expect(WorkoutHealth(calories: 12, heartRate: 0)?.heartRate == nil)
+        #expect(WorkoutHealth(calories: 12)?.calories == 12)
+    }
+
+    @Test func healthIsOfferedOnlyUntilTheUserAnswers() async {
+        let asking = HomeViewModel(store: .preview(), healthReader: SampleHealth(isAsked: false))
+        await asking.followHealth()
+        #expect(asking.canAddHealth)
+        #expect(asking.activity?.health == nil)             // no workout yet, so no numbers
+
+        let query = asking.healthQuery
+        await asking.addHealth()
+        #expect(asking.healthQuery != query)                // Home reads Health again
+
+        let answered = HomeViewModel.preview(.ready)
+        await answered.followHealth()
+        #expect(!answered.canAddHealth)
+    }
+
+    @Test func activityStartsAgainTheNextDay() {
+        let store = DataStore.preview(workout: TrainingViewModel.preview(.summary).progress)
+        store.refreshToday(tomorrow)
+        #expect(HomeViewModel(store: store).activity?.setsDone == 0)
     }
 
     @Test func aUserWithoutANameIsNotCalledByAnEmptyOne() {

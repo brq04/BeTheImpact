@@ -17,6 +17,7 @@ struct MyApp: App {
                     ContentView()
                 } else {
                     OnboardingFlowView { didFinishOnboarding = true }
+                        .splash()
                 }
             }
             .appEnvironment()

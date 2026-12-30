@@ -8,9 +8,20 @@ struct HomeView: View {
         NavigationStack(path: $viewModel.path) {
             ScrollView {
                 VStack(spacing: 8) {
-                    HomeHeroCard(content: viewModel.card, onButtonTap: viewModel.cardButtonTapped)
+                    HomeHeroCard(content: viewModel.card, onButtonTap: viewModel.cardButtonTapped,
+                                 onEditPlan: viewModel.editPlan)
 
-                    VStack(spacing: 0) {
+                    if let activity = viewModel.activity {
+                        ActivityCard(activity: activity, onAddHealth: onAddHealth)
+                    }
+
+                    VStack(alignment: .leading, spacing: 0) {
+                        if let title = viewModel.rowsTitle {
+                            Text(title)
+                                .font(.title3.weight(.bold))
+                                .padding(.top, 12)
+                                .accessibilityAddTraits(.isHeader)
+                        }
                         ForEach(Array(viewModel.rows.enumerated()), id: \.element.id) { index, row in
                             if index > 0 {
                                 Divider()
@@ -31,6 +42,7 @@ struct HomeView: View {
             .navigationDestination(for: HomeRoute.self, destination: screen)
         }
         .onAppear { viewModel.connectWatch() }
+        .task(id: viewModel.healthQuery) { await viewModel.followHealth() }
         .onChange(of: scenePhase) {
             if scenePhase == .active {
                 viewModel.refreshToday()
@@ -49,6 +61,12 @@ struct HomeView: View {
                     .appEnvironment()
             }
         }
+    }
+
+    /// `nil` when there is nothing to ask for, which hides the line.
+    private var onAddHealth: (() -> Void)? {
+        guard viewModel.canAddHealth else { return nil }
+        return { Task { await viewModel.addHealth() } }
     }
 
     @ViewBuilder

@@ -45,19 +45,7 @@ struct OnboardingFlowView: View {
                         viewModel: CameraPermissionViewModel(
                             currentStep: viewModel.step(for: .camera),
                             totalSteps: viewModel.totalSteps,
-                            onContinue: viewModel.showTrialIntro,
-                            onBack: viewModel.goBack,
-                            onAccessibility: viewModel.showAccessibility
-                        )
-                    )
-                    .toolbar(.hidden, for: .navigationBar)
-                case .trialIntro:
-                    TrialIntroView(
-                        viewModel: TrialIntroViewModel(
-                            currentStep: viewModel.step(for: .trialIntro),
-                            totalSteps: viewModel.totalSteps,
-                            onStart: viewModel.startTrial,
-                            onSkip: viewModel.finish,
+                            onContinue: viewModel.finish,
                             onBack: viewModel.goBack,
                             onAccessibility: viewModel.showAccessibility
                         )
@@ -73,12 +61,6 @@ struct OnboardingFlowView: View {
                     .toolbar(.hidden, for: .navigationBar)
                 }
             }
-        }
-        .fullScreenCover(isPresented: $viewModel.isTrialPresented) {
-            TrainingView(viewModel: viewModel.trial,
-                         onFinish: viewModel.finishTrial,
-                         onLeave: viewModel.finishTrial)
-                .appEnvironment()
         }
     }
 }

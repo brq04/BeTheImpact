@@ -53,13 +53,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نقرأ نبضك من الساعة أثناء التمرين"
+            "value" : "نقرأ نبضك وسعراتك من الساعة، ونعرضها مع تمرينك."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We read your heart rate from your watch during workouts."
+            "value" : "We read your heart rate and calories from your watch and show them with your workout."
           }
         }
       }
@@ -89,6 +89,23 @@
           "stringUnit" : {
             "state" : "new",
             "value" : " Used for live pose analysis. Frames are processed locally and never saved."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Privacy - Photo Library Additions Usage Description",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نحفظ بطاقتك في صورك عندما تطلب ذلك. لا نرى بقية صورك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We save your card to your photos when you ask. We can't see your other photos."
           }
         }
       }

@@ -11,7 +11,8 @@ struct SplashView: View {
                 .scaledToFit()
                 .frame(width: 300, height: 300)
         }
-        .accessibilityHidden(true)      // VoiceOver already reads the screen under it, so it does not wait
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)        // a tap reaches the screen under it
     }
 }
 
@@ -23,11 +24,12 @@ extension View {
 
 private struct SplashModifier: ViewModifier {
     @State private var isShown = true
+    @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
 
     func body(content: Content) -> some View {
         content
             .overlay {
-                if isShown {
+                if isShown && !isVoiceOverOn {      // a VoiceOver user goes straight to the first screen
                     SplashView()
                         .transition(.opacity)
                 }

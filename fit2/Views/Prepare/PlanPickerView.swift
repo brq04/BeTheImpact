@@ -6,6 +6,10 @@ struct PlanDraft: Identifiable, Hashable {
     var planID: String?             // nil while it is a new plan
     var name: String
     var exerciseIDs: [String]
+    var amounts: [String: ExerciseAmount] = [:]     // by exercise id
+
+    /// What the plan asks for now: the user's choice, or the exercise's own.
+    func amount(of exercise: TrainingExercise) -> ExerciseAmount { amounts[exercise.id] ?? exercise.amount }
 }
 
 /// The user picks a plan: a ready one, or one they made.
@@ -91,11 +95,13 @@ struct PlanPickerView: View {
     }
 
     private func edit(_ plan: TrainingPlan) {
-        draft = PlanDraft(planID: plan.id, name: plan.title, exerciseIDs: plan.exercises.map(\.id))
+        draft = PlanDraft(planID: plan.id, name: plan.title, exerciseIDs: plan.exercises.map(\.id),
+                          amounts: Dictionary(uniqueKeysWithValues: plan.exercises.map { ($0.id, $0.amount) }))
     }
 
     private func saveDraft(_ draft: PlanDraft) {
-        selection = store.saveCustomPlan(id: draft.planID, name: draft.name, exerciseIDs: draft.exerciseIDs)
+        selection = store.saveCustomPlan(id: draft.planID, name: draft.name, exerciseIDs: draft.exerciseIDs,
+                                      amounts: draft.amounts)
         self.draft = nil                    // back to the list, with the new plan selected
     }
 

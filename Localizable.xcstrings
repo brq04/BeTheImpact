@@ -272,6 +272,7 @@
     },
     "%lld" : {},
     "%lld عدّات" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -958,6 +959,16 @@
       }
     },
     "WARNING: %@" : {},
+    "أبدأ بالكاميرا مباشرة، بدون شرح" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I start on the camera right away, with no explanation"
+          }
+        }
+      }
+    },
     "أبقِ خطتي" : {
       "localizations" : {
         "en" : {
@@ -1089,6 +1100,7 @@
       }
     },
     "أشرح الحركة أول مرة بس" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1098,7 +1110,18 @@
         }
       }
     },
+    "أشرح لك كل تمرين جديد قبل ما تبدأ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I explain every new exercise before you start"
+          }
+        }
+      }
+    },
     "أشرح لك كل حركة خطوة بخطوة" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1119,6 +1142,7 @@
       }
     },
     "أصحح لك بدون شرح" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1312,12 +1336,12 @@
         }
       }
     },
-    "أمسك الوزن عند كتفيك" : {
+    "أمسك الدمبل عند كتفيك" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Hold the weights at your shoulders"
+            "value" : "Hold the dumbbells at your shoulders"
           }
         }
       }
@@ -1373,6 +1397,7 @@
         }
       }
     },
+    "أنقص" : {},
     "أنهِ التمرين" : {
       "localizations" : {
         "en" : {
@@ -1597,6 +1622,7 @@
       }
     },
     "ابدأ التجربة" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1800,12 +1826,12 @@
         }
       }
     },
-    "ادفع الوزن حتى تمتد ذراعاك" : {
+    "ادفع الدمبل حتى تمتد ذراعاك" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Press the weight until your arms are straight"
+            "value" : "Press the dumbbell until your arms are straight"
           }
         }
       }
@@ -1943,32 +1969,32 @@
         }
       }
     },
-    "ارفع الوزن أكثر" : {
+    "ارفع الدمبل أكثر" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Lift the weight higher"
+            "value" : "Lift the dumbbell higher"
           }
         }
       }
     },
-    "ارفع الوزن نحو كتفك" : {
+    "ارفع الدمبل نحو كتفك" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Curl the weight toward your shoulder"
+            "value" : "Curl the dumbbell toward your shoulder"
           }
         }
       }
     },
-    "ارفع الوزن، ومرفقاك ملاصقان لجسمك" : {
+    "ارفع الدمبل، ومرفقاك ملاصقان لجسمك" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Curl the weight, elbows close to your body"
+            "value" : "Curl the dumbbell, elbows close to your body"
           }
         }
       }
@@ -2055,12 +2081,12 @@
         }
       }
     },
-    "اسحب الوزن نحو خصرك" : {
+    "اسحب الدمبل نحو خصرك" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Pull the weight toward your waist"
+            "value" : "Pull the dumbbell toward your waist"
           }
         }
       }
@@ -2193,16 +2219,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Use this plan"
-          }
-        }
-      }
-    },
-    "اعرف الجهاز" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Identify the machine"
           }
         }
       }
@@ -2638,6 +2654,7 @@
       }
     },
     "الشرح نفسه الذي يسبق كل تمرين" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2724,6 +2741,7 @@
         }
       }
     },
+    "العدّات في كل مجموعة" : {},
     "العدّة %@ من %@" : {
       "localizations" : {
         "ar" : {
@@ -2828,6 +2846,7 @@
       }
     },
     "الكاميرا تعدّ، وأصحّح لك بالصوت" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2873,26 +2892,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "The camera hasn't been enabled yet"
-          }
-        }
-      }
-    },
-    "اللغة" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Language"
-          }
-        }
-      }
-    },
-    "اللغة: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Language: %@"
           }
         }
       }
@@ -2967,6 +2966,26 @@
         }
       }
     },
+    "المستوى" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level"
+          }
+        }
+      }
+    },
+    "المستوى: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level: %@"
+          }
+        }
+      }
+    },
     "المقابض على مستوى صدرك." : {
       "localizations" : {
         "en" : {
@@ -3019,6 +3038,7 @@
       }
     },
     "النتيجة" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3166,23 +3186,23 @@
         }
       }
     },
-    "انحنِ إلى الأمام بظهر مستقيم، والوزن في يدك" : {
+    "انحنِ إلى الأمام بظهر مستقيم، والدمبل في يدك" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lean forward with a straight back, holding the weight"
+            "value" : "Lean forward with a straight back, holding the dumbbell"
           }
         }
       }
     },
-    "انحنِ للأمام بظهر مستقيم، والوزن في يدك" : {
+    "انحنِ للأمام بظهر مستقيم، والدمبل في يدك" : {
       "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Lean forward with a straight back, weight in hand"
+            "value" : "Lean forward with a straight back, dumbbell in hand"
           }
         }
       }
@@ -3467,12 +3487,12 @@
         }
       }
     },
-    "تجديف بالوزن" : {
+    "تجديف بالدمبل" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Weighted row"
+            "value" : "Dumbbell row"
           }
         }
       }
@@ -3487,12 +3507,12 @@
         }
       }
     },
-    "تحتاج وزن" : {
+    "تحتاج دمبل" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Needs weights"
+            "value" : "Needs dumbbells"
           }
         }
       }
@@ -3598,6 +3618,7 @@
       }
     },
     "تخطَّ التجربة" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3717,22 +3738,22 @@
         }
       }
     },
-    "ترفع الوزن فوق رأسك حتى تمتد ذراعاك" : {
+    "ترفع الدمبل فوق رأسك حتى تمتد ذراعاك" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Press the weights overhead until your arms are straight"
+            "value" : "Press the dumbbells overhead until your arms are straight"
           }
         }
       }
     },
-    "ترفع الوزن نحو كتفك ومرفقك ثابت" : {
+    "ترفع الدمبل نحو كتفك ومرفقك ثابت" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Curl the weight toward your shoulder, elbow still"
+            "value" : "Curl the dumbbell toward your shoulder, elbow still"
           }
         }
       }
@@ -3777,6 +3798,16 @@
         }
       }
     },
+    "تسحب الدمبل نحو خصرك وظهرك مستقيم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pull the dumbbell toward your waist, back straight"
+          }
+        }
+      }
+    },
     "تسحب المقبض لبطنك وأنت قاعد ورجولك قدامك." : {
       "localizations" : {
         "en" : {
@@ -3787,22 +3818,22 @@
         }
       }
     },
-    "تسحب الوزن نحو خصرك وظهرك مستقيم" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Pull the weight toward your waist, back straight"
-          }
-        }
-      }
-    },
     "تضم ذراعينك قدام صدرك وأنت قاعد." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "You bring your arms together in front of your chest, seated."
+          }
+        }
+      }
+    },
+    "تعرّف على الجهاز" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Identify the machine"
           }
         }
       }
@@ -4104,6 +4135,7 @@
       }
     },
     "جرّب %lld سكوات" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4209,16 +4241,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Depends on the exercise"
-          }
-        }
-      }
-    },
-    "حسنًا" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "OK"
           }
         }
       }
@@ -4402,6 +4424,7 @@
       }
     },
     "دقيقة واحدة تتعرّف فيها على سير كل تمرين." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4568,6 +4591,7 @@
         }
       }
     },
+    "زد" : {},
     "سأحفظ ما أنجزته، وتتابع الباقي لاحقًا من «تمريني»." : {
       "localizations" : {
         "en" : {
@@ -4660,6 +4684,7 @@
       }
     },
     "شرح الحركة" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4833,6 +4858,7 @@
         }
       }
     },
+    "طبّقها على كل التمارين" : {},
     "طريقة الاستخدام" : {
       "localizations" : {
         "en" : {
@@ -4895,6 +4921,7 @@
       }
     },
     "عدّات" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4935,6 +4962,7 @@
         }
       }
     },
+    "عدد المجموعات" : {},
     "عدّل «%@»" : {
       "localizations" : {
         "en" : {
@@ -4955,6 +4983,16 @@
         }
       }
     },
+    "عدّل ترتيب التمارين، وعدد المجموعات والعدّات لكل تمرين." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change the order of the exercises, and the sets and reps of each one."
+          }
+        }
+      }
+    },
     "عرفته من شكله. للتأكد صوّر لوحة الجهاز." : {
       "localizations" : {
         "en" : {
@@ -4965,7 +5003,18 @@
         }
       }
     },
+    "على حسبه أقرّر أبدأ لك بالشرح أو بالكاميرا مباشرة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Based on it, I decide whether to start with the explanation or go straight to the camera."
+          }
+        }
+      }
+    },
     "على حسبه أقرّر كم أشرح لك. تقدر تغيّره بأي وقت." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5005,16 +5054,17 @@
         }
       }
     },
-    "غيّر لغة التطبيق" : {
+    "غيّر مستواك" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Change the app language"
+            "state" : "translated",
+            "value" : "Change your level"
           }
         }
       }
     },
+    "غيّرها" : {},
     "فهمت" : {
       "localizations" : {
         "en" : {
@@ -5056,12 +5106,12 @@
         }
       }
     },
-    "قف والوزن في يديك أمام فخذيك" : {
+    "قف والدمبل في يديك أمام فخذيك" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Stand with the weights in front of your thighs"
+            "value" : "Stand with the dumbbells in front of your thighs"
           }
         }
       }
@@ -5402,16 +5452,6 @@
         }
       }
     },
-    "لغة التطبيق" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "App Language"
-          }
-        }
-      }
-    },
     "لف البار عشان ينفك" : {
       "localizations" : {
         "en" : {
@@ -5594,6 +5634,7 @@
       }
     },
     "ما أتقنته، وما نحسّنه" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5726,6 +5767,7 @@
       }
     },
     "متوسط" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6109,12 +6151,12 @@
         }
       }
     },
-    "يحتاج وزن" : {
+    "يحتاج دمبل" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Needs weights"
+            "value" : "Needs dumbbells"
           }
         }
       }
@@ -6169,6 +6211,7 @@
         }
       }
     },
+    "يفتح تغيير عدد المجموعات والعدّات" : {},
     "يكمل العدّ وحده حين أراك." : {
       "localizations" : {
         "en" : {
@@ -6195,6 +6238,207 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Let's go"
+          }
+        }
+      }
+    },
+    "أمسك الوزن عند كتفيك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hold the weights at your shoulders"
+          }
+        }
+      }
+    },
+    "ادفع الوزن حتى تمتد ذراعاك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Press the weight until your arms are straight"
+          }
+        }
+      }
+    },
+    "ارفع الوزن أكثر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lift the weight higher"
+          }
+        }
+      }
+    },
+    "ارفع الوزن نحو كتفك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Curl the weight toward your shoulder"
+          }
+        }
+      }
+    },
+    "ارفع الوزن، ومرفقاك ملاصقان لجسمك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Curl the weight, elbows close to your body"
+          }
+        }
+      }
+    },
+    "اسحب الوزن نحو خصرك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pull the weight toward your waist"
+          }
+        }
+      }
+    },
+    "اللغة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Language"
+          }
+        }
+      }
+    },
+    "اللغة: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Language: %@"
+          }
+        }
+      }
+    },
+    "انحنِ إلى الأمام بظهر مستقيم، والوزن في يدك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lean forward with a straight back, holding the weight"
+          }
+        }
+      }
+    },
+    "انحنِ للأمام بظهر مستقيم، والوزن في يدك" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lean forward with a straight back, weight in hand"
+          }
+        }
+      }
+    },
+    "تجديف بالوزن" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Weighted row"
+          }
+        }
+      }
+    },
+    "تحتاج وزن" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Needs weights"
+          }
+        }
+      }
+    },
+    "ترفع الوزن فوق رأسك حتى تمتد ذراعاك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Press the weights overhead until your arms are straight"
+          }
+        }
+      }
+    },
+    "ترفع الوزن نحو كتفك ومرفقك ثابت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Curl the weight toward your shoulder, elbow still"
+          }
+        }
+      }
+    },
+    "تسحب الوزن نحو خصرك وظهرك مستقيم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pull the weight toward your waist, back straight"
+          }
+        }
+      }
+    },
+    "حسنًا" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "غيّر لغة التطبيق" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Change the app language"
+          }
+        }
+      }
+    },
+    "قف والوزن في يديك أمام فخذيك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stand with the weights in front of your thighs"
+          }
+        }
+      }
+    },
+    "لغة التطبيق" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "App Language"
+          }
+        }
+      }
+    },
+    "يحتاج وزن" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Needs weights"
           }
         }
       }

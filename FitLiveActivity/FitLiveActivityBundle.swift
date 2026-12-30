@@ -12,5 +12,6 @@ import SwiftUI
 struct FitLiveActivityBundle: WidgetBundle {
     var body: some Widget {
         FitLiveActivity()
+        TodayWidget()
     }
 }

@@ -21,6 +21,16 @@ struct TrainingViewModelTests {
         }
     }
 
+    // MARK: - Accessibility settings
+
+    @Test func theVoiceFollowsTheSettings() {
+        #expect(!TrainingViewModel(settings: AccessibilitySettings()).isMuted)
+
+        let workout = TrainingViewModel(settings: AccessibilitySettings(voiceGuidance: false))
+        #expect(workout.isMuted)
+        #expect(workout.isCoachMuted)
+    }
+
     // MARK: - Position
 
     @Test func opensOnTheExplanation() {

@@ -28,7 +28,7 @@ final class RootViewModel {
 
     /// عدد خطوات الـ onboarding (تنقص خطوة لو ما في ساعة)
     var totalSteps: Int {
-        includesVibrationStep ? 4 : 3
+        includesVibrationStep ? 3 : 2
     }
 
     /// رقم الخطوة لكل شاشة، والترقيم يتعدّل لو اختفى درس الاهتزاز
@@ -37,7 +37,6 @@ final class RootViewModel {
         case .level: 1
         case .vibration: 2
         case .camera: includesVibrationStep ? 3 : 2
-        case .trialIntro: includesVibrationStep ? 4 : 3
         case .accessibility: 0
         }
     }
@@ -50,6 +49,7 @@ final class RootViewModel {
     /// من شاشة المستوى إلى درس الاهتزاز (لو في ساعة) أو الكاميرا مباشرة
     func levelSelected(_ level: FitnessLevel) {
         selectedLevel = level
+        FitnessLevel.saved = level
         path.append(includesVibrationStep ? .vibration : .camera)
     }
 
@@ -58,28 +58,9 @@ final class RootViewModel {
         path.append(.camera)
     }
 
-    /// من شاشة الكاميرا إلى مقدمة التجربة
-    func showTrialIntro() {
-        path.append(.trialIntro)
-    }
-
     /// من أي شاشة إلى إعدادات الوصول
     func showAccessibility() {
         path.append(.accessibility)
-    }
-
-    /// التجربة الحقيقية: ثلاث سكوات بالكاميرا، وبعدها ينتهي الـ onboarding
-    var isTrialPresented = false
-    private(set) var trial = TrainingViewModel(plan: .trial)
-
-    func startTrial() {
-        trial = TrainingViewModel(plan: .trial)
-        isTrialPresented = true
-    }
-
-    func finishTrial() {
-        isTrialPresented = false
-        finish()
     }
 
     /// نهاية الـ onboarding: ينتقل التطبيق للشاشة الرئيسية
