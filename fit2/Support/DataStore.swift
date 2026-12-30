@@ -60,13 +60,16 @@ final class DataStore {
 
     /// Creates a plan, or changes the one with this id. An empty name becomes "خطتي".
     @discardableResult
-    func saveCustomPlan(id: String?, name: String, exerciseIDs: [String]) -> TrainingPlan {
+    func saveCustomPlan(id: String?, name: String, exerciseIDs: [String],
+                        amounts: [String: ExerciseAmount] = [:]) -> TrainingPlan {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalName = trimmed.isEmpty ? String(localized: "خطتي") : trimmed
+        let amounts = amounts.filter { exerciseIDs.contains($0.key) }       // none left over from a deleted exercise
         if let id, let saved = customPlans.first(where: { $0.id == id }) {
-            let exercisesChanged = saved.exerciseIDs != exerciseIDs
+            let exercisesChanged = saved.exerciseIDs != exerciseIDs || saved.amounts != amounts
             saved.name = finalName
             saved.exerciseIDs = exerciseIDs
+            saved.amounts = amounts
             if let unfinishedSession, unfinishedSession.planID == id {
                 if exercisesChanged {
                     dropUnfinishedWorkout()         // its exercises are not the plan's any more
@@ -77,7 +80,7 @@ final class DataStore {
             save()
             return saved.plan
         }
-        let created = CustomPlan(name: finalName, exerciseIDs: exerciseIDs)
+        let created = CustomPlan(name: finalName, exerciseIDs: exerciseIDs, amounts: amounts)
         context.insert(created)
         customPlans.append(created)
         save()

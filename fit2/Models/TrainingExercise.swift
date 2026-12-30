@@ -101,6 +101,17 @@ extension TrainingExercise {
 
     static func with(id: String) -> TrainingExercise? { all.first { $0.id == id } }
 
+    var amount: ExerciseAmount { ExerciseAmount(sets: sets, reps: target) }
+
+    /// The same exercise with the sets and reps the user chose.
+    func applying(_ amount: ExerciseAmount?) -> TrainingExercise {
+        guard let amount else { return self }
+        var copy = self
+        copy.sets = amount.sets
+        copy.target = amount.reps
+        return copy
+    }
+
     var needsDumbbells: Bool { ["deadlift", "shoulder_press", "dumbbell_row", "bicep_curl"].contains(id) }
 
     /// One line for the exercise list.
