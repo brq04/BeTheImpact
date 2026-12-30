@@ -205,8 +205,12 @@ final class HomeViewModel {
 
     func openPlan() { path = [.plan] }
 
-    /// The sets and reps can be changed before a workout starts, not in the middle of one.
-    var canChangeVolume: Bool { store.canChangeVolume }
+    /// The exercises whose sets and reps can still change: all of them, or in the middle of a workout only the ones
+    /// after the exercise the user is on (that one, and the ones before it, already have their numbers).
+    var volumeEditableIDs: Set<String> {
+        guard let started = store.unfinishedSession else { return Set(plan.exercises.map(\.id)) }
+        return Set(plan.exercises.enumerated().filter { $0.offset > started.exerciseIndex }.map(\.element.id))
+    }
 
     func changeVolume(exerciseID: String, sets: Int, reps: Int) { store.setVolume(exerciseID: exerciseID, sets: sets, reps: reps) }
 

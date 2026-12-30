@@ -19,7 +19,7 @@ struct HomeView: View {
                         }
                     }
 
-                    if viewModel.state == .ready || viewModel.state == .done {
+                    if viewModel.state != .noPlan, !viewModel.volumeEditableIDs.isEmpty {
                         Button("عدّل المجموعات والعدّات", systemImage: "slider.horizontal.3") { viewModel.openPlan() }
                             .font(.body.weight(.bold))
                             .buttonStyle(.bordered)
@@ -60,9 +60,10 @@ struct HomeView: View {
             PlanPickerView(store: viewModel.store, selection: plan, onSave: viewModel.choosePlan)
         case .plan:
             PlanView(today: viewModel.todayPlan, buttonTitle: viewModel.planButtonTitle,
-                     onChangeVolume: viewModel.canChangeVolume ? { viewModel.changeVolume(exerciseID: $0, sets: $1, reps: $2) } : nil,
-                     onResetVolume: { viewModel.resetVolume(exerciseID: $0) },
                      onExplain: { viewModel.explain(exerciseID: $0) },
+                     editableIDs: viewModel.volumeEditableIDs,
+                     onChangeVolume: { viewModel.changeVolume(exerciseID: $0, sets: $1, reps: $2) },
+                     onResetVolume: { viewModel.resetVolume(exerciseID: $0) },
                      onStart: { viewModel.startWorkout() })
         case .explanation(let exercise):
             LearnView(exercise: exercise, buttonTitle: viewModel.card.buttonTitle,

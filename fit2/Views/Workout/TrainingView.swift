@@ -110,7 +110,8 @@ struct TrainingView: View {
                 .task { await viewModel.runRestTimer() }
         case .skipped:
             PlanView(today: viewModel.todayPlan, buttonTitle: viewModel.continueTitle,
-                     onReturn: viewModel.returnToSkipped, onStart: viewModel.continueAfterSkip)
+                     onReturn: viewModel.returnToSkipped, onChoose: viewModel.chooseExercise(id:),
+                     onStart: viewModel.continueAfterSkip)
                 .background(.black)
         case .summary:
             SummaryView(summary: viewModel.summary, headline: viewModel.summaryHeadline, onDone: onFinish)

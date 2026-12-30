@@ -6,8 +6,10 @@ struct PlanView: View {
     let buttonTitle: String
     var onReturn: () -> Void = {}
     var onExplain: ((String) -> Void)?      // nil hides the buttons
+    var editableIDs: Set<String>?           // the exercises whose sets and reps can change. nil: all of them
     var onChangeVolume: ((String, Int, Int) -> Void)?    // (exercise id, sets, reps). nil hides the button
     var onResetVolume: ((String) -> Void)?
+    var onChoose: ((String) -> Void)?       // after skipping: start this exercise. nil hides the button
 
     @State private var editing: PlanExercise?
     let onStart: () -> Void
@@ -67,7 +69,8 @@ struct PlanView: View {
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(tag.color)
                 }
-                if onChangeVolume != nil, exercise.progress == nil, exercise.status != .done {
+                if onChangeVolume != nil, editableIDs?.contains(exercise.id) ?? true,
+                   exercise.progress == nil, exercise.status != .done {
                     Button("عدّل المجموعات والعدّات") { editing = exercise }
                         .font(.subheadline.weight(.bold))
                         .tint(.white)
@@ -83,6 +86,8 @@ struct PlanView: View {
                 smallButton("عُد إليه", label: "عُد إلى \(exercise.name)", action: onReturn)
             } else if let onExplain {
                 smallButton("الشرح", label: "شرح \(exercise.name)") { onExplain(exercise.id) }
+            } else if exercise.canChoose, let onChoose {
+                smallButton("ابدأه", label: "ابدأ \(exercise.name)") { onChoose(exercise.id) }
             }
         }
         .padding(.vertical, 14)

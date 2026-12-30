@@ -309,4 +309,32 @@ struct TrainingViewModelTests {
         let known: Set = ["squat", "bicep_curl", "shoulder_press", "push_up", "lunge", "dumbbell_row", "deadlift"]
         #expect(known.isSuperset(of: plan.exercises.map(\.id)))
     }
+
+    // MARK: - Choosing after a skip
+
+    @Test func afterSkippingTheUserChoosesWhichExerciseToDoNext() {
+        let workout = countingWorkout()
+        workout.skipExercise()
+        #expect(workout.state == .skipped)
+
+        let lunge = workout.exercises[2]
+        workout.chooseExercise(id: lunge.id)
+
+        #expect(workout.progress.exerciseIndex == 2)
+        #expect(workout.exercise.id == lunge.id)
+        // The one between stays skipped, and nothing starts counting by itself
+        #expect(workout.progress.skippedIDs.contains(workout.exercises[1].id))
+        #expect(workout.state == .learning || workout.state == .positioning)
+    }
+
+    @Test func chooseDoesNothingOutsideTheSkippedScreenOrBackwards() {
+        let workout = countingWorkout()
+        workout.chooseExercise(id: workout.exercises[2].id)
+        #expect(workout.progress.exerciseIndex == 0)
+
+        workout.skipExercise()
+        workout.chooseExercise(id: workout.exercises[0].id)
+        #expect(workout.progress.exerciseIndex == 0)
+        #expect(workout.state == .skipped)
+    }
 }

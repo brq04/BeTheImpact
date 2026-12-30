@@ -51,17 +51,12 @@ final class DataStore {
     /// Goes up each time the user changes the sets or reps of an exercise.
     private(set) var volumeRevision = 0
 
-    /// Not while a workout is unfinished: its sets and reps stay as they were when it began.
-    var canChangeVolume: Bool { unfinishedSession == nil }
-
     func setVolume(exerciseID: String, sets: Int, reps: Int) {
-        guard canChangeVolume else { return }
         ExerciseVolume.save(exerciseID: exerciseID, sets: sets, reps: reps)
         volumeRevision += 1
     }
 
     func resetVolume(exerciseID: String) {
-        guard canChangeVolume else { return }
         ExerciseVolume.reset(exerciseID: exerciseID)
         volumeRevision += 1
     }

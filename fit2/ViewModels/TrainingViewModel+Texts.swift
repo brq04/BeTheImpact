@@ -66,7 +66,8 @@ extension TrainingViewModel {
             return PlanExercise(id: item.id, name: item.name, sets: item.sets, reps: item.target,
                                 progress: finishedSets.map { String(localized: "\($0) من \(item.sets.arabic)") },
                                 picture: item.picture, status: status,
-                                canReturn: isCurrent && status == .skipped)
+                                canReturn: isCurrent && status == .skipped,
+                                canChoose: index > record.exerciseIndex)
         })
     }
 

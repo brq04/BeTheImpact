@@ -107,6 +107,7 @@ struct PlanExercise: Identifiable {
     let picture: ExercisePicture
     let status: Status
     var canReturn = false
+    var canChoose = false       // after skipping: the user can start it now
 }
 
 /// The plan screen: the chosen plan, and where each exercise stands today.

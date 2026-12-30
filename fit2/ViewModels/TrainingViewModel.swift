@@ -307,6 +307,21 @@ final class TrainingViewModel {
         }
     }
 
+    /// After skipping: the user picks the exercise they want from the plan. The ones in between stay skipped.
+    func chooseExercise(id: String) {
+        guard state == .skipped, let target = exercises.firstIndex(where: { $0.id == id }),
+              target > record.exerciseIndex else { return }
+        record.saveSet(of: exercise)
+        for item in exercises[(record.exerciseIndex + 1)..<target] where !record.skippedIDs.contains(item.id) {
+            record.skippedIDs.append(item.id)
+        }
+        let isNew = !knownExerciseIDs.contains(id)
+        record.startSet(1, exerciseIndex: target)
+        isRepeating = false
+        if isNew { show(.learning) } else { startPositioning() }
+        onChange()
+    }
+
     func continueAfterSkip() {
         record.saveSet(of: exercise)
         if nextExercise == nil {
