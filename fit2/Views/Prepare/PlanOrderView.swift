@@ -18,7 +18,7 @@ struct PlanOrderView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("لتغيير عدد المجموعات والعدّات، اضغط على «غيّرها» تحت اسم التمرين.")
+                Text("عدّل ترتيب التمارين، وعدد المجموعات والعدّات لكل تمرين.")
                     .font(.subheadline)
                 nameField
                 header

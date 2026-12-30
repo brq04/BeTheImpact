@@ -121,8 +121,12 @@ final class DataStore {
         sessions.first { $0.finishedAt.map(isToday) ?? false }
     }
 
-    /// Exercises the user has trained before, so their explanation does not open again on its own.
-    var knownExerciseIDs: Set<String> { Set(sessions.flatMap(\.sets).map(\.exerciseID)) }
+    /// Exercises whose explanation does not open on its own: the ones the user has trained before,
+    /// or every exercise for an advanced user, who starts on the camera.
+    var knownExerciseIDs: Set<String> {
+        if FitnessLevel.saved.skipsExplanation { return Set(TrainingExercise.all.map(\.id)) }
+        return Set(sessions.flatMap(\.sets).map(\.exerciseID))
+    }
 
     /// The app can stay open for days, so it checks the date every time it comes back.
     func refreshToday(_ date: Date = .now) {

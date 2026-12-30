@@ -39,4 +39,13 @@ final class ProfileViewModel {
     var planText: String { plan?.title ?? String(localized: "اختر خطتك") }
 
     func choosePlan(_ plan: TrainingPlan) { store.choose(plan) }
+
+    // MARK: - Level
+
+    private(set) var level = FitnessLevel.saved
+
+    func chooseLevel(_ level: FitnessLevel) {
+        self.level = level
+        FitnessLevel.saved = level
+    }
 }

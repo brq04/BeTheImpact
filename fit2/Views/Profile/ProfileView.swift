@@ -59,6 +59,12 @@ struct ProfileView: View {
             .accessibilityLabel("الخطة: \(viewModel.planText)")
             .accessibilityHint("غيّر خطتك")
             Divider()
+            NavigationLink { LevelEditor(viewModel: viewModel) } label: {
+                SettingLine(title: "المستوى", value: viewModel.level.titleText)
+            }
+            .accessibilityLabel("المستوى: \(viewModel.level.titleText)")
+            .accessibilityHint("غيّر مستواك")
+            Divider()
             NavigationLink { AccessibilityEditor() } label: {
                 SettingLine(title: "إعدادات الوصول")
             }
@@ -122,6 +128,34 @@ private struct PlanEditor: View {
             viewModel.choosePlan(plan)
             dismiss()
         }
+    }
+}
+
+/// The level screen opened from the profile. A choice is saved right away.
+private struct LevelEditor: View {
+    let viewModel: ProfileViewModel
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("على حسبه أقرّر أبدأ لك بالشرح أو بالكاميرا مباشرة.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                VStack(spacing: 12) {
+                    ForEach(FitnessLevel.allCases) { level in
+                        OptionCard(title: level.title, subtitle: level.subtitle,
+                                   isSelected: viewModel.level == level) {
+                            viewModel.chooseLevel(level)
+                        }
+                    }
+                }
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("مستوى اللياقة")
+            }
+            .padding()
+        }
+        .navigationTitle("المستوى")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

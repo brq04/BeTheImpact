@@ -43,7 +43,7 @@ struct GymHomeView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom) {
-            GymPrimaryButton(title: "اعرف الجهاز", icon: "camera.fill", action: openCamera)
+            GymPrimaryButton(title: "تعرّف على الجهاز", icon: "camera.fill", action: openCamera)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 12)
                 .background(Color.ink)

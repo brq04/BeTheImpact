@@ -6,5 +6,4 @@ enum AppRoute: Hashable {
     case vibration
     case accessibility
     case camera
-    case trialIntro
 }

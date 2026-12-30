@@ -26,7 +26,7 @@ struct LevelView: View {
                     .foregroundStyle(.white)
                     .padding(.top, 28)
 
-                Text("على حسبه أقرّر كم أشرح لك. تقدر تغيّره بأي وقت.")
+                Text("على حسبه أقرّر أبدأ لك بالشرح أو بالكاميرا مباشرة.")
                     .font(Typography.callout)
                     .foregroundStyle(.white.opacity(0.6))
                     .padding(.top, 12)
@@ -34,15 +34,15 @@ struct LevelView: View {
                 VStack(spacing: 12) {
                     ForEach(FitnessLevel.allCases) { level in
                         OptionCard(
-                            title: title(for: level),
-                            subtitle: subtitle(for: level),
+                            title: level.title,
+                            subtitle: level.subtitle,
                             isSelected: viewModel.selectedLevel == level
                         ) {
                             viewModel.select(level)
                         }
                     }
                 }
-                // VoiceOver يعرف إن البطاقات الثلاث خيارات لسؤال واحد
+                // VoiceOver يعرف إن البطاقتين خيارات لسؤال واحد
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel("مستوى اللياقة")
                 .padding(.top, 48)
@@ -53,24 +53,6 @@ struct LevelView: View {
             }
             .padding(.horizontal, 28)
             .padding(.vertical, 20)
-        }
-    }
-
-    // MARK: - Content
-
-    private func title(for level: FitnessLevel) -> LocalizedStringKey {
-        switch level {
-        case .beginner: "مبتدئ"
-        case .intermediate: "متوسط"
-        case .advanced: "متمرّس"
-        }
-    }
-
-    private func subtitle(for level: FitnessLevel) -> LocalizedStringKey {
-        switch level {
-        case .beginner: "أشرح لك كل حركة خطوة بخطوة"
-        case .intermediate: "أشرح الحركة أول مرة بس"
-        case .advanced: "أصحح لك بدون شرح"
         }
     }
 }

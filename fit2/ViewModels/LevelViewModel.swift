@@ -18,7 +18,7 @@ final class LevelViewModel {
 
     init(
         currentStep: Int = 1,
-        totalSteps: Int = 4,
+        totalSteps: Int = 3,
         sound: SoundPlaying = SoundPlayer.shared,
         onNext: @escaping (FitnessLevel) -> Void = { _ in },
         onBack: @escaping () -> Void = {},

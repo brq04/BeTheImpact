@@ -6,7 +6,7 @@ import Foundation
 final class VibrationLessonViewModel {
     // حالة التقدّم
     let currentStep = 2
-    let totalSteps = 4
+    let totalSteps = 3
 
     let patterns = HapticPattern.allCases
 
