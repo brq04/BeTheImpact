@@ -69,4 +69,14 @@ struct WatchCommandTests {
         WatchMirror().apply(.finish, to: model)
         #expect(model.exitRequest == .leave)
     }
+
+    @Test func afterASkipTheWatchShowsTheExerciseThatComesNext() {
+        let model = workout(.counting)
+        let skipped = model.exercise.name
+        let next = model.nextExercise?.name
+        WatchMirror().apply(.skipExercise, to: model)
+        let snapshot = WatchMirror.snapshot(of: model)
+        #expect(snapshot.exerciseName == next)
+        #expect(snapshot.exerciseName != skipped)
+    }
 }

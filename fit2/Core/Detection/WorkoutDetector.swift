@@ -114,6 +114,12 @@ final class WorkoutDetector: ObservableObject {
     /// The user's mute button works at once. When the workout only leaves the camera (the last rep of a set
     /// goes straight to the rest), the coach finishes the number it is saying, so it is not cut in the middle.
     private func updateMute(_ viewModel: TrainingViewModel) {
+        // Skipping an exercise stops its voice and its recorded explanation right away, not after two seconds
+        if viewModel.state == .skipped {
+            muteAfter = nil
+            if !camera.isMuted || camera.isIntroBusy { camera.setMuted(true) }
+            return
+        }
         let shouldMute = viewModel.isCoachMuted
         if !shouldMute || viewModel.isMuted || viewModel.isEndConfirmPresented {
             muteAfter = nil

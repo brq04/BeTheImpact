@@ -69,11 +69,13 @@ final class WatchMirror: ObservableObject {
     /// What the watch shows.
     static func snapshot(of viewModel: TrainingViewModel) -> SessionSnapshot {
         var snapshot = SessionSnapshot()
-        snapshot.exerciseName = viewModel.exercise.name
+        // After a skip the watch shows the exercise that "start" opens next, not the one that was skipped
+        let shown = viewModel.state == .skipped ? (viewModel.nextExercise ?? viewModel.exercise) : viewModel.exercise
+        snapshot.exerciseName = shown.name
         snapshot.reps = viewModel.repsDone
-        snapshot.repsPerSet = viewModel.repsTarget
+        snapshot.repsPerSet = shown.target
         snapshot.set = viewModel.setNumber
-        snapshot.totalSets = viewModel.setsTotal
+        snapshot.totalSets = shown.sets
         snapshot.restDuration = viewModel.rest.total
         snapshot.corrections = viewModel.record.corrections
 
