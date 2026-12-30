@@ -34,11 +34,12 @@ final class WorkoutSession {
     }
 
     var plan: TrainingPlan {
-        if let ready = TrainingPlan.allCases.first(where: { $0.id == planID }) { return ready }
+        if let ready = TrainingPlan.allCases.first(where: { $0.id == planID }) { return ExerciseVolume.apply(to: ready) }
         if let planName, let planExerciseIDs {
-            return .custom(id: planID, name: planName, exercises: planExerciseIDs.compactMap(TrainingExercise.with(id:)))
+            return ExerciseVolume.apply(to: .custom(id: planID, name: planName,
+                                                    exercises: planExerciseIDs.compactMap(TrainingExercise.with(id:))))
         }
-        return .fullBody
+        return ExerciseVolume.apply(to: .fullBody)
     }
 
     var progress: WorkoutProgress {

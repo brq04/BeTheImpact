@@ -1,6 +1,66 @@
 {
   "sourceLanguage" : "ar",
   "strings" : {
+    "الكاميرا شغّالة، ولا يُحفظ أي تسجيل." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The camera is on, and nothing is recorded."
+          }
+        }
+      }
+    },
+    "عدّل المجموعات والعدّات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Edit sets and reps"
+          }
+        }
+      }
+    },
+    "عدّل مجموعات وعدّات %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Edit sets and reps of %@"
+          }
+        }
+      }
+    },
+    "المجموعات: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sets: %@"
+          }
+        }
+      }
+    },
+    "العدّات في كل مجموعة: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reps in each set: %@"
+          }
+        }
+      }
+    },
+    "ارجع إلى الأرقام الأصلية" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Back to the original numbers"
+          }
+        }
+      }
+    },
     "أولا" : {
       "localizations" : {
         "en" : {

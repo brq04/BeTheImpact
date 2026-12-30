@@ -205,6 +205,13 @@ final class HomeViewModel {
 
     func openPlan() { path = [.plan] }
 
+    /// The sets and reps can be changed before a workout starts, not in the middle of one.
+    var canChangeVolume: Bool { store.canChangeVolume }
+
+    func changeVolume(exerciseID: String, sets: Int, reps: Int) { store.setVolume(exerciseID: exerciseID, sets: sets, reps: reps) }
+
+    func resetVolume(exerciseID: String) { store.resetVolume(exerciseID: exerciseID) }
+
     /// Today's list opens right away, so the user does not go back to Home first.
     func choosePlan(_ plan: TrainingPlan) {
         store.choose(plan)

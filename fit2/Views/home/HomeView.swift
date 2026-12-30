@@ -18,6 +18,16 @@ struct HomeView: View {
                             HomeRowView(row: row) { viewModel.rowTapped(row) }
                         }
                     }
+
+                    if viewModel.state == .ready || viewModel.state == .done {
+                        Button("عدّل المجموعات والعدّات", systemImage: "slider.horizontal.3") { viewModel.openPlan() }
+                            .font(.body.weight(.bold))
+                            .buttonStyle(.bordered)
+                            .tint(.white)
+                            .buttonBorderShape(.capsule)
+                            .controlSize(.large)
+                            .padding(.vertical, 16)
+                    }
                 }
                 .padding(.horizontal)
             }
@@ -50,6 +60,8 @@ struct HomeView: View {
             PlanPickerView(store: viewModel.store, selection: plan, onSave: viewModel.choosePlan)
         case .plan:
             PlanView(today: viewModel.todayPlan, buttonTitle: viewModel.planButtonTitle,
+                     onChangeVolume: viewModel.canChangeVolume ? { viewModel.changeVolume(exerciseID: $0, sets: $1, reps: $2) } : nil,
+                     onResetVolume: { viewModel.resetVolume(exerciseID: $0) },
                      onExplain: { viewModel.explain(exerciseID: $0) },
                      onStart: { viewModel.startWorkout() })
         case .explanation(let exercise):

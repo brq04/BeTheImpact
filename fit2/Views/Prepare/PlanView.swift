@@ -6,6 +6,10 @@ struct PlanView: View {
     let buttonTitle: String
     var onReturn: () -> Void = {}
     var onExplain: ((String) -> Void)?      // nil hides the buttons
+    var onChangeVolume: ((String, Int, Int) -> Void)?    // (exercise id, sets, reps). nil hides the button
+    var onResetVolume: ((String) -> Void)?
+
+    @State private var editing: PlanExercise?
     let onStart: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -37,6 +41,11 @@ struct PlanView: View {
             AppButton(verbatim: buttonTitle, action: onStart)
                 .padding()
         }
+        .sheet(item: $editing) { exercise in
+            VolumeEditorView(exercise: exercise,
+                             onSave: { onChangeVolume?(exercise.id, $0, $1) },
+                             onReset: { onResetVolume?(exercise.id) })
+        }
     }
 
     private func row(_ exercise: PlanExercise) -> some View {
@@ -57,6 +66,13 @@ struct PlanView: View {
                     Text(tag.text)
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(tag.color)
+                }
+                if onChangeVolume != nil, exercise.progress == nil, exercise.status != .done {
+                    Button("عدّل المجموعات والعدّات") { editing = exercise }
+                        .font(.subheadline.weight(.bold))
+                        .tint(.white)
+                        .accessibilityLabel("عدّل مجموعات وعدّات \(exercise.name)")
+                        .padding(.top, 4)
                 }
             }
             .accessibilityElement(children: .combine)

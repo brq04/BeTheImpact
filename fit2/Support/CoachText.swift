@@ -3,7 +3,7 @@ import Foundation
 /// The same words the team's voice coach says (`AudioCoach.Phrase`),
 /// so the screen and the voice never disagree.
 enum CoachText {
-    static var intro: String { String(localized: "ضع الجوال عموديًا على سطح ثابت أمامك، وشاشته نحوك. سأرشدك لتقف في الوضع الصحيح.") }
+    static var intro: String { AudioCoach.Phrase.intro(for: nil) }
     static var ready: String { String(localized: "ممتاز، وضعك صحيح. يمكنك البدء.") }
     static var bodyNotVisible: String { String(localized: "لم أتمكن من رؤية جسمك بالكامل") }
     static var visibleAgain: String { String(localized: "أراك الآن") }

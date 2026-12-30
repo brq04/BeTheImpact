@@ -48,6 +48,13 @@ final class AudioCoach: NSObject, AVSpeechSynthesizerDelegate {
         /// Where to put the phone: it depends on the exercise (a push-up is on the floor, the others standing).
         /// Keep the words "ضع الجوال": the screen uses them to choose the phone picture.
         static func intro(for exercise: Exercise?) -> String {
+            "\(cameraOn) \(placement(for: exercise))"
+        }
+
+        /// The user must know the camera is on, and that nothing is kept.
+        static var cameraOn: String { String(localized: "الكاميرا شغّالة، ولا يُحفظ أي تسجيل.") }
+
+        private static func placement(for exercise: Exercise?) -> String {
             switch exercise {
             case .pushUp:
                 return String(localized: "ضع الجوال عموديًا على الأرض، وشاشته نحوك. سأرشدك لتأخذ الوضع الصحيح.")
