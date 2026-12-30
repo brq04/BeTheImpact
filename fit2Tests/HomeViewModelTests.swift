@@ -196,4 +196,32 @@ struct HomeViewModelTests {
             sets: [SetResult(exerciseID: "squat", setNumber: 1, counted: 12, correct: 10)], seconds: 600, isFinished: true))
         #expect(store.totals == ProfileTotals(workouts: 1, correctReps: 10, minutes: 10))
     }
+
+    // MARK: - Watch
+
+    @Test func theWatchShowsTodaysExerciseWhileNoWorkoutIsOpen() {
+        let home = HomeViewModel(store: .preview())
+        let snapshot = home.idleWatchSnapshot
+        #expect(snapshot.exerciseName == home.plan.exercises[0].name)
+        #expect(snapshot.totalSets == home.plan.exercises[0].sets)
+    }
+
+    @Test func startOnTheWatchStartsTodaysWorkout() {
+        let store = DataStore.preview(workout: TrainingViewModel.preview(.summary).progress)
+        store.refreshToday(tomorrow)
+        let home = HomeViewModel(store: store)
+
+        home.watchCommandWhileIdle(.start)
+
+        #expect(home.isWorkoutPresented)
+    }
+
+    @Test func otherWatchButtonsDoNothingWhileNoWorkoutIsOpen() {
+        let home = HomeViewModel(store: .preview())
+        home.watchCommandWhileIdle(.end)
+        #expect(!home.isWorkoutPresented)
+        let empty = HomeViewModel(store: .emptyPreview)
+        empty.watchCommandWhileIdle(.start)
+        #expect(!empty.isWorkoutPresented)
+    }
 }

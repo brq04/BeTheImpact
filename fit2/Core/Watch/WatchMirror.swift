@@ -35,7 +35,7 @@ final class WatchMirror: ObservableObject {
 
     private func stop() {
         // Back to "ready": the watch ends its workout session and stops using the battery
-        connector.send(SessionSnapshot())
+        connector.send(connector.idleSnapshot())
         connector.onReachabilityChange = nil
         connector.onCommand = nil
         LiveActivityManager.shared.endAll()

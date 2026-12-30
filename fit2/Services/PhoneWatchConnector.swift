@@ -14,6 +14,11 @@ final class PhoneWatchConnector: NSObject, WCSessionDelegate {
     var onHeartRate: ((Double) -> Void)?
     var onCommand: ((WatchCommand) -> Void)?
 
+    /// What the watch shows when no workout is open: today's exercise, not a made-up one.
+    var idleSnapshot: () -> SessionSnapshot = { SessionSnapshot() }
+    /// A watch button pressed while no workout is open on the phone ("start" starts today's workout).
+    var onIdleCommand: ((WatchCommand) -> Void)?
+
     override init() {
         super.init()
     }
@@ -112,7 +117,7 @@ final class PhoneWatchConnector: NSObject, WCSessionDelegate {
         Task { @MainActor in
             if let hr { self.onHeartRate?(hr) }
             if let commandRaw, let command = WatchCommand(rawValue: commandRaw) {
-                self.onCommand?(command)
+                if let handler = self.onCommand ?? self.onIdleCommand { handler(command) }
             }
         }
     }

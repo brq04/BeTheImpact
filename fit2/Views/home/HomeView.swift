@@ -30,9 +30,17 @@ struct HomeView: View {
             }
             .navigationDestination(for: HomeRoute.self, destination: screen)
         }
+        .onAppear { viewModel.connectWatch() }
         .onChange(of: scenePhase) {
-            if scenePhase == .active { viewModel.refreshToday() }
+            if scenePhase == .active {
+                viewModel.refreshToday()
+                viewModel.publishIdleToWatch()
+            }
         }
+        .onChange(of: viewModel.isWorkoutPresented) {
+            if !viewModel.isWorkoutPresented { viewModel.publishIdleToWatch() }
+        }
+        .onChange(of: viewModel.plan.id) { viewModel.publishIdleToWatch() }
         .fullScreenCover(isPresented: $viewModel.isWorkoutPresented) {
             if let workout = viewModel.workout {
                 TrainingView(viewModel: workout,

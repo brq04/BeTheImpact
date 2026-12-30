@@ -205,6 +205,38 @@ final class HomeViewModel {
 
     func openPlan() { path = [.plan] }
 
+    // MARK: - Watch while no workout is open
+
+    /// The watch shows today's exercise, and its "start" button starts the workout on the phone.
+    func connectWatch() {
+        let connector = PhoneWatchConnector.shared
+        connector.idleSnapshot = { [weak self] in self?.idleWatchSnapshot ?? SessionSnapshot() }
+        connector.onIdleCommand = { [weak self] command in self?.watchCommandWhileIdle(command) }
+        publishIdleToWatch()
+    }
+
+    func publishIdleToWatch() {
+        PhoneWatchConnector.shared.send(idleWatchSnapshot)
+    }
+
+    var idleWatchSnapshot: SessionSnapshot {
+        var snapshot = SessionSnapshot()
+        guard state != .noPlan else {
+            snapshot.exerciseName = String(localized: "اختر خطتك من الجوال")
+            return snapshot
+        }
+        let exercise = currentExercise
+        snapshot.exerciseName = exercise.name
+        snapshot.repsPerSet = exercise.target
+        snapshot.totalSets = exercise.sets
+        return snapshot
+    }
+
+    func watchCommandWhileIdle(_ command: WatchCommand) {
+        guard command == .start, state != .noPlan, !isWorkoutPresented else { return }
+        startWorkout()
+    }
+
     /// Today's list opens right away, so the user does not go back to Home first.
     func choosePlan(_ plan: TrainingPlan) {
         store.choose(plan)
