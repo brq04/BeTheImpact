@@ -19,19 +19,13 @@ struct PausedScreen: View {
                 leadingIcon: "pause.fill",
                 trailing: String(localized: "\(ar(snapshot.reps)) من \(ar(snapshot.repsPerSet))")
             )
-            ProgressRing(progress: 1, color: Color(white: 0.45), lineWidth: 7) {
-                Image(systemName: "pause.fill")
-                    .font(.system(size: 26))
-            }
-            .frame(maxWidth: 66, maxHeight: 66)
-            .accessibilityHidden(true)
             Spacer(minLength: 0)
-            Button("كمّل", systemImage: "play.fill", action: onResume)
+            Button("تابع", systemImage: "play.fill", action: onResume)
             .buttonStyle(PillButtonStyle(primary: true))
             .handGestureShortcut(.primaryAction)
             Button("تخطَّ التمرين", action: onSkip)
                 .buttonStyle(PillButtonStyle(primary: false))
-            Button("إنهاء", action: onEnd)
+            Button("أنهِ", action: onEnd)
                 .buttonStyle(PillButtonStyle(primary: false))
         }
         .accessibilityElement(children: .contain)

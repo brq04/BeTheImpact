@@ -13,10 +13,7 @@ struct ReadyScreen: View {
     var body: some View {
         VStack(spacing: 6) {
             Spacer(minLength: 0)
-            Image(systemName: "flame.fill")
-                .font(.system(size: 34))
-                .foregroundStyle(WatchTheme.orange)
-                .accessibilityHidden(true)
+            Kettlebell()
             Text(snapshot.exerciseName)
                 .font(.title3.bold())
             Text("\(ar(snapshot.totalSets)) مجموعات × \(ar(snapshot.repsPerSet))")

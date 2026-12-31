@@ -99,11 +99,14 @@ final class WatchMirror: ObservableObject {
         snapshot.restDuration = viewModel.rest.total
         snapshot.corrections = viewModel.record.corrections
 
-        let savedReps = viewModel.record.sets.reduce(0) { $0 + $1.counted }
+        // The same numbers as the summary on the phone
+        let summary = viewModel.summary
+        snapshot.goodReps = summary.correctReps
+        snapshot.totalReps = summary.totalReps
+
         if viewModel.isEndedEarly {
             // The user ended it from the watch or the phone: the watch shows "done" with its button
             snapshot.phase = .done
-            snapshot.goodReps = savedReps + viewModel.repsDone
             return snapshot
         }
         switch viewModel.state {
@@ -111,17 +114,14 @@ final class WatchMirror: ObservableObject {
             snapshot.phase = .ready
         case .counting, .counted, .wrong, .unsure, .lostFrame:
             snapshot.phase = .counting
-            snapshot.goodReps = savedReps + viewModel.repsDone
         case .paused:
             snapshot.phase = .paused
-            snapshot.goodReps = savedReps + viewModel.repsDone
         case .resting:
             snapshot.phase = .rest
-            snapshot.goodReps = savedReps
+            if !viewModel.isNextSetSameExercise { snapshot.nextExerciseName = viewModel.nextExercise?.name }
             snapshot.restEndsAt = Date().addingTimeInterval(Double(viewModel.rest.secondsLeft))
         case .summary:
             snapshot.phase = .done
-            snapshot.goodReps = savedReps
         }
         if viewModel.state == .wrong, !viewModel.fix.isEmpty { snapshot.correctionText = viewModel.fix }
         return snapshot
@@ -137,7 +137,7 @@ final class WatchMirror: ObservableObject {
             let exercise = ExerciseCorrection.exercise(withID: viewModel.exercise.id)
             return exercise.map { ExerciseCorrection.cue(for: $0, fix: viewModel.fix) } ?? .wrongForm
         case .unsure: return .notCounted
-        case .lostFrame: return .lost
+        case .lostFrame: return previous == .lostFrame ? nil : .lost     // once, not with every new instruction
         case .counting:
             switch previous {
             case .lostFrame: return .found

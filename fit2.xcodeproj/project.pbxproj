@@ -798,7 +798,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "FitCompanionWatch-Watch-App-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = FitCompanionWatch;
+				INFOPLIST_KEY_CFBundleDisplayName = "مدربي";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "نقرأ نبضك أثناء التمرين";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "نحفظ تمرينك في تطبيق الصحة";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
@@ -838,7 +838,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "FitCompanionWatch-Watch-App-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = FitCompanionWatch;
+				INFOPLIST_KEY_CFBundleDisplayName = "مدربي";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "نقرأ نبضك أثناء التمرين";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "نحفظ تمرينك في تطبيق الصحة";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";

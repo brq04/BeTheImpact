@@ -99,7 +99,7 @@
         }
       }
     },
-    "إنهاء" : {
+    "أنهِ" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -237,7 +237,17 @@
         }
       }
     },
-    "بنبّهك قبل النهاية بـ 10 ثواني" : {
+    "بعدها: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next: %@"
+          }
+        }
+      }
+    },
+    "أنبّهك قبل النهاية بـ 10 ثوانٍ" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -247,7 +257,7 @@
         }
       }
     },
-    "تخطّي الراحة" : {
+    "تخطَّ الراحة" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -337,7 +347,7 @@
         }
       }
     },
-    "خلصت" : {
+    "أنهيت" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -347,7 +357,7 @@
         }
       }
     },
-    "خلصت التمرين. %lld من %lld عدّة صحيحة. %@" : {
+    "أنهيت التمرين. %lld من %lld عدّة صحيحة. %@" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -403,7 +413,7 @@
         }
       }
     },
-    "قرّبي الجوال، وهو يعدّ معك بالصوت" : {
+    "قرّب الجوال، وهو يعدّ معك بالصوت" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -413,7 +423,7 @@
         }
       }
     },
-    "كمّل" : {
+    "تابع" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -479,7 +489,7 @@
         }
       }
     },
-    "وقّف" : {
+    "أوقف" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {

@@ -32,7 +32,7 @@ struct CountingScreen: View {
             .accessibilityLabel("\(snapshot.reps) من \(snapshot.repsPerSet)، المجموعة \(snapshot.set) من \(snapshot.totalSets)")
             .accessibilityAddTraits(.updatesFrequently)
             Spacer(minLength: 0)
-            Button("وقّف", systemImage: "pause.fill", action: onPause)
+            Button("أوقف", systemImage: "pause.fill", action: onPause)
             .buttonStyle(PillButtonStyle(primary: false))
             .handGestureShortcut(.primaryAction)
         }

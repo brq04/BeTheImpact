@@ -67,7 +67,9 @@ nonisolated struct SessionSnapshot: Codable, Equatable, Sendable {
     var totalSets: Int = 3
     var restEndsAt: Date? = nil
     var restDuration: Int = 60   // بالثواني
+    var nextExerciseName: String? = nil     // التمرين التالي، في الراحة اللي بعد آخر مجموعة
     var goodReps: Int = 0        // كل التكرارات الصحيحة في الجلسة
+    var totalReps: Int = 0       // كل التكرارات المحسوبة في الجلسة، الصحيحة والمصحّحة
     var corrections: Int = 0     // عدد التصحيحات في الجلسة
     var correctionText: String? = nil
     /// وقت الإرسال من الجوال. الساعة تتجاهل أي حالة أقدم من اللي عندها
@@ -77,8 +79,6 @@ nonisolated struct SessionSnapshot: Codable, Equatable, Sendable {
     var cue: HapticCue? = nil
     /// Unique id of the cue (milliseconds since 1970). The watch plays each id only once.
     var cueID: Int? = nil
-
-    var totalTarget: Int { repsPerSet * totalSets }
 
     func encoded() -> Data? {
         try? JSONEncoder().encode(self)
@@ -93,10 +93,10 @@ nonisolated struct SessionSnapshot: Codable, Equatable, Sendable {
 
 nonisolated enum WatchCommand: String, Sendable {
     case start      // ابدأ
-    case pause      // وقّف
-    case resume     // كمّل
-    case end        // إنهاء
-    case skipRest   // تخطّي الراحة
+    case pause      // أوقف
+    case resume     // تابع
+    case end        // أنهِ
+    case skipRest   // تخطَّ الراحة
     case finish     // تم (يرجع لشاشة جاهز)
     case skipExercise   // تخطّي التمرين
 }

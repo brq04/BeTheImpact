@@ -17,7 +17,7 @@ struct PhoneFarScreen: View {
                 .accessibilityHidden(true)
             Text("الجوال بعيد")
                 .font(.headline)
-            Text("قرّبي الجوال، وهو يعدّ معك بالصوت")
+            Text("قرّب الجوال، وهو يعدّ معك بالصوت")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
