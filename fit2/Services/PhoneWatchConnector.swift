@@ -79,7 +79,7 @@ final class PhoneWatchConnector: NSObject, WCSessionDelegate {
     func sendCueOnly(_ cue: HapticCue) -> Bool {
         let s = WCSession.default
         guard WCSession.isSupported(), s.activationState == .activated, s.isReachable else { return false }
-        var snapshot = SessionSnapshot()
+        var snapshot = SessionSnapshot(phase: .lesson)
         let now = Date()
         snapshot.sentAt = now
         snapshot.cue = cue

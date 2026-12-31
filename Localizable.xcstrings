@@ -2913,7 +2913,7 @@
         }
       }
     },
-    "الفخذ" : {
+    "أمام الفخذ" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3395,12 +3395,22 @@
         }
       }
     },
-    "اهتزازات مطابقة لـ Apple Watch. ودون ساعة، يهتزّ الجوال بالطريقة نفسها." : {
+    "اضغط «جرّب»، وتهتز ساعتك." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Vibrations matching Apple Watch. Without a watch, your phone vibrates the same way."
+            "state" : "translated",
+            "value" : "Tap “Try” and your watch vibrates."
+          }
+        }
+      }
+    },
+    "افتح «مدربي» على ساعتك، ثم اضغط «جرّب»." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open My Coach on your watch, then tap “Try”."
           }
         }
       }

@@ -54,6 +54,7 @@ final class WatchWorkoutViewModel: ObservableObject {
         case .rest: return .rest
         case .paused: return .paused
         case .done: return .done
+        case .lesson: return .lesson(playing: link.lessonCue)
         }
     }
 
@@ -101,7 +102,7 @@ final class WatchWorkoutViewModel: ObservableObject {
         switch phase {
         case .counting, .rest, .paused:
             if !workout.running { workout.start() }
-        case .ready:
+        case .ready, .lesson:
             if workout.running { workout.stop() }
         case .done:
             break

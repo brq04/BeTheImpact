@@ -6,8 +6,14 @@ protocol WatchHapticSending {
     /// هل الجوال مقترن بساعة؟
     var isWatchPaired: Bool { get }
 
+    /// هل تطبيقنا مفتوح على الساعة الحين؟ بدونه ما يوصل الاهتزاز
+    var isWatchAppOpen: Bool { get }
+
     /// يرسل النمط للساعة لو كانت متاحة الآن، ويرجع true لو تم الإرسال
     func send(_ pattern: HapticPattern) -> Bool
+
+    /// Opens the lesson on the watch, or takes the watch back to its first screen.
+    func showLesson(_ isShown: Bool)
 }
 
 /// درس الاهتزاز في الـ onboarding.
@@ -21,12 +27,18 @@ final class WatchHapticSender: WatchHapticSending {
     }
 
     var isWatchPaired: Bool { PhoneWatchConnector.shared.isPaired }
+    var isWatchAppOpen: Bool { PhoneWatchConnector.shared.isReachable }
 
     func send(_ pattern: HapticPattern) -> Bool {
         #if DEBUG
         print("⌚️ lesson cue=\(pattern.cue.rawValue) paired=\(isWatchPaired) reachable=\(PhoneWatchConnector.shared.isReachable)")
         #endif
         return PhoneWatchConnector.shared.sendCueOnly(pattern.cue)
+    }
+
+    func showLesson(_ isShown: Bool) {
+        let connector = PhoneWatchConnector.shared
+        connector.send(isShown ? SessionSnapshot(phase: .lesson) : connector.idleSnapshot())
     }
 }
 

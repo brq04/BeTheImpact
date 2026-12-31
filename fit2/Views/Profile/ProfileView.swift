@@ -102,7 +102,6 @@ struct ProfileView: View {
             .padding(24)
             .background(.black)
             .appEnvironment()
-            .environment(\.layoutDirection, Locale.appIsArabic ? .rightToLeft : .leftToRight)
             .dynamicTypeSize(.large)
         let renderer = ImageRenderer(content: picture)
         renderer.scale = 3

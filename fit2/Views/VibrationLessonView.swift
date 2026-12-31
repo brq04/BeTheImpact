@@ -26,7 +26,7 @@ struct VibrationLessonView: View {
                     .accessibilityAddTraits(.isHeader)
                     .padding(.top, 28)
 
-                Text("اهتزازات مطابقة لـ Apple Watch. ودون ساعة، يهتزّ الجوال بالطريقة نفسها.")
+                Text(instruction)
                     .font(Typography.body)
                     .foregroundStyle(.secondary)
                     .padding(.top, 12)
@@ -45,7 +45,7 @@ struct VibrationLessonView: View {
                             beats: pattern.beats,
                             tryLabel: tryLabel(for: pattern)
                         ) {
-                            viewModel.tryPattern(pattern)
+                            tryPattern(pattern)
                         }
                     }
                 }
@@ -59,9 +59,22 @@ struct VibrationLessonView: View {
             .padding(.horizontal)
             .padding(.vertical, 20)
         }
+        .onAppear(perform: viewModel.appeared)
+        .onDisappear(perform: viewModel.disappeared)
+    }
+
+    /// The text above the buttons changes when the watch app is closed, so VoiceOver has to say it.
+    private func tryPattern(_ pattern: HapticPattern) {
+        viewModel.tryPattern(pattern)
+        guard viewModel.needsWatchApp else { return }
+        AccessibilityNotification.Announcement(String(localized: "افتح «مدربي» على ساعتك، ثم اضغط «جرّب».")).post()
     }
 
     // MARK: - Content
+
+    private var instruction: LocalizedStringKey {
+        viewModel.needsWatchApp ? "افتح «مدربي» على ساعتك، ثم اضغط «جرّب»." : "اضغط «جرّب»، وتهتز ساعتك."
+    }
 
     private func title(for pattern: HapticPattern) -> LocalizedStringKey {
         switch pattern {

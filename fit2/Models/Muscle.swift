@@ -14,7 +14,7 @@ enum Muscle: String {
 
     var name: String {
         switch self {
-        case .quads: String(localized: "الفخذ")
+        case .quads: String(localized: "أمام الفخذ")
         case .hamstrings: String(localized: "خلف الفخذ")
         case .glutes: String(localized: "الأرداف")
         case .abs: String(localized: "البطن")

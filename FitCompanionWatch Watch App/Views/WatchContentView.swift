@@ -16,7 +16,8 @@ struct WatchContentView: View {
                 .containerBackground(viewModel.background, for: .navigation)
                 .toolbar(.hidden, for: .navigationBar)
         }
-        .environment(\.layoutDirection, .rightToLeft)
+        .environment(\.layoutDirection, Locale.appIsArabic ? .rightToLeft : .leftToRight)
+        .writingDirection(strategy: .layoutBased)
         .animation(.easeInOut(duration: 0.2), value: viewModel.screen.id)
         .onAppear(perform: viewModel.onAppear)
     }
@@ -40,6 +41,8 @@ struct WatchContentView: View {
                          onEnd: viewModel.end)
         case .done:
             DoneScreen(snapshot: snapshot, onFinish: viewModel.finish)
+        case .lesson(let playing):
+            LessonScreen(playing: playing)
         }
     }
 }

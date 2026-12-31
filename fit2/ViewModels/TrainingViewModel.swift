@@ -294,6 +294,8 @@ final class TrainingViewModel {
 
     /// Stops the camera and the counting, saves, and shows what the user did.
     func endEarly() {
+        // In the rest the set is already saved: move past it, or the summary counts it twice
+        if state == .resting { record.moveToNextSet(of: exercise, in: exercises) }
         isEndConfirmPresented = false
         isEndedEarly = true
         pause()
@@ -301,6 +303,11 @@ final class TrainingViewModel {
 
     func skipExercise() {
         isEndConfirmPresented = false
+        if state == .resting {
+            // After the last set nothing is left to skip, so the next exercise opens
+            guard isNextSetSameExercise else { return startNextSet() }
+            record.moveToNextSet(of: exercise, in: exercises)
+        }
         record.skippedIDs.append(exercise.id)
         show(.skipped)
     }

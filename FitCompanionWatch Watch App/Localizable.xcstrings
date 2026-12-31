@@ -518,6 +518,102 @@
           }
         }
       }
+    },
+    "الاهتزازات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibrations"
+          }
+        }
+      }
+    },
+    "اضغط «جرّب» في الجوال" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap “Try” on your phone"
+          }
+        }
+      }
+    },
+    "اشعر بها في معصمك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feel it on your wrist"
+          }
+        }
+      }
+    },
+    "lesson.correctRep" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عدّة صحيحة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correct rep"
+          }
+        }
+      }
+    },
+    "عدّة خاطئة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrong rep"
+          }
+        }
+      }
+    },
+    "انتهت المجموعة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set complete"
+          }
+        }
+      }
+    },
+    "نقرة واحدة خفيفة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One light tap"
+          }
+        }
+      }
+    },
+    "نقرتان متتاليتان" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two quick taps"
+          }
+        }
+      }
+    },
+    "اهتزاز طويل" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Long vibration"
+          }
+        }
+      }
     }
   },
   "version" : "1.3"

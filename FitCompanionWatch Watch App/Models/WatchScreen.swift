@@ -1,6 +1,6 @@
 //
 //  WatchScreen.swift  (watchOS)
-//  The seven watch screens from the design. The ViewModel decides which one is visible.
+//  The watch screens from the design. The ViewModel decides which one is visible.
 //
 
 import Foundation
@@ -13,6 +13,7 @@ enum WatchScreen: Equatable {
     case paused
     case done
     case phoneFar
+    case lesson(playing: HapticCue?)
 
     /// Stable identifier used to animate between screens.
     var id: String {
@@ -24,6 +25,7 @@ enum WatchScreen: Equatable {
         case .paused: return "paused"
         case .done: return "done"
         case .phoneFar: return "phoneFar"
+        case .lesson: return "lesson"
         }
     }
 }

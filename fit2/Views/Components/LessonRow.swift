@@ -67,7 +67,7 @@ struct LessonRow: View {
 
     private var tryButton: some View {
         Button(action: onTry) {
-            Label("جرّب", systemImage: "iphone.radiowaves.left.and.right")
+            Label("جرّب", systemImage: "applewatch.radiowaves.left.and.right")
         }
         .smallButton()
         .accessibilityLabel(tryLabel)

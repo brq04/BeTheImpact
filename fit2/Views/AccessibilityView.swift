@@ -59,7 +59,7 @@ struct AccessibilityView: View {
             }
 
             SettingRow(
-                symbol: "iphone.radiowaves.left.and.right",
+                symbol: "applewatch.radiowaves.left.and.right",
                 title: "اهتزاز مع كل عدّة",
                 subtitle: "اهتزازات الساعة نفسها التي تعرفها"
             ) {

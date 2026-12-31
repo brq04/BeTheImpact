@@ -14,7 +14,7 @@ extension View {
 #Preview {
     HStack {
         Button("الشرح", action: {})
-        Button { } label: { Label("جرّب", systemImage: "iphone.radiowaves.left.and.right") }
+        Button { } label: { Label("جرّب", systemImage: "applewatch.radiowaves.left.and.right") }
     }
     .smallButton()
     .padding()

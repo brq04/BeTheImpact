@@ -19,10 +19,15 @@ final class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
     @Published private(set) var correction: Correction? = nil
     /// شاشة "الجوال بعيد"
     @Published private(set) var phoneFar = false
+    /// الاهتزاز اللي يشتغل الحين في درس الاهتزازات
+    @Published private(set) var lessonCue: HapticCue? = nil
 
     /// كم ثانية تبقى شاشة التصحيح
     private let correctionDuration: Duration = .seconds(2.5)
     private var correctionTask: Task<Void, Never>?
+    /// كم ثانية يبقى الصف مضيء في درس الاهتزازات
+    private let lessonCueDuration: Duration = .seconds(1.6)
+    private var lessonTask: Task<Void, Never>?
     /// Ids of the cues already played (the last 20)
     private var playedCueIDs: [Int] = []
     /// A cue older than this (seconds) is no longer meaningful, e.g. the app was just reopened
@@ -82,7 +87,9 @@ final class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
 
         HapticPlayer.play(cue)
 
-        if cue.isError {
+        if received.phase == .lesson {
+            showLessonCue(cue)      // في الدرس يضيء صفه بس، بدون شاشة التصحيح الحمراء
+        } else if cue.isError {
             showCorrection(Correction(text: received.correctionText ?? cue.arabicName, cue: cue))
         } else if cue == .good || cue == .setDone || cue == .workoutDone || cue == .restOver {
             // أي تقدّم يلغي شاشة التصحيح
@@ -103,6 +110,16 @@ final class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
             try? await Task.sleep(for: correctionDuration)
             guard !Task.isCancelled else { return }
             self?.correction = nil
+        }
+    }
+
+    private func showLessonCue(_ cue: HapticCue) {
+        lessonCue = cue
+        lessonTask?.cancel()
+        lessonTask = Task { [weak self, lessonCueDuration] in
+            try? await Task.sleep(for: lessonCueDuration)
+            guard !Task.isCancelled else { return }
+            self?.lessonCue = nil
         }
     }
 

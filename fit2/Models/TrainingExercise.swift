@@ -22,7 +22,7 @@ struct TrainingExercise: Identifiable, Hashable {
         String(localized: "\(sets.counted(.set))، في كل مجموعة \(target.counted(.rep))")
     }
 
-    /// "الفخذ والأرداف، والبطن للثبات"
+    /// "أمام الفخذ والأرداف، والبطن للثبات"
     var musclesText: String {
         let main = muscles.map(\.name).formatted(.list(type: .and).locale(.app))
         let steady = support.map(\.name).formatted(.list(type: .and).locale(.app))
@@ -78,7 +78,7 @@ extension TrainingExercise {
 
     static let row = TrainingExercise(
         id: "dumbbell_row", name: String(localized: "تجديف بالوزن"),
-        muscles: [.upperBack], support: [.biceps],
+        muscles: [.upperBack, .biceps], support: [.lowerBack],
         steps: [String(localized: "انحنِ إلى الأمام بظهر مستقيم، والوزن في يدك"),
                 String(localized: "اسحبه نحو خصرك"),
                 String(localized: "أنزله ببطء")],

@@ -164,6 +164,44 @@ struct TrainingViewModelTests {
         #expect(workout.progress.sets.count == 1)
     }
 
+    @Test func endingDuringTheRestCountsTheSetOnce() {
+        let workout = countingWorkout()
+        finishSet(workout)
+        let reps = workout.summary.totalReps
+        workout.close()
+        workout.endEarly()
+        #expect(workout.summary.totalReps == reps)
+        #expect(workout.progress.sets.count == 1)
+        #expect(workout.progress.setNumber == 2)            // continues later from the next set
+        #expect(workout.progress.repsDone == 0)
+    }
+
+    @Test func skippingDuringTheRestCountsTheSetOnce() {
+        let workout = countingWorkout()
+        finishSet(workout)
+        let reps = workout.summary.totalReps
+        workout.skipExercise()
+        #expect(workout.state == .skipped)
+        #expect(workout.summary.totalReps == reps)
+
+        workout.returnToSkipped()
+        #expect(workout.setNumber == 2)                     // not back in the set that is done
+        #expect(workout.repsDone == 0)
+
+        workout.skipExercise()
+        workout.continueAfterSkip()
+        #expect(workout.exercise == .pushUp)
+        #expect(workout.summary.totalReps == reps)
+    }
+
+    @Test func skippingAfterTheLastSetOpensTheNextExercise() {
+        let workout = countingWorkout(set: 3)
+        finishSet(workout)
+        workout.skipExercise()
+        #expect(workout.exercise == .pushUp)
+        #expect(workout.progress.skippedIDs.isEmpty)        // the finished exercise is not "skipped"
+    }
+
     @Test func aNewExerciseWaitsOnItsExplanation() {
         let workout = countingWorkout(set: 3)
         finishSet(workout)

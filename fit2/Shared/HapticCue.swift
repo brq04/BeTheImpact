@@ -56,6 +56,7 @@ nonisolated enum SessionPhase: String, Codable, Sendable {
     case rest       // الراحة
     case paused     // متوقف
     case done       // خلصت
+    case lesson     // درس الاهتزازات في بداية التطبيق
 }
 
 nonisolated struct SessionSnapshot: Codable, Equatable, Sendable {

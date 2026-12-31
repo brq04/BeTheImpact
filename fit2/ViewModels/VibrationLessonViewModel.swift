@@ -10,29 +10,40 @@ final class VibrationLessonViewModel {
 
     let patterns = HapticPattern.allCases
 
-    private let haptics: HapticPlaying
+    /// تطبيق الساعة مقفل، فالشاشة تقول افتحه. الاهتزاز في الساعة فقط، والجوال ما يهتز أبدًا
+    private(set) var needsWatchApp = false
+
     private let sound: SoundPlaying
+    private let watch: WatchHapticSending
     private let onContinue: () -> Void
     private let onBack: () -> Void
     private let onAccessibility: () -> Void
 
     init(
-        haptics: HapticPlaying = HapticPlayer.shared,
         sound: SoundPlaying = SoundPlayer.shared,
+        watch: WatchHapticSending = WatchHapticSender.shared,
         onContinue: @escaping () -> Void = {},
         onBack: @escaping () -> Void = {},
         onAccessibility: @escaping () -> Void = {}
     ) {
-        self.haptics = haptics
         self.sound = sound
+        self.watch = watch
         self.onContinue = onContinue
         self.onBack = onBack
         self.onAccessibility = onAccessibility
     }
 
-    /// "جرّب": يشغّل الاهتزاز الخاص بالنمط
+    /// الساعة تعرض الدرس نفسه طول ما الشاشة مفتوحة
+    func appeared() {
+        watch.showLesson(true)
+        needsWatchApp = !watch.isWatchAppOpen
+    }
+
+    func disappeared() { watch.showLesson(false) }
+
+    /// "جرّب": يشغّل الاهتزاز الخاص بالنمط على الساعة
     func tryPattern(_ pattern: HapticPattern) {
-        haptics.play(pattern)
+        needsWatchApp = !watch.send(pattern)
     }
 
     /// "فهمت"

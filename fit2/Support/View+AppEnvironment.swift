@@ -6,9 +6,18 @@ extension View {
     /// Used by the app and by previews.
     func appEnvironment() -> some View {
         environment(\.locale, .app)
+            .environment(\.layoutDirection, .app)
+            // Every text follows the app's direction. By default the text decides, and one made only of
+            // inserted parts ("%@. %@، %@.") has no letters of its own, so it came out left to right.
+            .writingDirection(strategy: .layoutBased)
             .preferredColorScheme(.dark)
             .tint(Color.brand)
     }
+}
+
+extension LayoutDirection {
+    /// Right to left in Arabic, left to right in English.
+    static var app: LayoutDirection { Locale.appIsArabic ? .rightToLeft : .leftToRight }
 }
 
 extension Locale {
