@@ -15,6 +15,7 @@ struct MyApp: App {
             Group {
                 if didFinishOnboarding {
                     ContentView()
+                        .task { await WorkoutReminder.setUp() }     // تعديل: تذكير التمرين كل يوم ٩ الصبح
                 } else {
                     OnboardingFlowView { didFinishOnboarding = true }
                         .splash()

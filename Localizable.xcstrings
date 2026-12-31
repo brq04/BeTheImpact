@@ -6755,6 +6755,26 @@
           }
         }
       }
+    },
+    "تذكير التمرين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Workout reminder"
+          }
+        }
+      }
+    },
+    "لا تنسَ تمرينك اليوم. خطتك جاهزة." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Don't forget your workout today. Your plan is ready."
+          }
+        }
+      }
     }
   },
   "version" : "1.3"
