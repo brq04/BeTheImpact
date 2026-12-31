@@ -184,12 +184,16 @@ final class DataStore {
         updateWidget()
     }
 
+    /// If the saved file cannot be opened, the app still works with an empty store in memory.
+    /// Stopping here would close the app at every launch, with no way out for the user.
     private static func makeContainer(inMemory: Bool) -> ModelContainer {
         do {
             return try ModelContainer(for: UserProfile.self, WorkoutSession.self, SetLog.self, CustomPlan.self,
                                       configurations: ModelConfiguration(isStoredInMemoryOnly: inMemory))
         } catch {
-            fatalError("Could not open the saved data: \(error)")
+            guard !inMemory else { fatalError("Could not create the data store: \(error)") }
+            assertionFailure("Could not open the saved data: \(error)")
+            return makeContainer(inMemory: true)
         }
     }
 }

@@ -21,14 +21,14 @@ struct CameraPermissionView: View {
                 )
 
                 Text("أحتاج الكاميرا")
-                    .font(Typography.title.weight(.bold))
+                    .font(Typography.largeTitle.weight(.heavy))
                     .foregroundStyle(.white)
                     .accessibilityAddTraits(.isHeader)
                     .padding(.top, 28)
 
                 Text("لأعدّ معك وأصحّح حركتك. ودونها أعدّ لك بالوقت.")
-                    .font(Typography.callout)
-                    .foregroundStyle(.white.opacity(0.6))
+                    .font(Typography.body)
+                    .foregroundStyle(.secondary)
                     .padding(.top, 12)
 
                 cameraBox
@@ -39,14 +39,16 @@ struct CameraPermissionView: View {
 
                 Spacer()
 
-                if viewModel.isCameraOn {
-                    PrimaryButton(title: "متابعة", action: viewModel.continueTapped)
-                } else {
-                    PrimaryButton(title: "اسمح بالكاميرا", action: viewModel.allowTapped)
-                    SecondaryButton(title: "ليس الآن", action: viewModel.continueTapped)
+                VStack(spacing: 8) {
+                    if viewModel.isCameraOn {
+                        AppButton(title: "متابعة", action: viewModel.continueTapped)
+                    } else {
+                        AppButton(title: "اسمح بالكاميرا", action: viewModel.allowTapped)
+                        AppButton(title: "ليس الآن", kind: .secondary, action: viewModel.continueTapped)
+                    }
                 }
             }
-            .padding(.horizontal, 28)
+            .padding(.horizontal)
             .padding(.vertical, 20)
         }
         .onAppear { viewModel.onAppear() }
@@ -64,19 +66,19 @@ struct CameraPermissionView: View {
     /// مربع الكاميرا: أيقونة وهو ينتظر الإذن، ثم البث الحي
     private var cameraBox: some View {
         ZStack {
-            Color.white.opacity(0.06)
+            Color(.cardBackground)
 
             if viewModel.isCameraOn {
                 CameraPreview(session: viewModel.session)
             } else {
                 Image(systemName: "camera.fill")
                     .font(Typography.largeTitle)
-                    .foregroundStyle(.white.opacity(0.3))
+                    .foregroundStyle(.secondary)
             }
         }
-        .frame(height: 230)
+        .frame(height: 212)
         .frame(maxWidth: .infinity)
-        .clipShape(.rect(cornerRadius: 28))
+        .clipShape(.rect(cornerRadius: .cardCorner))
         .overlay(alignment: .bottomLeading) {
             if viewModel.isCameraOn {
                 Label("هكذا أراك", systemImage: "eye")
@@ -104,4 +106,5 @@ struct CameraPermissionView: View {
 
 #Preview {
     CameraPermissionView()
+        .appEnvironment()
 }

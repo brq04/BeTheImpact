@@ -21,23 +21,21 @@ struct VibrationLessonView: View {
                 )
 
                 Text("ثلاثة اهتزازات فقط")
-                    .font(Typography.title.weight(.bold))
+                    .font(Typography.largeTitle.weight(.heavy))
                     .foregroundStyle(.white)
                     .accessibilityAddTraits(.isHeader)
                     .padding(.top, 28)
 
                 Text("اهتزازات مطابقة لـ Apple Watch. ودون ساعة، يهتزّ الجوال بالطريقة نفسها.")
-                    .font(Typography.callout)
-                    .foregroundStyle(.white.opacity(0.6))
+                    .font(Typography.body)
+                    .foregroundStyle(.secondary)
                     .padding(.top, 12)
 
                 // بطاقة وحدة تجمع الصفوف الثلاثة بخطوط فاصلة
                 VStack(spacing: 0) {
                     ForEach(Array(viewModel.patterns.enumerated()), id: \.element) { index, pattern in
                         if index > 0 {
-                            Rectangle()
-                                .fill(.white.opacity(0.08))
-                                .frame(height: 1)
+                            Divider()
                         }
 
                         LessonRow(
@@ -51,14 +49,14 @@ struct VibrationLessonView: View {
                         }
                     }
                 }
-                .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 28))
+                .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
                 .padding(.top, 40)
 
                 Spacer()
 
-                PrimaryButton(title: "فهمت", action: viewModel.continueTapped)
+                AppButton(title: "فهمت", action: viewModel.continueTapped)
             }
-            .padding(.horizontal, 28)
+            .padding(.horizontal)
             .padding(.vertical, 20)
         }
     }
@@ -93,4 +91,5 @@ struct VibrationLessonView: View {
 
 #Preview {
     VibrationLessonView()
+        .appEnvironment()
 }

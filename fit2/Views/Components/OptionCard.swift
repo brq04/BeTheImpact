@@ -16,7 +16,7 @@ struct OptionCard: View {
                         .foregroundStyle(.white)
                     Text(subtitle)
                         .font(Typography.callout)
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(.secondary)
                 }
 
                 Spacer(minLength: 0)
@@ -28,25 +28,22 @@ struct OptionCard: View {
             .padding(.horizontal, 20)
             .padding(.vertical, 24)
             .frame(maxWidth: .infinity)
-            .background(RoundedRectangle(cornerRadius: 24).fill(.white.opacity(0.06)))
-            .overlay(
-                RoundedRectangle(cornerRadius: 24)
-                    .strokeBorder(
-                        isSelected ? Color.flameOrange : Color.white.opacity(0.1),
-                        lineWidth: isSelected ? 2 : 1
-                    )
-            )
+            .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
+            .overlay {
+                if isSelected {
+                    RoundedRectangle(cornerRadius: .cardCorner).strokeBorder(Color.brand, lineWidth: 2)
+                }
+            }
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
+    /// نفس علامة «اختر خطتك»: دائرة فارغة، وعلامة صح للمختار فقط
     private var checkmark: some View {
-        Image(systemName: "checkmark")
-            .font(Typography.footnote.weight(.bold))
-            .foregroundStyle(isSelected ? Color.screenBackground : Color.white.opacity(0.4))
-            .frame(width: 32, height: 32)
-            .background(isSelected ? Color.flameOrange : Color.white.opacity(0.12), in: Circle())
+        Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+            .font(Typography.title2)
+            .foregroundStyle(isSelected ? Color.brand : Color.white.opacity(0.4))
     }
 }
 
@@ -56,6 +53,5 @@ struct OptionCard: View {
         OptionCard(title: "متوسط", subtitle: "أشرح الحركة أول مرة بس", isSelected: false) {}
     }
     .padding()
-    .background(Color.screenBackground)
-    .environment(\.layoutDirection, .rightToLeft)
+    .appEnvironment()
 }

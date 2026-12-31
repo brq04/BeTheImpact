@@ -299,6 +299,16 @@
       }
     },
     "+%lld" : {},
+    "15 دقيقة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 minutes"
+          }
+        }
+      }
+    },
     "3 خطط جاهزة" : {
       "localizations" : {
         "en" : {
@@ -1184,6 +1194,16 @@
         }
       }
     },
+    "أضف نبضك وسعراتك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add your heart rate and calories"
+          }
+        }
+      }
+    },
     "أظنه %@، مو متأكد" : {
       "localizations" : {
         "en" : {
@@ -1397,7 +1417,26 @@
         }
       }
     },
-    "أنقص" : {},
+    "أنقص" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decrease"
+          }
+        }
+      }
+    },
+    "أنهيت" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finished"
+          }
+        }
+      }
+    },
     "أنهِ التمرين" : {
       "localizations" : {
         "en" : {
@@ -1611,6 +1650,16 @@
         }
       }
     },
+    "ابدأ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        }
+      }
+    },
     "ابدأ %@" : {
       "localizations" : {
         "en" : {
@@ -1668,6 +1717,26 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Start with a ready-made plan. You can change it anytime."
+          }
+        }
+      }
+    },
+    "ابدأ بهذه الخطة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start with this plan"
+          }
+        }
+      }
+    },
+    "ابدأ تمرينك من الشاشة الرئيسية." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start your workout from the Home Screen."
           }
         }
       }
@@ -1790,6 +1859,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Choose your plan"
+          }
+        }
+      }
+    },
+    "اختر خطتك من الجوال" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose your plan on your iPhone"
           }
         }
       }
@@ -1995,6 +2074,26 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Curl the dumbbell, elbows close to your body"
+          }
+        }
+      }
+    },
+    "ارفع صدرك أكثر" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lift your chest more"
+          }
+        }
+      }
+    },
+    "ارفع صدرك، وخلّ ظهرك مستقيم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lift your chest and keep your back straight"
           }
         }
       }
@@ -2741,7 +2840,16 @@
         }
       }
     },
-    "العدّات في كل مجموعة" : {},
+    "العدّات في كل مجموعة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reps in each set"
+          }
+        }
+      }
+    },
     "العدّة %@ من %@" : {
       "localizations" : {
         "ar" : {
@@ -3135,6 +3243,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your first try is done"
+          }
+        }
+      }
+    },
+    "انتهت الراحة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest is over"
           }
         }
       }
@@ -4312,6 +4430,16 @@
         }
       }
     },
+    "خطط أخرى" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other plans"
+          }
+        }
+      }
+    },
     "خل أحد معك" : {
       "localizations" : {
         "en" : {
@@ -4591,7 +4719,16 @@
         }
       }
     },
-    "زد" : {},
+    "زد" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Increase"
+          }
+        }
+      }
+    },
     "سأحفظ ما أنجزته، وتتابع الباقي لاحقًا من «تمريني»." : {
       "localizations" : {
         "en" : {
@@ -4659,6 +4796,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Share your card"
+          }
+        }
+      }
+    },
+    "شدّ بطنك، وخلّ جسمك خط مستقيم" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tighten your core and keep your body in a straight line"
           }
         }
       }
@@ -4858,7 +5005,16 @@
         }
       }
     },
-    "طبّقها على كل التمارين" : {},
+    "طبّقها على كل التمارين" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply to all exercises"
+          }
+        }
+      }
+    },
     "طريقة الاستخدام" : {
       "localizations" : {
         "en" : {
@@ -4885,6 +5041,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Normal"
+          }
+        }
+      }
+    },
+    "عدّل الخطة" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit plan"
           }
         }
       }
@@ -4962,7 +5128,16 @@
         }
       }
     },
-    "عدد المجموعات" : {},
+    "عدد المجموعات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Number of sets"
+          }
+        }
+      }
+    },
     "عدّل «%@»" : {
       "localizations" : {
         "en" : {
@@ -5064,7 +5239,16 @@
         }
       }
     },
-    "غيّرها" : {},
+    "غيّرها" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change"
+          }
+        }
+      }
+    },
     "فهمت" : {
       "localizations" : {
         "en" : {
@@ -5375,6 +5559,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Don't arch your back or lock your elbows."
+          }
+        }
+      }
+    },
+    "لا تميل بظهرك" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't lean your back"
           }
         }
       }
@@ -5777,6 +5971,16 @@
         }
       }
     },
+    "متوسط النبض %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average heart rate %@"
+          }
+        }
+      }
+    },
     "متوقف" : {
       "localizations" : {
         "en" : {
@@ -5857,6 +6061,16 @@
         }
       }
     },
+    "مقترحة للبداية" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested to start"
+          }
+        }
+      }
+    },
     "مقعد طويل، ورجولك على اللوحين" : {
       "localizations" : {
         "en" : {
@@ -5907,6 +6121,16 @@
         }
       }
     },
+    "من تطبيق صحتي" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the Health app"
+          }
+        }
+      }
+    },
     "مناسب" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -5924,6 +6148,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Not sure. Feel the machine or ask someone before using it."
+          }
+        }
+      }
+    },
+    "نبضة/د" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BPM"
           }
         }
       }
@@ -6211,7 +6445,16 @@
         }
       }
     },
-    "يفتح تغيير عدد المجموعات والعدّات" : {},
+    "يفتح تغيير عدد المجموعات والعدّات" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the sets and reps to change them"
+          }
+        }
+      }
+    },
     "يكمل العدّ وحده حين أراك." : {
       "localizations" : {
         "en" : {

@@ -27,8 +27,8 @@ struct LevelView: View {
                     .padding(.top, 28)
 
                 Text("على حسبه أقرّر أبدأ لك بالشرح أو بالكاميرا مباشرة.")
-                    .font(Typography.callout)
-                    .foregroundStyle(.white.opacity(0.6))
+                    .font(Typography.body)
+                    .foregroundStyle(.secondary)
                     .padding(.top, 12)
 
                 VStack(spacing: 12) {
@@ -49,9 +49,9 @@ struct LevelView: View {
 
                 Spacer()
 
-                PrimaryButton(title: "التالي", action: viewModel.nextTapped)
+                AppButton(title: "التالي", action: viewModel.nextTapped)
             }
-            .padding(.horizontal, 28)
+            .padding(.horizontal)
             .padding(.vertical, 20)
         }
     }
@@ -59,4 +59,5 @@ struct LevelView: View {
 
 #Preview {
     LevelView()
+        .appEnvironment()
 }

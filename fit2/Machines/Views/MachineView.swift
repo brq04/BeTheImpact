@@ -25,42 +25,36 @@ struct MachineView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 HStack(spacing: 10) {
-                    CircleButton(icon: "chevron.backward", label: "رجوع", action: back)
+                    RoundButton(symbol: "chevron.backward", label: "رجوع", action: back)
                     Spacer()
-                    CircleButton(icon: "camera.fill", label: "صوّر جهاز ثاني", action: openCamera)
+                    RoundButton(symbol: "camera.fill", label: "صوّر جهاز ثاني", action: openCamera)
                 }
                 MachineImage(name: machine.imageName, height: 270)
                 VStack(alignment: .leading, spacing: 8) {
                     Text(machine.name)
-                        .font(.appTitle)
+                        .font(.title.weight(.heavy))
                         .accessibilityLabel(result)
                         .accessibilityAddTraits(.isHeader)
                     if certainty == .shape {
                         Label("عرفته من شكله. للتأكد صوّر لوحة الجهاز.", systemImage: "checkmark.circle")
-                            .font(.appStrong)
-                            .foregroundStyle(Color.softText)
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(.secondary)
                     } else if certainty == .guess {
                         Label("مو متأكد. تحسس الجهاز أو اسأل أحد قبل تستخدمه.", systemImage: "exclamationmark.triangle.fill")
-                            .font(.appStrong)
-                            .foregroundStyle(Color.accentOrange)
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Color.brand)
                     }
                     Text(machine.summary)
-                        .font(.appBody)
-                        .foregroundStyle(Color.softText)
+                        .font(.body)
+                        .foregroundStyle(.secondary)
                         .lineSpacing(4)
                 }
-                Button(action: toggleGuide) {
-                    Label("اسمع الشرح", systemImage: "speaker.wave.2.fill")
-                        .font(.appStrong)
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, minHeight: 54)
-                        .background(Color.surface, in: RoundedRectangle(cornerRadius: 16))
-                }
-                .accessibilityHint("اضغط مرة ثانية للإيقاف")
+                AppButton(title: "اسمع الشرح", symbol: "speaker.wave.2.fill", kind: .secondary, action: toggleGuide)
+                    .accessibilityHint("اضغط مرة ثانية للإيقاف")
                 facts
                 steps
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal)
             .padding(.vertical, 12)
         }
         .accessibilityAction(.magicTap, toggleGuide)
@@ -98,17 +92,13 @@ struct MachineView: View {
     private var facts: some View {
         VStack(spacing: 0) {
             fact("العضلات", machine.muscles)
-            divider
+            Divider()
             fact("المقعد", machine.seat)
-            divider
+            Divider()
             fact("الوزن", machine.weight)
-            divider
+            Divider()
             fact("أول مرة", machine.firstTime)
         }
-    }
-
-    private var divider: some View {
-        Rectangle().fill(Color.hairline).frame(height: 1)
     }
 
     private func fact(_ title: LocalizedStringKey, _ value: String) -> some View {
@@ -117,11 +107,11 @@ struct MachineView: View {
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 16))
         return layout {
             Text(title)
-                .font(.appBody)
-                .foregroundStyle(Color.softText)
+                .font(.body)
+                .foregroundStyle(.secondary)
                 .frame(minWidth: 84, alignment: .leading)
             Text(value)
-                .font(.appStrong)
+                .font(.body.weight(.semibold))
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.vertical, 14)
@@ -131,19 +121,18 @@ struct MachineView: View {
     private var steps: some View {
         VStack(alignment: .leading, spacing: 18) {
             Text("طريقة الاستخدام")
-                .font(.appHeading)
+                .font(.title3.weight(.bold))
                 .accessibilityAddTraits(.isHeader)
             ForEach(Array(machine.steps.enumerated()), id: \.offset) { index, step in
                 HStack(alignment: .firstTextBaseline, spacing: 14) {
-                    Text("\(index + 1)")
-                        .font(.appHeading)
-                        .foregroundStyle(Color.accentOrange)
-                        .frame(minWidth: 18)
+                    Text((index + 1).arabic)
+                        .font(.title.weight(.heavy))
+                        .frame(minWidth: 26)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(step.title).font(.appStrong)
+                        Text(step.title).font(.body.weight(.semibold))
                         Text(step.detail)
-                            .font(.appBody)
-                            .foregroundStyle(Color.softText)
+                            .font(.body)
+                            .foregroundStyle(.secondary)
                             .lineSpacing(4)
                     }
                 }

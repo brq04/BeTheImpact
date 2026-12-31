@@ -12,28 +12,27 @@ struct StepHeader: View {
     var body: some View {
         HStack {
             // يتبدّل اتجاه السهم تلقائيًا مع اللغة (في العربي يشير لليمين)
-            circleButton(systemName: "chevron.backward", label: "رجوع", action: onBack)
+            RoundButton(symbol: "chevron.backward", label: "رجوع", action: onBack)
 
             Spacer()
 
             VStack(spacing: 8) {
                 stepLabel
                     .font(Typography.footnote)
-                    .foregroundStyle(.white.opacity(0.6))
-                    .environment(\.locale, .appDigits)
+                    .foregroundStyle(.secondary)
 
                 progressBar
             }
 
             Spacer()
 
-            circleButton(systemName: "figure.stand", label: "إعدادات الوصول", action: onAccessibility)
+            RoundButton(symbol: "figure.stand", label: "إعدادات الوصول", action: onAccessibility)
         }
     }
 
     // MARK: - Parts
 
-    /// نص الخطوة، والأرقام تظهر بالعربية كما في التصميم
+    /// نص الخطوة، بأرقام 1 2 3 مثل بقية التطبيق
     @ViewBuilder
     private var stepLabel: some View {
         if let title {
@@ -47,32 +46,16 @@ struct StepHeader: View {
         HStack(spacing: 6) {
             ForEach(1...totalSteps, id: \.self) { index in
                 Capsule()
-                    .fill(index <= step ? Color.flameOrange : Color.white.opacity(0.2))
+                    .fill(index <= step ? Color.brand : Color.white.opacity(0.2))
                     .frame(width: 44, height: 4)
             }
         }
         .accessibilityHidden(true)
-    }
-
-    private func circleButton(
-        systemName: String,
-        label: LocalizedStringKey,
-        action: @escaping () -> Void
-    ) -> some View {
-        Button(action: action) {
-            Image(systemName: systemName)
-                .font(Typography.title3)
-                .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
-                .background(Color.white.opacity(0.08), in: Circle())
-        }
-        .accessibilityLabel(label)
     }
 }
 
 #Preview {
     StepHeader(step: 1, totalSteps: 5, title: "مستواك", onBack: {}, onAccessibility: {})
         .padding()
-        .background(Color.screenBackground)
-        .environment(\.layoutDirection, .rightToLeft)
+        .appEnvironment()
 }

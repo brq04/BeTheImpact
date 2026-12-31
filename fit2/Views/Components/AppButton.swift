@@ -36,6 +36,7 @@ struct AppButton: View {
                 .font(.headline)
                 .foregroundStyle(kind == .primary ? Color.black : Color.white)
                 .frame(maxWidth: .infinity)
+                .padding(.vertical, 3)      // 56 points tall, easier to hit than the system's 50
         }
         .buttonStyle(.borderedProminent)
         .buttonBorderShape(.capsule)

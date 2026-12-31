@@ -14,13 +14,11 @@ struct SettingsCard<Content: View>: View {
                 ForEach(subviews) { subview in
                     subview
                     if subview.id != subviews.last?.id {
-                        Rectangle()
-                            .fill(.white.opacity(0.08))
-                            .frame(height: 1)
+                        Divider()
                     }
                 }
             }
         }
-        .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 28))
+        .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
     }
 }

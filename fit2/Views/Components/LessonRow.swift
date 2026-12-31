@@ -21,7 +21,7 @@ struct LessonRow: View {
                     .foregroundStyle(.white)
                 Text(subtitle)
                     .font(Typography.subheadline)
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(.secondary)
                 beatsView
                     .padding(.top, 4)
             }
@@ -38,13 +38,11 @@ struct LessonRow: View {
     // MARK: - Parts
 
     private var numberBadge: some View {
-        // الأرقام بالعربية كما في التصميم، وبالإنجليزي تتبع لغة الجهاز
-        Text("\(number)")
-            .font(Typography.subheadline.weight(.bold))
-            .foregroundStyle(Color.flameOrange)
-            .environment(\.locale, .appDigits)
-            .frame(width: 40, height: 40)
-            .background(Color.flameOrange.opacity(0.2), in: Circle())
+        // نفس أرقام خطوات الشرح: رقم أبيض كبير، 1 2 3
+        Text(number.arabic)
+            .font(Typography.title.weight(.heavy))
+            .foregroundStyle(.white)
+            .frame(minWidth: 40)
             .accessibilityHidden(true)
     }
 
@@ -55,11 +53,11 @@ struct LessonRow: View {
                 switch beat {
                 case .tap, .thud:
                     Circle()
-                        .fill(Color.flameOrange)
+                        .fill(Color.brand)
                         .frame(width: 10, height: 10)
                 case .long:
                     Capsule()
-                        .fill(Color.flameOrange)
+                        .fill(Color.brand)
                         .frame(width: 48, height: 10)
                 }
             }
@@ -70,14 +68,8 @@ struct LessonRow: View {
     private var tryButton: some View {
         Button(action: onTry) {
             Label("جرّب", systemImage: "iphone.radiowaves.left.and.right")
-                .font(Typography.subheadline.weight(.bold))
-                .foregroundStyle(Color.flameOrange)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
-                .background(.white.opacity(0.08), in: Capsule())
-                .overlay(Capsule().strokeBorder(.white.opacity(0.1), lineWidth: 1))
         }
-        .buttonStyle(.plain)
+        .smallButton()
         .accessibilityLabel(tryLabel)
         .accessibilityHint("يشغّل الاهتزاز لتحسّ به")
     }
@@ -91,8 +83,7 @@ struct LessonRow: View {
         beats: [.tap, .tap],
         tryLabel: "جرّب اهتزاز عدّة خاطئة"
     ) {}
-        .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 28))
+        .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))
         .padding()
-        .background(Color.screenBackground)
-        .environment(\.layoutDirection, .rightToLeft)
+        .appEnvironment()
 }

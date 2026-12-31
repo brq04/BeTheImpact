@@ -22,11 +22,6 @@ extension Locale {
         appIsArabic ? Locale(identifier: "ar@numbers=latn") : .current
     }
 
-    /// For the few places that show Arabic-Indic digits in Arabic, as in the design.
-    static var appDigits: Locale {
-        appIsArabic ? Locale(identifier: "ar") : .current
-    }
-
     /// The language the voice coach speaks.
     static var appVoiceLanguage: String { appIsArabic ? "ar-SA" : "en-US" }
 }

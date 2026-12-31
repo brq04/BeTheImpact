@@ -41,20 +41,18 @@ struct CaptureView: View {
     var body: some View {
         VStack(spacing: 20) {
             HStack {
-                CircleButton(icon: "xmark", label: "إغلاق", action: close)
+                RoundButton(symbol: "xmark", label: "إغلاق", action: close)
                 Spacer()
-                Color.clear.frame(width: 56, height: 56)   // يخلي العنوان في النص
-                    .accessibilityHidden(true)
             }
 
             Text(detector.hint)
-                .font(.appHeading)
+                .font(.title3.weight(.bold))
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, minHeight: 56)
 
             GymCameraPreview(session: detector.session)
-                .clipShape(RoundedRectangle(cornerRadius: 24))
-                .overlay(FrameCorners().stroke(Color.accentOrange,
+                .clipShape(.rect(cornerRadius: .cardCorner))
+                .overlay(FrameCorners().stroke(Color.brand,
                                                style: StrokeStyle(lineWidth: 4, lineCap: .round)))
                 .contentShape(Rectangle())
                 .onTapGesture { detector.captureNow() }
@@ -65,8 +63,8 @@ struct CaptureView: View {
 
             if !typeSize.isAccessibilitySize {
                 Text("أقرا لك الاسم المكتوب أول ما أشوفه.")
-                    .font(.appNote)
-                    .foregroundStyle(Color.softText)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
                     .accessibilityHidden(true)
             }
 
@@ -80,7 +78,7 @@ struct CaptureView: View {
             }
             .accessibilityHidden(true)
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal)
         .padding(.vertical, 12)
         .accessibilityAction(.magicTap) { detector.captureNow() }
         .accessibilityAction(.escape, close)

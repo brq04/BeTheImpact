@@ -12,7 +12,7 @@ struct InfoRow: View {
                 .foregroundStyle(.white)
         } icon: {
             Image(systemName: symbol)
-                .foregroundStyle(Color.flameOrange)
+                .foregroundStyle(Color.brand)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 16)

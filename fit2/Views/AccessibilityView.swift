@@ -14,17 +14,17 @@ struct AccessibilityView: View {
             Color.screenBackground.ignoresSafeArea()
 
             VStack(alignment: .leading, spacing: 0) {
-                backButton
+                RoundButton(symbol: "chevron.backward", label: "رجوع", action: viewModel.backTapped)
 
                 Text("إعدادات الوصول")
-                    .font(Typography.largeTitle.weight(.bold))
+                    .font(Typography.largeTitle.weight(.heavy))
                     .foregroundStyle(.white)
                     .accessibilityAddTraits(.isHeader)
                     .padding(.top, 28)
 
                 Text("أخذناها من إعدادات جوالك. عدّل ما تشاء.")
-                    .font(Typography.callout)
-                    .foregroundStyle(.white.opacity(0.6))
+                    .font(Typography.body)
+                    .foregroundStyle(.secondary)
                     .padding(.top, 8)
 
                 ScrollView {
@@ -35,9 +35,9 @@ struct AccessibilityView: View {
                 }
                 .scrollIndicators(.hidden)
 
-                PrimaryButton(title: "تم", action: viewModel.doneTapped)
+                AppButton(title: "تم", action: viewModel.doneTapped)
             }
-            .padding(.horizontal, 28)
+            .padding(.horizontal)
             .padding(.vertical, 20)
         }
         // نحفظ الإعدادات عند أي تغيير
@@ -46,22 +46,10 @@ struct AccessibilityView: View {
 
     // MARK: - Parts
 
-    private var backButton: some View {
-        Button(action: viewModel.backTapped) {
-            Image(systemName: "chevron.backward")
-                .font(Typography.title3)
-                .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
-                .background(Color.white.opacity(0.08), in: Circle())
-        }
-        .accessibilityLabel("رجوع")
-    }
-
     private var settingsCard: some View {
         SettingsCard {
             SettingRow(
                 symbol: "speaker.wave.2.fill",
-                color: .flameOrange,
                 title: "التصحيح بالصوت",
                 subtitle: "صوت التطبيق فقط وقت التمرين. VoiceOver يصمت حتى تلمس الشاشة"
             ) {
@@ -72,7 +60,6 @@ struct AccessibilityView: View {
 
             SettingRow(
                 symbol: "iphone.radiowaves.left.and.right",
-                color: .flameRed,
                 title: "اهتزاز مع كل عدّة",
                 subtitle: "اهتزازات الساعة نفسها التي تعرفها"
             ) {
@@ -82,13 +69,12 @@ struct AccessibilityView: View {
 
             SettingRow(
                 symbol: "textformat",
-                color: .blue,
                 title: "حجم النص",
                 subtitle: "يتبع حجم الخط في جوالك"
             ) {
                 Text(textSizeName)
                     .font(Typography.subheadline)
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(.secondary)
             }
         }
     }
@@ -108,4 +94,5 @@ struct AccessibilityView: View {
 
 #Preview {
     AccessibilityView()
+        .appEnvironment()
 }

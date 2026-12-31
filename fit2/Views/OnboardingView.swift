@@ -14,12 +14,12 @@ struct OnboardingView: View {
             Color.screenBackground.ignoresSafeArea()
 
             VStack(alignment: .leading, spacing: 0) {
-                accessibilityCircleButton
+                RoundButton(symbol: "figure.stand", label: "إعدادات الوصول", action: viewModel.accessibilityTapped)
                     .padding(.bottom, 28)
 
                 Text("مدرّبك في جوالك")
                     .font(Typography.subheadline.weight(.bold))
-                    .foregroundStyle(Color.flameOrange)
+                    .foregroundStyle(Color.brand)
 
                 Text("تمرّن صح،\nوأنا أعدّ معك")
                     .font(Typography.largeTitle.weight(.heavy))
@@ -28,8 +28,8 @@ struct OnboardingView: View {
                     .padding(.top, 8)
 
                 Text("أعدّ معك، وأقول لك وش تعدّل بالصوت والاهتزاز.")
-                    .font(Typography.callout)
-                    .foregroundStyle(.white.opacity(0.6))
+                    .font(Typography.body)
+                    .foregroundStyle(.secondary)
                     .padding(.top, 12)
 
                 Spacer()
@@ -41,36 +41,20 @@ struct OnboardingView: View {
 
                 // تعديل: شلنا نقاط الصفحات (كانت ثابتة على الصفحة ٣ وما تتحرك).
 
-                PrimaryButton(title: "يلّا نبدأ", action: viewModel.startTapped)
-
-                Button(action: viewModel.accessibilityTapped) {
-                    Label("إعدادات الوصول", systemImage: "figure.stand")
-                        .font(Typography.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
+                VStack(spacing: 8) {
+                    AppButton(title: "يلّا نبدأ", action: viewModel.startTapped)
+                    AppButton(title: "إعدادات الوصول", symbol: "figure.stand", kind: .secondary,
+                              action: viewModel.accessibilityTapped)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.top, 16)
             }
-            .padding(.horizontal, 28)
+            .padding(.horizontal)
             .padding(.vertical, 20)
         }
         .task { await viewModel.onAppear() }
-    }
-
-    // MARK: - Parts
-
-    private var accessibilityCircleButton: some View {
-        Button(action: viewModel.accessibilityTapped) {
-            Image(systemName: "figure.stand")
-                .font(Typography.title3)
-                .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
-                .background(Color.white.opacity(0.08), in: Circle())
-        }
-        .accessibilityLabel("إعدادات الوصول")
     }
 }
 
 #Preview {
     OnboardingView()
+        .appEnvironment()
 }

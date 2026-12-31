@@ -103,7 +103,7 @@ struct HomeHeroCard: View {
         }
         .padding(.trailing, isDone && !isLarge ? 110 : 0)       // the kettlebell is there
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(content.spokenText)
+        .spokenLabel(content.spokenText)    // exercise names are spoken in English
         .accessibilityAddTraits(.isHeader)
     }
 

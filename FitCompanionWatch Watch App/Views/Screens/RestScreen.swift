@@ -30,7 +30,7 @@ struct RestScreen: View {
                 .frame(maxWidth: 96, maxHeight: 96)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("راحة، باقي \(remaining) ثانية")
-                Text("بنبّهك قبل النهاية بـ ١٠ ثواني")
+                Text("بنبّهك قبل النهاية بـ 10 ثواني")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)

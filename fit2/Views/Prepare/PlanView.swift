@@ -105,11 +105,7 @@ struct PlanView: View {
 
     private func smallButton(_ title: LocalizedStringKey, label: String, action: @escaping () -> Void) -> some View {
         Button(title, action: action)
-            .font(.body.weight(.bold))
-            .buttonStyle(.bordered)
-            .tint(Color.white)
-            .buttonBorderShape(.capsule)
-            .controlSize(.large)
+            .smallButton()
             .spokenLabel(label)  // تعديل: أسماء التمارين تنقال بالإنقليزي
     }
 

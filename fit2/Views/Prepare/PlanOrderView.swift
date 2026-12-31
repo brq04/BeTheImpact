@@ -111,11 +111,11 @@ struct PlanOrderView: View {
                     .spokenLabel(String(localized: "حرّك \(exercise.name) للأسفل"))
                 Spacer(minLength: 0)
                 Button("احذف", role: .destructive) { remove(exercise) }
+                    .tint(.red)
                     .disabled(exercises.count == 1)     // a plan keeps at least one exercise
                     .spokenLabel(String(localized: "احذف \(exercise.name) من الخطة"))
             }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
+            .smallButton()
         }
         .padding()
         .background(Color(.cardBackground), in: .rect(cornerRadius: .cardCorner))

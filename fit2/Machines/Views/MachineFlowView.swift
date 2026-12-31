@@ -9,11 +9,9 @@ struct MachineFlowView: View {
     @State private var machine: Machine?
     @State private var certainty = GymCertainty.plate
 
-    init() { _ = GymAppFont.register }
-
     var body: some View {
         ZStack {
-            Color.ink.ignoresSafeArea()
+            Color.screenBackground.ignoresSafeArea()
             switch screen {
             case .home:
                 GymHomeView(openCamera: { open(.camera) })
